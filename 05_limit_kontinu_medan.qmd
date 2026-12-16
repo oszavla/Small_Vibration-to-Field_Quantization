@@ -1,0 +1,140 @@
+---
+title: "Limit Kontinu dan Teori Medan Fonon Skalar Terkuantisasi-Kedua"
+---
+
+## Rantai Harmonik Diskrit dan Dispersi Kisi
+
+Tinjau suatu rantai satu dimensi yang terdiri atas $N$ atom identik bermassa $m$, jarak kesetimbangan $a$, dan panjang total $L = Na$, yang saling terhubung oleh pegas harmonik tetangga terdekat (*nearest-neighbor*) dengan kekakuan $\kappa$ di bawah syarat batas periodik ($\eta_{j+N} = \eta_j$):
+
+$$
+L_{\text{disc}} = \sum_{j=1}^{N} \left[ \frac{1}{2}m\dot{\eta}_j^2 - \frac{1}{2}\kappa(\eta_{j+1} - \eta_j)^2 \right].
+$$
+
+Untuk menurunkan persamaan gerak bagi atom ke-$l$, perhatikan bahwa $\eta_l$ muncul dalam dua suku potensial: pada $j = l$ sebagai $(\eta_{l+1} - \eta_l)^2$ dan pada $j = l-1$ sebagai $(\eta_l - \eta_{l-1})^2$. Oleh karena itu:
+
+$$
+\frac{\partial L_{\text{disc}}}{\partial \dot{\eta}_l} = m\dot{\eta}_l, \qquad \frac{\partial L_{\text{disc}}}{\partial \eta_l} = -\frac{1}{2}\kappa \left[ -2(\eta_{l+1} - \eta_l) + 2(\eta_l - \eta_{l-1}) \right] = \kappa(\eta_{l+1} - 2\eta_l + \eta_{l-1}).
+$$
+
+Mengganti kembali indeks $l \to j$ ke dalam persamaan Euler-Lagrange menghasilkan:
+
+$$
+m\ddot{\eta}_j = \kappa(\eta_{j+1} - 2\eta_j + \eta_{j-1}).
+$$
+
+Syarat batas periodik $\eta_{j+N}(t) = \eta_j(t)$ menuntut $e^{ikNa} = 1 \implies kNa = 2\pi n$, sehingga vektor gelombang yang diizinkan di dalam *zona Brillouin pertama* adalah:
+
+$$
+k_n = \frac{2\pi n}{Na} = \frac{2\pi n}{L}, \qquad n \in \left\{-\frac{N}{2}+1, \dots, \frac{N}{2}\right\}.
+$$
+
+Substitusi ansatz gelombang berjalan $\eta_j(t) = A_k e^{i(kja - \omega_k t)}$ ke dalam persamaan gerak memberikan:
+
+$$
+\begin{aligned}
+-m\omega_k^2 A_k e^{i(kja - \omega_k t)} &= \kappa \left( e^{ika} - 2 + e^{-ika} \right) A_k e^{i(kja - \omega_k t)} \\
+\implies -m\omega_k^2 &= 2\kappa\left(\cos(ka) - 1\right) = -4\kappa\sin^2\left(\frac{ka}{2}\right),
+\end{aligned}
+$$
+
+di mana kita telah menggunakan identitas $\cos(ka) - 1 = -2\sin^2(ka/2)$. Mengakarkan kedua ruas (dan mengambil $\omega_k \ge 0$) menghasilkan **relasi dispersi akustik diskrit** yang eksak:
+
+$$
+\omega_k = 2\sqrt{\frac{\kappa}{m}}\left|\sin\left(\frac{ka}{2}\right)\right|.
+$$
+
+## Limit Kontinu ($a \to 0, N \to \infty$ dengan $L = Na$ Tetap)
+
+Dengan menjaga rapat massa linear $\mu \equiv m/a$ dan modulus elastisitas $Y \equiv \kappa a$ bernilai hingga ketika $a \to 0$ dan $N \to \infty$, kita promosikan koordinat diskrit $x_j = ja \to x \in [0, L]$ dan simpangan $\eta_j(t) \to \phi(x, t)$. Dengan ekspansi Taylor $\eta_{j+1}(t) = \phi(x+a, t) = \phi(x,t) + a\partial_x \phi(x,t) + \mathcal{O}(a^2)$, diperoleh:
+
+$$
+\frac{\eta_{j+1} - \eta_j}{a} \longrightarrow \frac{\partial \phi(x,t)}{\partial x}, \qquad \sum_{j=1}^N a\,(\cdots) \longrightarrow \int_0^L \mathrm{d}x\,(\cdots).
+$$
+
+Menulis ulang Lagrangian diskrit dengan memfaktorkan $a$:
+
+$$
+L_{\text{disc}} = \sum_{j=1}^N a \left[ \frac{1}{2}\left(\frac{m}{a}\right)\dot{\eta}_j^2 - \frac{1}{2}(\kappa a)\left(\frac{\eta_{j+1}-\eta_j}{a}\right)^2 \right] \longrightarrow \int_0^L \mathrm{d}x\,\mathcal{L},
+$$
+
+sehingga rapat Lagrangian (*Lagrangian density*) medan skalar kontinu adalah:
+
+$$
+L = \int_{0}^{L} \mathrm{d}x\,\mathcal{L}, \qquad \mathcal{L} = \frac{1}{2}\mu\left(\frac{\partial \phi}{\partial t}\right)^2 - \frac{1}{2}Y\left(\frac{\partial \phi}{\partial x}\right)^2.
+$$
+
+Menerapkan persamaan Euler-Lagrange medan, $\frac{\partial}{\partial t}\left(\frac{\partial \mathcal{L}}{\partial (\partial_t\phi)}\right) + \frac{\partial}{\partial x}\left(\frac{\partial \mathcal{L}}{\partial (\partial_x\phi)}\right) - \frac{\partial \mathcal{L}}{\partial \phi} = 0$, memberikan persamaan gelombang $(1+1)$-dimensi:
+
+$$
+\mu\frac{\partial^2\phi}{\partial t^2} - Y\frac{\partial^2\phi}{\partial x^2} = 0 \iff \frac{\partial^2\phi}{\partial t^2} - v_s^2\frac{\partial^2\phi}{\partial x^2} = 0, \qquad v_s \equiv \sqrt{\frac{Y}{\mu}} = a\sqrt{\frac{\kappa}{m}},
+$$
+
+di mana $v_s$ adalah laju rambat gelombang suara elastik. Pada limit kontinu, batas zona Brillouin $\pm\pi/a \to \pm\infty$, dan untuk setiap $k$ tetap berlaku $|ka| \ll 1$, sehingga $\sin(ka/2) \approx ka/2$ dan relasi dispersi menjadi linear murni untuk semua vektor gelombang $k = \frac{2\pi n}{L}$ ($n \in \mathbb{Z}$):
+
+$$
+\omega_k = v_s |k|.
+$$
+
+Dengan mendefinisikan rapat momentum kanonik $\Pi(x, t) \equiv \frac{\partial \mathcal{L}}{\partial (\partial_t \phi)} = \mu\,\partial_t \phi(x, t)$, transformasi Legendre kontinu menghasilkan Hamiltonian medan:
+
+$$
+H = \int_{0}^{L} \mathrm{d}x \left[ \Pi(x,t)\partial_t\phi(x,t) - \mathcal{L} \right] = \int_{0}^{L} \mathrm{d}x \left[ \frac{1}{2\mu}\Pi(x, t)^2 + \frac{1}{2}Y\left(\frac{\partial \phi(x, t)}{\partial x}\right)^2 \right].
+$$
+
+![Transisi dari rantai harmonik diskrit dengan $N$ massa yang dihubungkan oleh pegas $\kappa$ menuju medan elastik kontinu $\phi(x,t)$ dengan rapat massa $\mu$ dan modulus elastisitas $Y$.](assets/figures/fig5_continuum_limit.svg){#fig-continuum-limit}
+
+![Perbandingan relasi dispersi fonon pada kisi diskrit dalam zona Brillouin pertama $[-\pi/a, \pi/a]$ dengan aproksimasi linear limit kontinu $\omega_k = v_s |k|$. Kedua kurva berimpit pada batas panjang gelombang panjang ($|ka| \ll 1$).](assets/figures/fig6_dispersion.svg){#fig-dispersion}
+
+## Operator Medan Fonon Terkuantisasi-Kedua dan Hamiltonian Diagonal
+
+Promosikan $\phi$ dan $\Pi$ menjadi operator medan Hermitean yang memenuhi relasi komutasi kanonik waktu-sama (*equal-time canonical commutation relations*):
+
+$$
+\left[\hat{\phi}(x, t), \hat{\Pi}(x', t)\right] = i\hbar\,\delta(x - x'), \qquad \left[\hat{\phi}(x, t), \hat{\phi}(x', t)\right] = 0, \qquad \left[\hat{\Pi}(x, t), \hat{\Pi}(x', t)\right] = 0.
+$$
+
+Dengan memisahkan modus nol translasi kaku $k = 0$ ($\left[\hat{\Phi}_0, \hat{\Pi}_0\right] = i\hbar$) dari modus-modus osilatori $k \neq 0$ ($\left[\hat{a}_k, \hat{a}_{k'}^\dagger\right] = \delta_{k,k'}$), ekspansi medan dalam gambaran Heisenberg (*Heisenberg picture*) adalah:
+
+$$
+\begin{aligned}
+\hat{\phi}(x, t) &= \frac{1}{\sqrt{L}}\hat{\Phi}_0(t) + \sum_{k \neq 0} \sqrt{\frac{\hbar}{2\mu L \omega_k}} \left( \hat{a}_k e^{i(kx - \omega_k t)} + \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right), \\
+\hat{\Pi}(x, t) &= \frac{1}{\sqrt{L}}\hat{\Pi}_0 - i \sum_{k \neq 0} \sqrt{\frac{\hbar\mu\omega_k}{2L}} \left( \hat{a}_k e^{i(kx - \omega_k t)} - \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right).
+\end{aligned}
+$$
+
+Mari kita verifikasi secara eksplisit konsistensi ekspansi ini dengan komutator waktu-sama:
+
+$$
+\begin{aligned}
+\left[\hat{\phi}(x, t), \hat{\Pi}(x', t)\right] &= \frac{1}{L}\left[\hat{\Phi}_0(t), \hat{\Pi}_0\right] - i \sum_{k \neq 0}\sum_{k' \neq 0} \frac{\hbar}{2L}\sqrt{\frac{\omega_{k'}}{\omega_k}} \Big[ \left[\hat{a}_k, \hat{a}_{k'}\right]e^{i(kx+k'x' - (\omega_k+\omega_{k'})t)} \\
+&\quad - \left[\hat{a}_k, \hat{a}_{k'}^\dagger\right]e^{i(kx-k'x' - (\omega_k-\omega_{k'})t)} + \left[\hat{a}_k^\dagger, \hat{a}_{k'}\right]e^{-i(kx-k'x' - (\omega_k-\omega_{k'})t)} \\
+&\quad - \left[\hat{a}_k^\dagger, \hat{a}_{k'}^\dagger\right]e^{-i(kx+k'x' - (\omega_k+\omega_{k'})t)} \Big] \\
+&= \frac{i\hbar}{L} - i\sum_{k \neq 0}\frac{\hbar}{2L}\left(-e^{ik(x-x')} - e^{-ik(x-x')}\right) \\
+&= \frac{i\hbar}{L} + \frac{i\hbar}{2L}\sum_{k \neq 0}\left(e^{ik(x-x')} + e^{-ik(x-x')}\right) = \frac{i\hbar}{L}\sum_{n=-\infty}^{\infty} e^{i\frac{2\pi n}{L}(x-x')} = i\hbar\,\delta(x - x'),
+\end{aligned}
+$$
+
+yang tepat merupakan representasi deret Fourier fungsi delta Dirac periodik pada $[0, L]$.
+
+Selanjutnya, kita hitung turunan spasial $\partial_x\hat{\phi}(x,t)$:
+
+$$
+\frac{\partial \hat{\phi}(x,t)}{\partial x} = i \sum_{k \neq 0} k \sqrt{\frac{\hbar}{2\mu L \omega_k}} \left( \hat{a}_k e^{i(kx - \omega_k t)} - \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right).
+$$
+
+Substitusi $\hat{\Pi}$ dan $\partial_x\hat{\phi}$ ke dalam integral Hamiltonian dan penerapan ortogonalitas spasial $\int_0^L \mathrm{d}x\,e^{i(k \pm k')x} = L\,\delta_{k,\mp k'}$ memberikan:
+
+$$
+\begin{aligned}
+\int_0^L \mathrm{d}x\,\frac{\hat{\Pi}^2}{2\mu} &= \frac{\hat{\Pi}_0^2}{2\mu} - \frac{\hbar}{4}\sum_{k \neq 0} \sqrt{\omega_k\omega_{-k}} \left( \hat{a}_k\hat{a}_{-k} e^{-2i\omega_k t} + \hat{a}_k^\dagger\hat{a}_{-k}^\dagger e^{2i\omega_k t} \right) \\
+&\quad + \frac{\hbar}{4}\sum_{k \neq 0} \omega_k \left( \hat{a}_k\hat{a}_k^\dagger + \hat{a}_k^\dagger\hat{a}_k \right), \\
+\int_0^L \mathrm{d}x\,\frac{Y}{2}\left(\frac{\partial \hat{\phi}}{\partial x}\right)^2 &= -\frac{Y\hbar}{4\mu}\sum_{k \neq 0} \frac{k(-k)}{\omega_k} \left( \hat{a}_k\hat{a}_{-k} e^{-2i\omega_k t} + \hat{a}_k^\dagger\hat{a}_{-k}^\dagger e^{2i\omega_k t} \right) \\
+&\quad + \frac{Y\hbar}{4\mu}\sum_{k \neq 0} \frac{k^2}{\omega_k} \left( \hat{a}_k\hat{a}_k^\dagger + \hat{a}_k^\dagger\hat{a}_k \right).
+\end{aligned}
+$$
+
+Karena $\omega_{-k} = \omega_k = v_s |k|$ dan $Y k^2 / \mu = v_s^2 k^2 = \omega_k^2$, maka suku-suku pasangan yang bergantung waktu ($\hat{a}_k\hat{a}_{-k}$ dan $\hat{a}_k^\dagger\hat{a}_{-k}^\dagger$) memiliki koefisien $-\frac{\hbar\omega_k}{4}$ pada energi kinetik dan $+\frac{\hbar\omega_k}{4}$ pada energi potensial, sehingga **saling meniadakan secara identik**! Sementara itu, suku-suku diagonalnya berjumlah menjadi $\frac{\hbar\omega_k}{2}(\hat{a}_k\hat{a}_k^\dagger + \hat{a}_k^\dagger\hat{a}_k) = \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right)$. Dengan mengidentifikasi massa total $M = \mu L$ dan momentum pusat massa $\hat{P}_{\text{CM}} = \sqrt{L}\,\hat{\Pi}_0$ (sehingga $\frac{\hat{\Pi}_0^2}{2\mu} = \frac{\hat{P}_{\text{CM}}^2}{2M}$), diperoleh Hamiltonian fonon terkuantisasi-kedua yang sepenuhnya diagonal:
+
+$$
+\hat{H} = \frac{\hat{P}_{\text{CM}}^2}{2M} + \sum_{k \neq 0} \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right), \qquad \omega_k = v_s |k|.
+$$

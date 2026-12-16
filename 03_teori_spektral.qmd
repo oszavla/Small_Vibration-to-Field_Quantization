@@ -1,0 +1,93 @@
+---
+title: "Teori Spektral T-Ortogonalitas dan Koordinat Normal Terpisah"
+---
+
+## Pembuktian $\mathbf{T}$-Ortogonalitas
+
+Misalkan $(\omega_\alpha^2, \mathbf{a}^{(\alpha)})$ dan $(\omega_\beta^2, \mathbf{a}^{(\beta)})$ adalah dua pasangan eigen riil dari masalah nilai eigen tergeneralisasi (*generalized eigenvalue problem*):
+
+$$
+\mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2\mathbf{T}\mathbf{a}^{(\alpha)}, \qquad \mathbf{V}\mathbf{a}^{(\beta)} = \omega_\beta^2\mathbf{T}\mathbf{a}^{(\beta)}.
+$$
+
+Dengan mengalikan dari kiri persamaan-$\alpha$ oleh $(\mathbf{a}^{(\beta)})^\top$ dan persamaan-$\beta$ oleh $(\mathbf{a}^{(\alpha)})^\top$, kita peroleh dua identitas skalar:
+
+$$
+(\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2 (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)}, \tag{1}
+$$
+
+$$
+(\mathbf{a}^{(\alpha)})^\top \mathbf{V}\mathbf{a}^{(\beta)} = \omega_\beta^2 (\mathbf{a}^{(\alpha)})^\top \mathbf{T}\mathbf{a}^{(\beta)}. \tag{2}
+$$
+
+Karena kedua sisi merupakan skalar ($1 \times 1$), transpos suatu skalar sama dengan dirinya sendiri. Dengan mengambil transpos persamaan (2) menggunakan aturan $(\mathbf{X}\mathbf{Y}\mathbf{Z})^\top = \mathbf{Z}^\top\mathbf{Y}^\top\mathbf{X}^\top$ serta kesimetrian $\mathbf{V}^\top = \mathbf{V}$ dan $\mathbf{T}^\top = \mathbf{T}$:
+
+$$
+(\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\beta^2 (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)}. \tag{3}
+$$
+
+Mengurangkan persamaan (3) dari persamaan (1) mengeliminasi $\mathbf{V}$ secara identik:
+
+$$
+\left(\omega_\alpha^2 - \omega_\beta^2\right) (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0.
+$$
+
+Dari relasi fundamental ini muncul dua kasus spektral:
+
+- **Spektrum Tak-Degenerasi ($\omega_\alpha^2 \neq \omega_\beta^2$):** Pembagian dengan $(\omega_\alpha^2 - \omega_\beta^2) \neq 0$ menghasilkan sifat **$\mathbf{T}$-ortogonalitas**:
+  $$
+  (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = \sum_{j,k} T_{jk} a_j^{(\beta)} a_k^{(\alpha)} = 0 \qquad (\alpha \neq \beta).
+  $$
+- **Spektrum Degenerasi ($\omega_\alpha^2 = \omega_\beta^2$):** Setiap kombinasi linear vektor eigen degenerasi tetap merupakan vektor eigen dengan nilai eigen yang sama, sehingga basis $\mathbf{T}$-ortogonal selalu dapat dikonstruksi melalui proses Gram-Schmidt terhadap hasil kali dalam berbobot (*weighted inner product*) $\langle \mathbf{u}, \mathbf{v}\rangle_{\mathbf{T}} \equiv \mathbf{u}^\top \mathbf{T}\mathbf{v}$.
+- **$\mathbf{V}$-Ortogonalitas Simultan:** Substitusi $(\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0$ kembali ke persamaan (1) segera membuktikan bahwa vektor-vektor eigen tersebut juga saling ortogonal terhadap matriks $\mathbf{V}$:
+  $$
+  (\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2 (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0 \qquad (\alpha \neq \beta).
+  $$
+
+## Orthonormalisasi dan Diagonalisasi Simultan
+
+Karena $\mathbf{T}$ definit positif, maka $(\tilde{\mathbf{a}}^{(\alpha)})^\top \mathbf{T}\tilde{\mathbf{a}}^{(\alpha)} > 0$ untuk setiap vektor eigen tak-nol $\tilde{\mathbf{a}}^{(\alpha)}$. Penormalisasian setiap vektor eigen menurut:
+
+$$
+\mathbf{a}^{(\alpha)} = \frac{\tilde{\mathbf{a}}^{(\alpha)}}{\sqrt{(\tilde{\mathbf{a}}^{(\alpha)})^\top \mathbf{T}\tilde{\mathbf{a}}^{(\alpha)}}},
+$$
+
+menetapkan **kondisi $\mathbf{T}$-ortonormalitas** sekaligus menentukan norma-$\mathbf{V}$-nya:
+
+$$
+(\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = \delta_{\beta\alpha}, \qquad (\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2 \delta_{\beta\alpha}.
+$$
+
+Dengan menyusun vektor-vektor eigen ternormalisasi sebagai kolom dari **matriks modal** berukuran $2 \times 2$, $\mathbf{A} = \begin{pmatrix} \mathbf{a}^{(1)} & \mathbf{a}^{(2)} \end{pmatrix}$ dengan elemen $A_{j\alpha} = a_j^{(\alpha)}$, maka elemen $(\beta, \alpha)$ dari $\mathbf{A}^\top\mathbf{T}\mathbf{A}$ adalah $\sum_{j,k} A_{j\beta} T_{jk} A_{k\alpha} = (\mathbf{a}^{(\beta)})^\top \mathbf{T} \mathbf{a}^{(\alpha)} = \delta_{\beta\alpha}$. Sehingga relasi di atas mengambil bentuk matriks yang ringkas:
+
+$$
+\mathbf{A}^\top \mathbf{T}\mathbf{A} = \mathbf{I}, \qquad \mathbf{A}^\top \mathbf{V}\mathbf{A} = \boldsymbol{\Omega}^2 \equiv \begin{pmatrix} \omega_1^2 & 0 \\ 0 & \omega_2^2 \end{pmatrix}.
+$$
+
+## Transformasi Menuju Koordinat Normal yang Terpisah
+
+Definisikan **koordinat normal** $\boldsymbol{\zeta}(t) = (\zeta_1(t), \zeta_2(t))^\top$ melalui transformasi titik linear:
+
+$$
+\boldsymbol{\eta}(t) = \mathbf{A}\boldsymbol{\zeta}(t) \iff \eta_j(t) = \sum_{\alpha=1}^{2} A_{j\alpha}\zeta_\alpha(t).
+$$
+
+Dengan mengambil determinan pada $\mathbf{A}^\top\mathbf{T}\mathbf{A} = \mathbf{I}$, diperoleh $(\det \mathbf{A})^2 \det \mathbf{T} = 1$, sehingga $\det \mathbf{A} \neq 0$ dan $\mathbf{A}$ terbalikkan secara pasti dengan invers eksplisit $\mathbf{A}^{-1} = \mathbf{A}^\top \mathbf{T}$ (karena $(\mathbf{A}^\top \mathbf{T})\mathbf{A} = \mathbf{I}$), memberikan $\boldsymbol{\zeta} = \mathbf{A}^\top \mathbf{T}\boldsymbol{\eta}$.
+
+Substitusi $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$ dan $\dot{\boldsymbol{\eta}} = \mathbf{A}\dot{\boldsymbol{\zeta}}$ (karena $\mathbf{A}$ konstan) ke dalam Lagrangian kuadratik memisahkan koordinat secara sempurna:
+
+$$
+\begin{aligned}
+L(\boldsymbol{\zeta}, \dot{\boldsymbol{\zeta}}) &= \frac{1}{2}(\mathbf{A}\dot{\boldsymbol{\zeta}})^\top \mathbf{T}(\mathbf{A}\dot{\boldsymbol{\zeta}}) - \frac{1}{2}(\mathbf{A}\boldsymbol{\zeta})^\top \mathbf{V}(\mathbf{A}\boldsymbol{\zeta}) \\
+&= \frac{1}{2}\dot{\boldsymbol{\zeta}}^\top \left(\mathbf{A}^\top \mathbf{T}\mathbf{A}\right)\dot{\boldsymbol{\zeta}} - \frac{1}{2}\boldsymbol{\zeta}^\top \left(\mathbf{A}^\top \mathbf{V}\mathbf{A}\right)\boldsymbol{\zeta} \\
+&= \frac{1}{2}\dot{\boldsymbol{\zeta}}^\top \mathbf{I} \dot{\boldsymbol{\zeta}} - \frac{1}{2}\boldsymbol{\zeta}^\top \boldsymbol{\Omega}^2 \boldsymbol{\zeta} = \sum_{\alpha=1}^{2} \frac{1}{2}\left(\dot{\zeta}_\alpha^2 - \omega_\alpha^2 \zeta_\alpha^2\right).
+\end{aligned}
+$$
+
+Persamaan Euler-Lagrange untuk masing-masing $\zeta_\alpha$ kini tereduksi menjadi dua persamaan osilator harmonik yang saling bebas (*uncoupled*):
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{\zeta}_\alpha}\right) - \frac{\partial L}{\partial \zeta_\alpha} = 0 \implies \ddot{\zeta}_\alpha + \omega_\alpha^2 \zeta_\alpha = 0 \qquad (\alpha = 1, 2).
+$$
+
+![Interpretasi geometris transformasi $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$: rotasi dan penskalaan oleh matriks modal $\mathbf{A}$ mensejajarkan sumbu koordinat dengan sumbu utama elips energi potensial sekaligus membuat metrik energi kinetik menjadi isotropik ($\mathbf{A}^\top\mathbf{T}\mathbf{A} = \mathbf{I}$).](assets/figures/fig3_normal_coords.svg){#fig-normal-coords}

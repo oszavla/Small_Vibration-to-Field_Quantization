@@ -1,0 +1,146 @@
+---
+title: "Generalisasi ke N Derajat Kebebasan dan Kuantisasi Kanonik"
+---
+
+## Teorema Spektral Berdimensi-$N$ dan Transformasi Kanonik
+
+Sekarang tinjau suatu sistem skleronomik dengan $N$ simpangan tergeneralisasi $\boldsymbol{\eta} = (\eta_1, \dots, \eta_N)^\top \in \mathbb{R}^N$, yang dideskripsikan oleh Lagrangian kuadratik:
+
+$$
+L(\boldsymbol{\eta}, \dot{\boldsymbol{\eta}}) = \frac{1}{2}\dot{\boldsymbol{\eta}}^\top \mathbf{T}\dot{\boldsymbol{\eta}} - \frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta},
+$$
+
+di mana $\mathbf{T}, \mathbf{V} \in \mathbb{R}^{N \times N}$ adalah matriks riil simetris dengan $\mathbf{T}$ definit positif sejati. Karena $\mathbf{T}$ simetris dan definit positif, $\mathbf{T}$ dapat didiagonalisasi secara ortogonal dengan semua nilai eigen positif, sehingga memiliki akar kuadrat simetris definit positif yang unik $\mathbf{T}^{1/2}$ beserta inversnya $\mathbf{T}^{-1/2}$.
+
+Dengan mendefinisikan transformasi vektor eigen $\tilde{\mathbf{a}} = \mathbf{T}^{1/2}\mathbf{a}$ (atau $\mathbf{a} = \mathbf{T}^{-1/2}\tilde{\mathbf{a}}$), persamaan nilai eigen tergeneralisasi berdimensi-$N$, $(\mathbf{V} - \omega^2\mathbf{T})\mathbf{a} = \mathbf{0}$, berubah menjadi:
+
+$$
+\mathbf{V}\mathbf{T}^{-1/2}\tilde{\mathbf{a}} = \omega^2 \mathbf{T}\mathbf{T}^{-1/2}\tilde{\mathbf{a}} = \omega^2 \mathbf{T}^{1/2}\tilde{\mathbf{a}}.
+$$
+
+Mengalikan dari kiri oleh $\mathbf{T}^{-1/2}$ menghasilkan masalah nilai eigen simetris riil standar:
+
+$$
+\left(\mathbf{T}^{-1/2}\mathbf{V}\mathbf{T}^{-1/2}\right)\tilde{\mathbf{a}} = \omega^2\tilde{\mathbf{a}}.
+$$
+
+Perhatikan bahwa matriks $\tilde{\mathbf{V}} \equiv \mathbf{T}^{-1/2}\mathbf{V}\mathbf{T}^{-1/2}$ bersifat simetris riil karena
+
+$$
+\tilde{\mathbf{V}}^\top = (\mathbf{T}^{-1/2})^\top \mathbf{V}^\top (\mathbf{T}^{-1/2})^\top = \mathbf{T}^{-1/2}\mathbf{V}\mathbf{T}^{-1/2} = \tilde{\mathbf{V}}.
+$$
+
+Berdasarkan teorema spektral riil, selalu terdapat himpunan lengkap $N$ vektor eigen ortonormal riil $\{\tilde{\mathbf{a}}^{(\alpha)}\}_{\alpha=1}^N$ yang membentuk matriks ortogonal $\mathbf{Q}$ ($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_N$) sedemikian sehingga $\mathbf{Q}^\top \tilde{\mathbf{V}}\mathbf{Q} = \boldsymbol{\Omega}^2 \equiv \operatorname{diag}(\omega_1^2, \dots, \omega_N^2)$. Dengan mendefinisikan matriks modal $\mathbf{A} \equiv \mathbf{T}^{-1/2}\mathbf{Q} = \begin{pmatrix} \mathbf{a}^{(1)} & \cdots & \mathbf{a}^{(N)} \end{pmatrix}$, kedua matriks terdiagonalisasi secara simultan:
+
+$$
+\begin{aligned}
+\mathbf{A}^\top \mathbf{T}\mathbf{A} &= \mathbf{Q}^\top \mathbf{T}^{-1/2} \mathbf{T} \mathbf{T}^{-1/2} \mathbf{Q} = \mathbf{Q}^\top \mathbf{Q} = \mathbf{I}_N, \\
+\mathbf{A}^\top \mathbf{V}\mathbf{A} &= \mathbf{Q}^\top \left(\mathbf{T}^{-1/2} \mathbf{V} \mathbf{T}^{-1/2}\right) \mathbf{Q} = \boldsymbol{\Omega}^2 \equiv \operatorname{diag}(\omega_1^2, \dots, \omega_N^2).
+\end{aligned}
+$$
+
+Di bawah transformasi koordinat normal $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$, momentum kanonik yang konjugat terhadap $\boldsymbol{\eta}$ dan $\boldsymbol{\zeta}$ masing-masing adalah:
+
+$$
+\mathbf{p} = \frac{\partial L}{\partial \dot{\boldsymbol{\eta}}} = \mathbf{T}\dot{\boldsymbol{\eta}}, \qquad \boldsymbol{\pi} = \frac{\partial L}{\partial \dot{\boldsymbol{\zeta}}} = \dot{\boldsymbol{\zeta}},
+$$
+
+karena dalam koordinat normal $L(\boldsymbol{\zeta}, \dot{\boldsymbol{\zeta}}) = \frac{1}{2}\dot{\boldsymbol{\zeta}}^\top\dot{\boldsymbol{\zeta}} - \frac{1}{2}\boldsymbol{\zeta}^\top\boldsymbol{\Omega}^2\boldsymbol{\zeta}$. Menggunakan $\dot{\boldsymbol{\eta}} = \mathbf{A}\dot{\boldsymbol{\zeta}} = \mathbf{A}\boldsymbol{\pi}$ dan identitas $\mathbf{A}^\top \mathbf{T}\mathbf{A} = \mathbf{I}_N$ (yang berarti $\mathbf{T}\mathbf{A} = (\mathbf{A}^\top)^{-1}$), momentum bertransformasi secara kontragredien:
+
+$$
+\mathbf{p} = \mathbf{T}\mathbf{A}\boldsymbol{\pi} = (\mathbf{A}^\top)^{-1}\boldsymbol{\pi} \iff \boldsymbol{\pi} = \mathbf{A}^\top \mathbf{p}.
+$$
+
+Untuk membuktikan bahwa transformasi $(\boldsymbol{\eta}, \mathbf{p}) \mapsto (\boldsymbol{\zeta}, \boldsymbol{\pi})$ adalah **transformasi kanonik** sejati, kita hitung kurung Poisson (*Poisson brackets*) fundamental dari $(\boldsymbol{\zeta}, \boldsymbol{\pi})$ terhadap $(\boldsymbol{\eta}, \mathbf{p})$. Mengingat $\boldsymbol{\zeta} = \mathbf{A}^{-1}\boldsymbol{\eta} = \mathbf{A}^\top \mathbf{T}\boldsymbol{\eta}$, kita tuliskan secara komponen:
+
+$$
+\zeta_\alpha = \sum_{j=1}^N (\mathbf{A}^\top\mathbf{T})_{\alpha j} \eta_j, \qquad \pi_\beta = \sum_{k=1}^N (\mathbf{A}^\top)_{\beta k} p_k.
+$$
+
+Kurung Poisson dua fungsi $F, G$ terhadap $(\boldsymbol{\eta}, \mathbf{p})$ didefinisikan sebagai
+
+$$
+\left\{F, G\right\}_{\boldsymbol{\eta},\mathbf{p}} \equiv \sum_{l=1}^N \left(\frac{\partial F}{\partial \eta_l}\frac{\partial G}{\partial p_l} - \frac{\partial F}{\partial p_l}\frac{\partial G}{\partial \eta_l}\right).
+$$
+
+Oleh karena itu:
+
+$$
+\begin{aligned}
+\left\{\zeta_\alpha, \pi_\beta\right\}_{\boldsymbol{\eta}, \mathbf{p}} &= \sum_{l=1}^{N} \left(\frac{\partial \zeta_\alpha}{\partial \eta_l}\frac{\partial \pi_\beta}{\partial p_l} - \underbrace{\frac{\partial \zeta_\alpha}{\partial p_l}}_{=0}\underbrace{\frac{\partial \pi_\beta}{\partial \eta_l}}_{=0}\right) \\
+&= \sum_{l=1}^{N} \left(\mathbf{A}^\top \mathbf{T}\right)_{\alpha l} \left(\mathbf{A}^\top\right)_{\beta l} = \sum_{l=1}^N \left(\mathbf{A}^\top \mathbf{T}\right)_{\alpha l} A_{l \beta} = \left(\mathbf{A}^\top \mathbf{T}\mathbf{A}\right)_{\alpha\beta} = \delta_{\alpha\beta},
+\end{aligned}
+$$
+
+sedangkan $\{\zeta_\alpha, \zeta_\beta\}_{\boldsymbol{\eta},\mathbf{p}} = 0$ (karena tidak bergantung pada $\mathbf{p}$) dan $\{\pi_\alpha, \pi_\beta\}_{\boldsymbol{\eta},\mathbf{p}} = 0$ (karena tidak bergantung pada $\boldsymbol{\eta}$).
+
+Selanjutnya, melakukan transformasi Legendre $H = \boldsymbol{\pi}^\top \dot{\boldsymbol{\zeta}} - L$ menggunakan $\dot{\boldsymbol{\zeta}} = \boldsymbol{\pi}$ memberikan Hamiltonian klasik dari $N$ osilator harmonik bermassa satuan yang saling terpisah:
+
+$$
+H(\boldsymbol{\zeta}, \boldsymbol{\pi}) = \sum_{\alpha=1}^N \pi_\alpha^2 - \sum_{\alpha=1}^N \frac{1}{2}\left(\pi_\alpha^2 - \omega_\alpha^2 \zeta_\alpha^2\right) = \sum_{\alpha=1}^{N} \frac{1}{2}\left(\pi_\alpha^2 + \omega_\alpha^2 \zeta_\alpha^2\right).
+$$
+
+## Kuantisasi Kanonik dan Struktur Ruang Fock
+
+Dengan mengasumsikan kesetimbangan stabil sejati ($\omega_\alpha > 0$ untuk seluruh $\alpha = 1, \dots, N$), kita melakukan kuantisasi kanonik dengan mempromosikan peubah kanonik klasik $(\zeta_\alpha, \pi_\alpha)$ menjadi operator Hermitean $(\hat{\zeta}_\alpha, \hat{\pi}_\alpha)$ yang bekerja pada ruang Hilbert hasil kali tensor $\mathcal{H} = \bigotimes_{\alpha=1}^N \mathcal{H}_\alpha$. Aturan kuantisasi Dirac menggantikan kurung Poisson dengan komutator melalui $\{\cdot,\cdot\} \to \frac{1}{i\hbar}[\cdot,\cdot]$:
+
+$$
+\left[\hat{\zeta}_\alpha, \hat{\pi}_\beta\right] = i\hbar\,\delta_{\alpha\beta}, \qquad \left[\hat{\zeta}_\alpha, \hat{\zeta}_\beta\right] = 0, \qquad \left[\hat{\pi}_\alpha, \hat{\pi}_\beta\right] = 0.
+$$
+
+Untuk setiap modus $\alpha \in \{1, \dots, N\}$, definisikan operator anihilasi dan kreasi bosonik tak-berdimensi (*ladder operators*):
+
+$$
+\hat{a}_\alpha = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right), \qquad \hat{a}_\alpha^\dagger = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha - \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right).
+$$
+
+Mari kita verifikasi secara eksplisit bahwa keduanya memenuhi aljabar komutasi Weyl-Heisenberg:
+
+$$
+\begin{aligned}
+\left[\hat{a}_\alpha, \hat{a}_\beta^\dagger\right] &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left[\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha, \hat{\zeta}_\beta - \frac{i}{\omega_\beta}\hat{\pi}_\beta\right] \\
+&= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left( \underbrace{\left[\hat{\zeta}_\alpha, \hat{\zeta}_\beta\right]}_{=0} - \frac{i}{\omega_\beta}\left[\hat{\zeta}_\alpha, \hat{\pi}_\beta\right] + \frac{i}{\omega_\alpha}\left[\hat{\pi}_\alpha, \hat{\zeta}_\beta\right] + \underbrace{\frac{1}{\omega_\alpha\omega_\beta}\left[\hat{\pi}_\alpha, \hat{\pi}_\beta\right]}_{=0} \right) \\
+&= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left( -\frac{i}{\omega_\beta}(i\hbar\delta_{\alpha\beta}) + \frac{i}{\omega_\alpha}(-i\hbar\delta_{\alpha\beta}) \right) = \frac{\omega_\alpha}{2\hbar}\left(\frac{2\hbar}{\omega_\alpha}\delta_{\alpha\beta}\right) = \delta_{\alpha\beta},
+\end{aligned}
+$$
+
+dan dengan cara yang sama $[\hat{a}_\alpha, \hat{a}_\beta] = 0$ serta $[\hat{a}_\alpha^\dagger, \hat{a}_\beta^\dagger] = 0$. Membalik hubungan definisi di atas (dengan menjumlahkan dan mengurangkan $\hat{a}_\alpha$ dan $\hat{a}_\alpha^\dagger$) menghasilkan operator kuadratur:
+
+$$
+\hat{\zeta}_\alpha = \sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right), \qquad \hat{\pi}_\alpha = -i\sqrt{\frac{\hbar\omega_\alpha}{2}}\left(\hat{a}_\alpha - \hat{a}_\alpha^\dagger\right).
+$$
+
+Sekarang substitusikan $\hat{\zeta}_\alpha$ dan $\hat{\pi}_\alpha$ ke dalam Hamiltonian kuantum $\hat{H} = \sum_{\alpha=1}^N \frac{1}{2}(\hat{\pi}_\alpha^2 + \omega_\alpha^2 \hat{\zeta}_\alpha^2)$ secara terperinci:
+
+$$
+\begin{aligned}
+\hat{\pi}_\alpha^2 &= -\frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha^2 - \hat{a}_\alpha\hat{a}_\alpha^\dagger - \hat{a}_\alpha^\dagger\hat{a}_\alpha + (\hat{a}_\alpha^\dagger)^2\right), \\
+\omega_\alpha^2\hat{\zeta}_\alpha^2 &= +\frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha^2 + \hat{a}_\alpha\hat{a}_\alpha^\dagger + \hat{a}_\alpha^\dagger\hat{a}_\alpha + (\hat{a}_\alpha^\dagger)^2\right).
+\end{aligned}
+$$
+
+Ketika keduanya dijumlahkan, suku $\hat{a}_\alpha^2$ dan $(\hat{a}_\alpha^\dagger)^2$ saling meniadakan secara identik:
+
+$$
+\frac{1}{2}\left(\hat{\pi}_\alpha^2 + \omega_\alpha^2\hat{\zeta}_\alpha^2\right) = \frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha\hat{a}_\alpha^\dagger + \hat{a}_\alpha^\dagger\hat{a}_\alpha\right).
+$$
+
+Menggunakan relasi komutasi $\hat{a}_\alpha\hat{a}_\alpha^\dagger = \hat{a}_\alpha^\dagger\hat{a}_\alpha + 1$, kita peroleh bentuk diagonal Hamiltonian kuantum:
+
+$$
+\hat{H} = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{a}_\alpha^\dagger\hat{a}_\alpha + \frac{1}{2}\right) = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{n}_\alpha + \frac{1}{2}\right), \qquad \hat{n}_\alpha \equiv \hat{a}_\alpha^\dagger\hat{a}_\alpha.
+$$
+
+Keadaan eigen energi adalah keadaan Fock hasil kali tensor yang dibangun dari keadaan vakum $|0, \dots, 0\rangle$ (yang memenuhi $\hat{a}_\alpha|0,\dots,0\rangle = 0$ untuk semua $\alpha$):
+
+$$
+|n_1, \dots, n_N\rangle = \prod_{\alpha=1}^N \frac{(\hat{a}_\alpha^\dagger)^{n_\alpha}}{\sqrt{n_\alpha!}}|0, \dots, 0\rangle, \qquad E_{n_1, \dots, n_N} = \sum_{\alpha=1}^N \hbar\omega_\alpha\left(n_\alpha + \frac{1}{2}\right).
+$$
+
+Transformasi balik melalui $\hat{\boldsymbol{\eta}} = \mathbf{A}\hat{\boldsymbol{\zeta}}$ menyatakan operator simpangan fisis sebagai superposisi linear dari eksitasi modus normal terkuantisasi:
+
+$$
+\hat{\eta}_j = \sum_{\alpha=1}^{N} A_{j\alpha}\sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right).
+$$
+
+![Spektrum tangga energi osilator harmonik kuantum untuk modus normal $\alpha$. Energi titik nol (*zero-point energy*, ZPE) sebesar $\frac{1}{2}\hbar\omega_\alpha$ muncul akibat ketidakkomutatifan $[\hat{\zeta}_\alpha, \hat{\pi}_\alpha] = i\hbar$.](assets/figures/fig4_fock_ladder.svg){#fig-fock-ladder}

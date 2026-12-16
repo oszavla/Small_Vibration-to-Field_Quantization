@@ -1,0 +1,952 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==============================================================================
+% PAKET DASAR & BAHASA
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ==============================================================================
+% TATA LETAK HALAMAN & TIPOGRAFI
+% ==============================================================================
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+% ==============================================================================
+% MATEMATIKA & SIMBOL FISIKA
+% ==============================================================================
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{bm}
+
+% ==============================================================================
+% GRAFIK & ILUSTRASI (TikZ & PGFPlots)
+% ==============================================================================
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{
+    arrows.meta,
+    decorations.pathmorphing,
+    decorations.markings,
+    patterns,
+    calc,
+    positioning,
+    shapes.geometric,
+    backgrounds
+}
+
+% ==============================================================================
+% KOTAK TEOREMA & RINGKASAN
+% ==============================================================================
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\definecolor{primaryblue}{RGB}{22, 62, 115}
+\definecolor{accentteal}{RGB}{0, 115, 119}
+\definecolor{warmamber}{RGB}{180, 95, 6}
+\definecolor{softgray}{RGB}{246, 248, 250}
+\definecolor{bordergray}{RGB}{205, 214, 224}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    citecolor=accentteal,
+    urlcolor=primaryblue,
+    pdftitle={Dari Ekspansi Taylor Multivariabel hingga Teori Medan Fonon Kuantum dan Termodinamika Debye},
+    pdfauthor={Monograf Fisika Teoretis}
+}
+
+% Gaya Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{gray} Monograf Fisika Teoretis}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Gaya Judul Bagian
+\titleformat{\section}
+  {\Large\bfseries\color{primaryblue}}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{primaryblue!85!black}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{accentteal!90!black}}
+  {\thesubsubsection}{0.6em}{}
+
+% Kotak Penurunan / Sorotan Fisika
+\newtcolorbox{derivationbox}[1][]{
+    colback=softgray,
+    colframe=primaryblue!60!white,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    arc=2mm,
+    boxrule=0.6pt,
+    left=3mm, right=3mm, top=2mm, bottom=2mm
+}
+
+\newtcolorbox{physicsnote}[1][]{
+    colback=accentteal!5!white,
+    colframe=accentteal!75!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    arc=2mm,
+    boxrule=0.6pt,
+    left=3mm, right=3mm, top=2mm, bottom=2mm
+}
+
+% Makro Matematika Praktis
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdm}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\tdd}[2]{\frac{\dd^2 #1}{\dd #2^2}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\braket}[2]{\left\langle #1 \middle| #2 \right\rangle}
+\newcommand{\comm}[2]{\left[#1, #2\right]}
+\newcommand{\pb}[2]{\left\{#1, #2\right\}}
+\newcommand{\evalat}[1]{\left.#1\right|}
+\newcommand{\order}[1]{\mathcal{O}\left(#1\right)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+
+% ==============================================================================
+% DOKUMEN UTAMA
+% ==============================================================================
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\small\textsc{Monograf Fisika Teoretis \& Mekanika Kuantum}\par}
+    \vspace{0.8cm}
+    {\Huge\bfseries\color{primaryblue} Dari Ekspansi Taylor Multivariabel hingga Teori Medan Fonon Kuantum dan Termodinamika Debye\par}
+    \vspace{0.6cm}
+    {\Large\color{accentteal} Transisi Matematis dari Mekanika Analitik Klasik menuju Mekanika Kuantum dan Teori Medan Kuantum melalui Osilator Harmonik\par}
+    \vspace{1.2cm}
+    \rule{\textwidth}{0.8pt}\\[0.4cm]
+    \begin{minipage}{0.9\textwidth}
+        \small
+        \textbf{Abstrak.} Monograf ini menyajikan suatu alur matematis dan fisis yang utuh (\textit{self-contained}) mulai dari kalkulus multivariabel lokal hingga teori medan kuantum zat padat (\textit{condensed matter quantum field theory}) dan termodinamika statistik. Dimulai dari deret Taylor multivariabel umum, kita melinierkan dinamika sistem mekanis tergandeng di sekitar konfigurasi kesetimbangan stabil, membuktikan teorema spektral dan $\mathbf{T}$-ortogonalitas dari \textit{normal modes}, serta mengonstruksi transformasi kanonik menuju osilator harmonik yang saling bebas (\textit{decoupled}). Dengan mempromosikan koordinat normal tersebut menjadi operator tak-komutatif melalui kuantisasi kanonik, diperoleh deskripsi ruang Fock (\textit{Fock space}) bagi getaran kisi terkuantisasi. Pengambilan limit kontinu elastik ($N \to \infty$, $a \to 0$) menghasilkan teori medan skalar fonon berdimensi $(1+1)$ dengan kebergantungan eksplisit pada konstanta Planck ($\hbar$). Akhirnya, penerapan mekanika statistik ansambel kanonik pada Hamiltonian fonon terkuantisasi-kedua menghasilkan integral kapasitas kalor Debye secara eksak beserta hukum penskalaan asimtotiknya dalam satu dan tiga dimensi spasial.
+    \end{minipage}\\[0.4cm]
+    \rule{\textwidth}{0.8pt}
+    \vfill
+    {\large Disusun dalam \LaTeX{}\par}
+    \vspace{0.5cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% BAGIAN 1
+% ==============================================================================
+\section{Deret Taylor Multivariabel dan Aproksimasi Kuadratik Lokal}
+
+\subsection{Formulasi Umum di Ruang $\mathbb{R}^n$}
+
+Misalkan $f: U \subseteq \mathbb{R}^n \to \mathbb{R}$ adalah fungsi bernilai skalar yang mulus (\textit{smooth}) dari $n$ peubah $\mathbf{x} = (x_1, x_2, \dots, x_n)^\top$, yang memiliki turunan parsial kontinu hingga semua orde yang diperlukan pada suatu lingkungan buka (\textit{open neighborhood}) $U$ di sekitar titik ekspansi $\mathbf{a} = (a_1, a_2, \dots, a_n)^\top$. Dengan mendefinisikan vektor simpangan (\textit{displacement vector}) $\mathbf{h} = \mathbf{x} - \mathbf{a}$, deret Taylor multivariabel tak-hingga dapat dituliskan secara ringkas menggunakan notasi multi-indeks.
+
+Misalkan $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \dots, \alpha_n) \in \mathbb{N}_0^n$ adalah $n$-tupel bilangan bulat tak-negatif dengan orde $|\boldsymbol{\alpha}| = \sum_{i=1}^n \alpha_i$, faktorial $\boldsymbol{\alpha}! = \prod_{i=1}^n \alpha_i!$, monomial $\mathbf{h}^{\boldsymbol{\alpha}} = \prod_{i=1}^n h_i^{\alpha_i}$, serta operator turunan parsial campuran:
+\begin{equation}
+    D^{\boldsymbol{\alpha}} f(\mathbf{a}) \equiv \evalat{\frac{\partial^{|\boldsymbol{\alpha}|} f(\mathbf{x})}{\partial x_1^{\alpha_1} \partial x_2^{\alpha_2} \cdots \partial x_n^{\alpha_n}}}_{\mathbf{x}=\mathbf{a}}.
+\end{equation}
+Untuk menurunkan bentuk ekspansi deret Taylor multivariabel dari bentuk satu peubahnya, definisikan fungsi bantu satu peubah $g(t) \equiv f(\mathbf{a} + t\mathbf{h})$ untuk $t \in [0, 1]$. Menggunakan aturan rantai berulang kali:
+\begin{align}
+    g'(t) &= \sum_{i=1}^n h_i \pd{f}{x_i}(\mathbf{a} + t\mathbf{h}) = \left(\sum_{i=1}^n h_i \pd{}{x_i}\right) f(\mathbf{a} + t\mathbf{h}), \\
+    g''(t) &= \sum_{i=1}^n \sum_{j=1}^n h_i h_j \pdm{f}{x_i}{x_j}(\mathbf{a} + t\mathbf{h}) = \left(\sum_{i=1}^n h_i \pd{}{x_i}\right)^2 f(\mathbf{a} + t\mathbf{h}),
+\end{align}
+dan secara induktif untuk turunan ke-$k$:
+\begin{equation}
+    g^{(k)}(t) = \left(\sum_{i=1}^n h_i \pd{}{x_i}\right)^k f(\mathbf{a} + t\mathbf{h}).
+\end{equation}
+Ekspansi Maclaurin satu peubah $g(1) = \sum_{k=0}^\infty \frac{g^{(k)}(0)}{k!}$ bersama teorema multinomial $\left(\sum_{i=1}^n h_i \partial_{x_i}\right)^k = \sum_{|\boldsymbol{\alpha}|=k} \frac{k!}{\boldsymbol{\alpha}!} \mathbf{h}^{\boldsymbol{\alpha}} D^{\boldsymbol{\alpha}}$ menghasilkan ekspansi Taylor multivariabel di sekitar $\mathbf{a}$:
+\begin{equation}
+    f(\mathbf{a} + \mathbf{h}) = \sum_{k=0}^{\infty} \frac{1}{k!} \left( \sum_{i=1}^{n} h_i \frac{\partial}{\partial x_i} \right)^k f(\mathbf{a}) = \sum_{|\boldsymbol{\alpha}| = 0}^{\infty} \frac{D^{\boldsymbol{\alpha}} f(\mathbf{a})}{\boldsymbol{\alpha}!} \mathbf{h}^{\boldsymbol{\alpha}}.
+\end{equation}
+
+Pemotongan (\textit{truncation}) deret ini hingga orde kedua ($k=0, 1, 2$) memberikan:
+\begin{equation}
+    f(\mathbf{a} + \mathbf{h}) \approx f(\mathbf{a}) + \sum_{i=1}^n \evalat{\pd{f}{x_i}}_{\mathbf{a}} h_i + \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n \evalat{\pdm{f}{x_i}{x_j}}_{\mathbf{a}} h_i h_j.
+\end{equation}
+Dalam bentuk matriks-vektor, suku linear dan kuadratik di atas ditulis sebagai:
+\begin{equation}
+    f(\mathbf{a} + \mathbf{h}) \approx f(\mathbf{a}) + \nabla f(\mathbf{a})^\top \mathbf{h} + \frac{1}{2} \mathbf{h}^\top \mathbf{H}_f(\mathbf{a}) \mathbf{h},
+\end{equation}
+di mana $\nabla f(\mathbf{a})$ adalah vektor kolom gradien dengan komponen $(\nabla f)_i = \evalat{\pd{f}{x_i}}_{\mathbf{a}}$, dan $\mathbf{H}_f(\mathbf{a})$ adalah matriks \textit{Hessian} simetris berukuran $n \times n$ dengan elemen:
+\begin{equation}
+    (\mathbf{H}_f)_{ij} = \evalat{\pdm{f}{x_i}{x_j}}_{\mathbf{a}} = (\mathbf{H}_f)_{ji},
+\end{equation}
+yang kesimetriannya dijamin oleh teorema Schwarz mengenai kesamaan turunan parsial campuran untuk fungsi yang terdiferensialkan kontinu dua kali ($C^2$).
+
+\subsection{Ekspansi Energi Potensial di Sekitar Kesetimbangan Mekanis}
+
+Tinjau suatu sistem mekanis konservatif yang dideskripsikan oleh dua koordinat tergeneralisasi (\textit{generalized coordinates}) $(q_1, q_2)$ dengan fungsi energi potensial mulus $V(q_1, q_2)$. Misalkan $\mathbf{q}^{(0)} = (q_1^{(0)}, q_2^{(0)})^\top$ menyatakan konfigurasi kesetimbangan, dan definisikan simpangan tergeneralisasi kecil $\eta_j$ melalui:
+\begin{equation}
+    \eta_j \equiv q_j - q_j^{(0)} \iff q_j = q_j^{(0)} + \eta_j \qquad (j = 1, 2).
+\end{equation}
+Dengan mengekspansikan $V(q_1, q_2)$ dalam deret Taylor multivariabel di sekitar $\mathbf{q}^{(0)}$, kita peroleh:
+\begin{equation}
+    V(q_1, q_2) = V(q_1^{(0)}, q_2^{(0)}) + \sum_{j=1}^{2} \evalat{\pd{V}{q_j}}_{0} \eta_j + \frac{1}{2!} \sum_{j=1}^{2} \sum_{k=1}^{2} \evalat{\pdm{V}{q_j}{q_k}}_{0} \eta_j \eta_k + \order{\eta^3},
+\end{equation}
+di mana subskrip $|_0$ menandakan evaluasi pada titik kesetimbangan $\mathbf{q}^{(0)}$. Tiga penyederhanaan fisis mendasar segera berlaku:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Hilangnya Suku Orde Pertama:} Pada kesetimbangan mekanis, semua gaya tergeneralisasi $Q_j$ lenyap secara identik:
+    \begin{equation}
+        Q_j^{(0)} = -\evalat{\pd{V}{q_j}}_{0} = 0 \qquad (j = 1, 2).
+    \end{equation}
+    \item \textbf{Kebebasan \textit{Gauge} Energi Referensi:} Konstanta potensial kesetimbangan $V_0 \equiv V(q_1^{(0)}, q_2^{(0)})$ tidak berkontribusi terhadap persamaan gerak (karena turunan terhadap koordinat maupun waktu bernilai nol), sehingga dapat ditetapkan bernilai nol ($V_0 = 0$) melalui pergeseran tingkat acuan energi nol.
+    \item \textbf{Definisi Matriks Kekakuan (\textit{Stiffness Matrix}):} Definisikan matriks \textit{Hessian} riil dan simetris berukuran $2 \times 2$, yaitu $\mathbf{V}$, dengan elemen:
+    \begin{equation}
+        V_{jk} \equiv \evalat{\pdm{V}{q_j}{q_k}}_{0} = V_{kj}.
+    \end{equation}
+\end{enumerate}
+
+Dengan mengabaikan suku anharmonik orde kubik dan lebih tinggi $\order{\eta^3}$ untuk osilasi kecil, energi potensial tereduksi menjadi bentuk kuadratik homogen:
+\begin{equation}
+    V(\eta_1, \eta_2) \approx \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} V_{jk}\eta_j\eta_k = \frac{1}{2} V_{11}\eta_1^2 + V_{12}\eta_1\eta_2 + \frac{1}{2} V_{22}\eta_2^2 = \frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta},
+\end{equation}
+di mana $\boldsymbol{\eta} = (\eta_1, \eta_2)^\top$. Agar $\mathbf{q}^{(0)}$ merepresentasikan \textbf{kesetimbangan stabil} (minimum lokal sejati dari $V$), matriks $\mathbf{V}$ harus bersifat definit positif sejati (\textit{strictly positive definite}), yang menurut kriteria Sylvester menuntut kedua minor utama terdepannya positif:
+\begin{equation}
+    V_{11} > 0 \qquad \text{dan} \qquad \det \mathbf{V} = V_{11}V_{22} - V_{12}^2 > 0.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->, thick] (-2.6, 0) -- (2.8, 0) node[right] {$q$};
+            \draw[->, thick] (0, -0.3) -- (0, 3.6) node[above] {$V(q)$};
+            % Potensial anharmonik asli: V(q) = 0.5*(q-0.5)^2 - 0.12*(q-0.5)^3 + 0.04*(q-0.5)^4 + 0.6
+            \draw[primaryblue, very thick, domain=-1.5:2.4, samples=80]
+                plot (\x, {0.6 + 0.55*(\x-0.5)^2 - 0.14*(\x-0.5)^3 + 0.045*(\x-0.5)^4});
+            % Aproksimasi kuadratik harmonik
+            \draw[warmamber, thick, dashed, domain=-1.4:2.3, samples=80]
+                plot (\x, {0.6 + 0.55*(\x-0.5)^2});
+            % Titik kesetimbangan
+            \draw[dotted, gray] (0.5, 0) -- (0.5, 0.6);
+            \fill[primaryblue] (0.5, 0.6) circle (2.2pt);
+            \node[below] at (0.5, 0) {$q^{(0)}$};
+            % Garis singgung nol
+            \draw[accentteal, thick] (-0.4, 0.6) -- (1.4, 0.6);
+            \node[accentteal, right] at (1.35, 0.6) {\scriptsize $\pd{V}{q}\big|_0 = 0$};
+            % Simpangan eta
+            \draw[<->, thick] (0.5, 0.25) -- (1.3, 0.25) node[midway, below] {\scriptsize $\eta$};
+            \draw[dotted, gray] (1.3, 0) -- (1.3, 0.95);
+            % Legenda
+            \node[primaryblue, right] at (1.2, 2.7) {\scriptsize $V(q)$ sejati};
+            \node[warmamber, right] at (1.2, 2.2) {\scriptsize $\approx V_0 + \frac{1}{2}V''_0 \eta^2$};
+        \end{tikzpicture}
+        \caption{Aproksimasi harmonik lokal 1D}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw[->, thick] (-2.4, 0) -- (2.5, 0) node[right] {$\eta_1$};
+            \draw[->, thick] (0, -2.0) -- (0, 2.2) node[above] {$\eta_2$};
+            % Kontur elips miring dari V(eta_1, eta_2) = const
+            \begin{scope}[rotate=30]
+                \draw[primaryblue, thick] (0,0) ellipse (0.7 and 0.42);
+                \draw[primaryblue, thick] (0,0) ellipse (1.25 and 0.75);
+                \draw[primaryblue, thick] (0,0) ellipse (1.8 and 1.08);
+            \end{scope}
+            \fill[warmamber] (0,0) circle (2.5pt);
+            \node[below right] at (0.05, -0.05) {\scriptsize $\mathbf{q}^{(0)}$};
+            \node[primaryblue] at (1.6, 1.35) {\scriptsize $\frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta} = E_n$};
+        \end{tikzpicture}
+        \caption{Kontur ekuipotensial 2D ($\mathbf{V} > 0$)}
+    \end{subfigure}
+    \caption{Ilustrasi ekspansi potensial di sekitar titik kesetimbangan stabil: (a) parabola kuadratik mendekati sumur potensial anharmonik untuk simpangan kecil $\eta$, dan (b) kurva tingkat energi potensial $\frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta} = \text{konstan}$ membentuk elips tertutup karena $\mathbf{V}$ definit positif.}
+    \label{fig:taylor_potential}
+\end{figure}
+
+% ==============================================================================
+% BAGIAN 2
+% ==============================================================================
+\section{Formulasi Lagrangian untuk Osilasi Kecil dan Persamaan Sekuler}
+
+\subsection{Ekspansi Kuadratik Energi Kinetik}
+
+Untuk sistem mekanis yang tunduk pada kendala holonomik skleronomik (kendala yang tidak bergantung waktu secara eksplisit, yakni $\mathbf{r}_a = \mathbf{r}_a(q_1, q_2)$), kecepatan partikel ke-$a$ adalah $\dot{\mathbf{r}}_a = \sum_{j=1}^2 \pd{\mathbf{r}_a}{q_j} \dot{q}_j$. Oleh karena itu, energi kinetik total $T = \sum_a \frac{1}{2} m_a |\dot{\mathbf{r}}_a|^2$ merupakan fungsi kuadratik homogen dari kecepatan tergeneralisasi $\dot{q}_j$:
+\begin{equation}
+    T(q_1, q_2, \dot{q}_1, \dot{q}_2) = \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} m_{jk}(q_1, q_2)\,\dot{q}_j \dot{q}_k,
+\end{equation}
+di mana koefisien inersia yang bergantung konfigurasi didefinisikan oleh $m_{jk}(q_1, q_2) \equiv \sum_a m_a \pd{\mathbf{r}_a}{q_j} \cdot \pd{\mathbf{r}_a}{q_k}$, sehingga bersifat simetris ($m_{jk} = m_{kj}$).
+
+Dengan mensubstitusikan $q_j = q_j^{(0)} + \eta_j$, diperoleh $\dot{q}_j = \dot{\eta}_j$ karena $q_j^{(0)}$ konstan. Ekspansi Taylor dari $m_{jk}(q_1, q_2)$ di sekitar $\mathbf{q}^{(0)}$ menghasilkan:
+\begin{equation}
+    m_{jk}(q_1, q_2) = m_{jk}(q_1^{(0)}, q_2^{(0)}) + \sum_{l=1}^{2} \evalat{\pd{m_{jk}}{q_l}}_{0} \eta_l + \order{\eta^2}.
+\end{equation}
+Substitusi ke dalam ekspresi energi kinetik memberikan:
+\begin{equation}
+    T = \frac{1}{2}\sum_{j,k=1}^2 m_{jk}(q_1^{(0)}, q_2^{(0)})\dot{\eta}_j\dot{\eta}_k + \frac{1}{2}\sum_{j,k,l=1}^2 \evalat{\pd{m_{jk}}{q_l}}_{0}\eta_l\dot{\eta}_j\dot{\eta}_k + \order{\eta^2\dot{\eta}^2}.
+\end{equation}
+Karena hasil kali kecepatan $\dot{\eta}_j\dot{\eta}_k$ sudah berorde kedua dalam besaran kecil, suku koreksi linear $\eta_l \dot{\eta}_j \dot{\eta}_k$ berorde ketiga ($\order{\eta\dot{\eta}^2}$) dan harus diabaikan agar konsisten dengan pemotongan potensial pada orde kuadratik. Dengan mendefinisikan matriks massa kesetimbangan konstan $\mathbf{T}$ dengan komponen:
+\begin{equation}
+    T_{jk} \equiv m_{jk}(q_1^{(0)}, q_2^{(0)}) = T_{kj},
+\end{equation}
+energi kinetik kuadratik mengambil bentuk:
+\begin{equation}
+    T(\dot{\eta}_1, \dot{\eta}_2) \approx \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} T_{jk}\dot{\eta}_j\dot{\eta}_k = \frac{1}{2}\dot{\boldsymbol{\eta}}^\top \mathbf{T}\dot{\boldsymbol{\eta}}, \qquad \mathbf{T} = \begin{pmatrix} T_{11} & T_{12} \\ T_{12} & T_{22} \end{pmatrix}.
+\end{equation}
+Karena energi kinetik fisis selalu bernilai positif sejati untuk setiap vektor kecepatan tak-nol $\dot{\boldsymbol{\eta}} \neq \mathbf{0}$, matriks $\mathbf{T}$ dijamin merupakan matriks riil, simetris, dan \textbf{definit positif} ($T_{11} > 0$ dan $\det \mathbf{T} = T_{11}T_{22} - T_{12}^2 > 0$).
+
+\subsection{Persamaan Euler-Lagrange Terlinierisasi}
+
+Dengan membentuk Lagrangian kuadratik $L = T - V$:
+\begin{equation}
+    L(\boldsymbol{\eta}, \dot{\boldsymbol{\eta}}) = \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} \left( T_{jk}\dot{\eta}_j\dot{\eta}_k - V_{jk}\eta_j\eta_k \right),
+\end{equation}
+kita terapkan persamaan Euler-Lagrange untuk setiap koordinat $\eta_i$ ($i = 1, 2$):
+\begin{equation}
+    \td{}{t}\left(\pd{L}{\dot{\eta}_i}\right) - \pd{L}{\eta_i} = 0.
+\end{equation}
+Mari kita turunkan kedua turunan parsial secara eksplisit menggunakan aturan hasil kali dan sifat $\pd{\dot{\eta}_j}{\dot{\eta}_i} = \delta_{ij}$ serta kesimetrian $T_{ik} = T_{ki}$:
+\begin{align}
+    \pd{L}{\dot{\eta}_i} &= \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} T_{jk} \pd{}{\dot{\eta}_i}\left(\dot{\eta}_j \dot{\eta}_k\right) = \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} T_{jk}\left(\delta_{ij}\dot{\eta}_k + \dot{\eta}_j\delta_{ik}\right) \nonumber \\
+    &= \frac{1}{2}\left(\sum_{k=1}^2 T_{ik}\dot{\eta}_k + \sum_{j=1}^2 T_{ji}\dot{\eta}_j\right) = \frac{1}{2}\left(\sum_{k=1}^2 T_{ik}\dot{\eta}_k + \sum_{k=1}^2 T_{ik}\dot{\eta}_k\right) = \sum_{k=1}^{2} T_{ik}\dot{\eta}_k.
+\end{align}
+Oleh karena itu, turunan waktunya adalah $\td{}{t}\left(\pd{L}{\dot{\eta}_i}\right) = \sum_{k=1}^2 T_{ik}\ddot{\eta}_k$. Secara analog, menggunakan $\pd{\eta_j}{\eta_i} = \delta_{ij}$ dan $V_{ik} = V_{ki}$:
+\begin{equation}
+    \pd{L}{\eta_i} = -\frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} V_{jk}\left(\delta_{ij}\eta_k + \eta_j\delta_{ik}\right) = -\sum_{k=1}^{2} V_{ik}\eta_k.
+\end{equation}
+Substitusi kedua hasil tersebut ke dalam persamaan Euler-Lagrange menghasilkan sistem persamaan diferensial orde kedua yang linear, homogen, dan tergandeng:
+\begin{equation}
+    \sum_{k=1}^{2} \left( T_{ik}\ddot{\eta}_k + V_{ik}\eta_k \right) = 0 \quad (i = 1, 2) \iff \mathbf{T}\ddot{\boldsymbol{\eta}} + \mathbf{V}\boldsymbol{\eta} = \mathbf{0}.
+\end{equation}
+
+\subsection{Ansatz Modus Normal dan Persamaan Sekuler}
+
+Untuk memperoleh solusi osilasi sinkron di mana seluruh koordinat berosilasi pada satu frekuensi sudut karakteristik $\omega$ yang sama, kita substitusikan ansatz harmonik kompleks $\boldsymbol{\eta}(t) = \mathbf{a}e^{-i\omega t}$ (dengan simpangan fisis dipahami sebagai bagian riil $\RePart[\boldsymbol{\eta}(t)]$). Menghitung turunan waktu kedua memberikan $\ddot{\boldsymbol{\eta}}(t) = -\omega^2 \mathbf{a}e^{-i\omega t}$, sehingga:
+\begin{equation}
+    -\omega^2 \mathbf{T}\mathbf{a}e^{-i\omega t} + \mathbf{V}\mathbf{a}e^{-i\omega t} = \mathbf{0} \implies \left(\mathbf{V} - \omega^2\mathbf{T}\right)\mathbf{a} = \mathbf{0},
+\end{equation}
+karena $e^{-i\omega t} \neq 0$ untuk semua $t$. Sistem aljabar linear homogen ini memiliki vektor amplitudo tak-trivial $\mathbf{a} \neq \mathbf{0}$ jika dan hanya jika matriks koefisiennya singular, yang menghasilkan \textbf{persamaan sekuler (karakteristik)}:
+\begin{equation}
+    \det\left(\mathbf{V} - \omega^2\mathbf{T}\right) = \det \begin{pmatrix} V_{11} - \omega^2 T_{11} & V_{12} - \omega^2 T_{12} \\ V_{12} - \omega^2 T_{12} & V_{22} - \omega^2 T_{22} \end{pmatrix} = 0.
+\end{equation}
+Ekspansi determinan $2 \times 2$ ini secara eksplisit memberikan:
+\begin{align}
+    (V_{11} - \omega^2 T_{11})(V_{22} - \omega^2 T_{22}) - (V_{12} - \omega^2 T_{12})^2 &= 0 \nonumber \\
+    (T_{11}T_{22} - T_{12}^2)\omega^4 - (V_{11}T_{22} + V_{22}T_{11} - 2V_{12}T_{12})\omega^2 + (V_{11}V_{22} - V_{12}^2) &= 0,
+\end{align}
+atau dalam bentuk polinomial kuadratik terhadap $\omega^2$:
+\begin{equation}
+    (\det \mathbf{T})\,\omega^4 - \left(V_{11}T_{22} + V_{22}T_{11} - 2V_{12}T_{12}\right)\omega^2 + (\det \mathbf{V}) = 0.
+\end{equation}
+Untuk kesetimbangan stabil ($\mathbf{V}$ definit positif dan $\mathbf{T}$ definit positif), kedua akar $\omega_1^2, \omega_2^2$ bernilai riil dan positif sejati, sehingga menghasilkan frekuensi modus normal riil $\omega_1, \omega_2 > 0$. Substitusi setiap akar $\omega_\alpha^2$ ($\alpha = 1, 2$) kembali ke $(\mathbf{V} - \omega_\alpha^2\mathbf{T})\mathbf{a}^{(\alpha)} = \mathbf{0}$ menentukan arah vektor eigen modus (hingga faktor skala keseluruhan):
+\begin{equation}
+    \frac{a_2^{(\alpha)}}{a_1^{(\alpha)}} = -\frac{V_{11} - \omega_\alpha^2 T_{11}}{V_{12} - \omega_\alpha^2 T_{12}} = -\frac{V_{12} - \omega_\alpha^2 T_{12}}{V_{22} - \omega_\alpha^2 T_{22}}.
+\end{equation}
+Berdasarkan sifat linearitas persamaan gerak, solusi riil umum adalah superposisi dari kedua modus normal tersebut:
+\begin{equation}
+    \boldsymbol{\eta}(t) = C_1 \mathbf{a}^{(1)}\cos(\omega_1 t - \phi_1) + C_2 \mathbf{a}^{(2)}\cos(\omega_2 t - \phi_2),
+\end{equation}
+di mana empat konstanta riil $(C_1, C_2, \phi_1, \phi_2)$ ditentukan oleh syarat awal posisi dan kecepatan $(\boldsymbol{\eta}(0), \dot{\boldsymbol{\eta}}(0))$.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.92]
+        % Dinding kiri & kanan
+        \fill[pattern=north east lines, pattern color=gray] (-4.5, 0) rectangle (-4.2, 1.5);
+        \draw[thick] (-4.2, 0) -- (-4.2, 1.5);
+        \fill[pattern=north east lines, pattern color=gray] (4.2, 0) rectangle (4.5, 1.5);
+        \draw[thick] (4.2, 0) -- (4.2, 1.5);
+        \draw[gray, thin] (-4.2, 0) -- (4.2, 0);
+
+        % Pegas k1, k12, k2
+        \draw[decorate, decoration={coil, aspect=0.4, segment length=3mm, amplitude=2mm}, thick, primaryblue]
+            (-4.2, 0.75) -- (-2.0, 0.75) node[midway, above=5pt] {$k$};
+        \draw[decorate, decoration={coil, aspect=0.4, segment length=3mm, amplitude=2mm}, thick, warmamber]
+            (-1.0, 0.75) -- (1.0, 0.75) node[midway, above=5pt] {$k_{12}$};
+        \draw[decorate, decoration={coil, aspect=0.4, segment length=3mm, amplitude=2mm}, thick, primaryblue]
+            (2.0, 0.75) -- (4.2, 0.75) node[midway, above=5pt] {$k$};
+
+        % Massa m1 dan m2
+        \filldraw[fill=primaryblue!15, draw=primaryblue, thick] (-2.0, 0.35) rectangle (-1.0, 1.15);
+        \node at (-1.5, 0.75) {$m$};
+        \filldraw[fill=primaryblue!15, draw=primaryblue, thick] (1.0, 0.35) rectangle (2.0, 1.15);
+        \node at (1.5, 0.75) {$m$};
+
+        % Koordinat eta_1, eta_2
+        \draw[->, thick, accentteal] (-1.5, -0.25) -- (-0.7, -0.25) node[right] {$\eta_1$};
+        \draw[dotted] (-1.5, 0.35) -- (-1.5, -0.35);
+        \draw[->, thick, accentteal] (1.5, -0.25) -- (2.3, -0.25) node[right] {$\eta_2$};
+        \draw[dotted] (1.5, 0.35) -- (1.5, -0.35);
+
+        % Modus normal 1 (In-phase)
+        \node[right, primaryblue] at (-4.2, -1.05) {\textbf{Modus 1 (Sefasa):} $\omega_1 = \sqrt{\frac{k}{m}}$, $\mathbf{a}^{(1)} \propto \begin{pmatrix} 1 \\ 1 \end{pmatrix}$};
+        \draw[->, very thick, primaryblue] (-1.5, -1.6) -- (-0.8, -1.6);
+        \draw[->, very thick, primaryblue] (1.5, -1.6) -- (2.2, -1.6);
+
+        % Modus normal 2 (Out-of-phase)
+        \node[right, warmamber] at (-4.2, -2.35) {\textbf{Modus 2 (Berlawanan Fasa):} $\omega_2 = \sqrt{\frac{k + 2k_{12}}{m}}$, $\mathbf{a}^{(2)} \propto \begin{pmatrix} 1 \\ -1 \end{pmatrix}$};
+        \draw[->, very thick, warmamber] (-1.5, -2.9) -- (-0.8, -2.9);
+        \draw[->, very thick, warmamber] (1.5, -2.9) -- (0.8, -2.9);
+    \end{tikzpicture}
+    \caption{Sistem dua osilator simetris yang digandeng oleh pegas $k_{12}$ dan dua modus normalnya: modus simetris sefasa ($\eta_1 = \eta_2$) yang tidak meregangkan pegas tengah, dan modus antisimetris berlawanan fasa ($\eta_1 = -\eta_2$) dengan frekuensi lebih tinggi.}
+    \label{fig:coupled_oscillators}
+\end{figure}
+
+% ==============================================================================
+% BAGIAN 3
+% ==============================================================================
+\section{Teori Spektral $\mathbf{T}$-Ortogonalitas dan Koordinat Normal Terpisah}
+
+\subsection{Pembuktian $\mathbf{T}$-Ortogonalitas}
+
+Misalkan $(\omega_\alpha^2, \mathbf{a}^{(\alpha)})$ dan $(\omega_\beta^2, \mathbf{a}^{(\beta)})$ adalah dua pasangan eigen riil dari masalah nilai eigen tergeneralisasi (\textit{generalized eigenvalue problem}):
+\begin{equation}
+    \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2\mathbf{T}\mathbf{a}^{(\alpha)}, \qquad \mathbf{V}\mathbf{a}^{(\beta)} = \omega_\beta^2\mathbf{T}\mathbf{a}^{(\beta)}.
+\end{equation}
+Dengan mengalikan dari kiri persamaan-$\alpha$ oleh $(\mathbf{a}^{(\beta)})^\top$ dan persamaan-$\beta$ oleh $(\mathbf{a}^{(\alpha)})^\top$, kita peroleh dua identitas skalar:
+\begin{align}
+    (\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} &= \omega_\alpha^2 (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)}, \label{eq:eig_alpha} \\
+    (\mathbf{a}^{(\alpha)})^\top \mathbf{V}\mathbf{a}^{(\beta)} &= \omega_\beta^2 (\mathbf{a}^{(\alpha)})^\top \mathbf{T}\mathbf{a}^{(\beta)}. \label{eq:eig_beta}
+\end{align}
+Karena kedua sisi merupakan skalar ($1 \times 1$), transpos suatu skalar sama dengan dirinya sendiri. Dengan mengambil transpos persamaan \eqref{eq:eig_beta} menggunakan aturan $(\mathbf{X}\mathbf{Y}\mathbf{Z})^\top = \mathbf{Z}^\top\mathbf{Y}^\top\mathbf{X}^\top$ serta kesimetrian $\mathbf{V}^\top = \mathbf{V}$ dan $\mathbf{T}^\top = \mathbf{T}$:
+\begin{equation}
+    (\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\beta^2 (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)}. \label{eq:eig_beta_T}
+\end{equation}
+Mengurangkan persamaan \eqref{eq:eig_beta_T} dari persamaan \eqref{eq:eig_alpha} mengeliminasi $\mathbf{V}$ secara identik:
+\begin{equation}
+    \left(\omega_\alpha^2 - \omega_\beta^2\right) (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0.
+\end{equation}
+Dari relasi fundamental ini muncul dua kasus spektral:
+\begin{itemize}
+    \item \textbf{Spektrum Tak-Degenerasi ($\omega_\alpha^2 \neq \omega_\beta^2$):} Pembagian dengan $(\omega_\alpha^2 - \omega_\beta^2) \neq 0$ menghasilkan sifat \textbf{$\mathbf{T}$-ortogonalitas}:
+    \begin{equation}
+        (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = \sum_{j,k} T_{jk} a_j^{(\beta)} a_k^{(\alpha)} = 0 \qquad (\alpha \neq \beta).
+    \end{equation}
+    \item \textbf{Spektrum Degenerasi ($\omega_\alpha^2 = \omega_\beta^2$):} Setiap kombinasi linear vektor eigen degenerasi tetap merupakan vektor eigen dengan nilai eigen yang sama, sehingga basis $\mathbf{T}$-ortogonal selalu dapat dikonstruksi melalui proses Gram-Schmidt terhadap hasil kali dalam berbobot (\textit{weighted inner product}) $\langle \mathbf{u}, \mathbf{v}\rangle_{\mathbf{T}} \equiv \mathbf{u}^\top \mathbf{T}\mathbf{v}$.
+    \item \textbf{$\mathbf{V}$-Ortogonalitas Simultan:} Substitusi $(\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0$ kembali ke persamaan \eqref{eq:eig_alpha} segera membuktikan bahwa vektor-vektor eigen tersebut juga saling ortogonal terhadap matriks $\mathbf{V}$:
+    \begin{equation}
+        (\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2 (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0 \qquad (\alpha \neq \beta).
+    \end{equation}
+\end{itemize}
+
+\subsection{Orthonormalisasi dan Diagonalisasi Simultan}
+
+Karena $\mathbf{T}$ definit positif, maka $(\tilde{\mathbf{a}}^{(\alpha)})^\top \mathbf{T}\tilde{\mathbf{a}}^{(\alpha)} > 0$ untuk setiap vektor eigen tak-nol $\tilde{\mathbf{a}}^{(\alpha)}$. Penormalisasian setiap vektor eigen menurut:
+\begin{equation}
+    \mathbf{a}^{(\alpha)} = \frac{\tilde{\mathbf{a}}^{(\alpha)}}{\sqrt{(\tilde{\mathbf{a}}^{(\alpha)})^\top \mathbf{T}\tilde{\mathbf{a}}^{(\alpha)}}},
+\end{equation}
+menetapkan \textbf{kondisi $\mathbf{T}$-ortonormalitas} sekaligus menentukan norma-$\mathbf{V}$-nya:
+\begin{equation}
+    (\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = \delta_{\beta\alpha}, \qquad (\mathbf{a}^{(\beta)})^\top \mathbf{V}\mathbf{a}^{(\alpha)} = \omega_\alpha^2 \delta_{\beta\alpha}.
+\end{equation}
+Dengan menyusun vektor-vektor eigen ternormalisasi sebagai kolom dari \textbf{matriks modal} berukuran $2 \times 2$, $\mathbf{A} = \begin{pmatrix} \mathbf{a}^{(1)} & \mathbf{a}^{(2)} \end{pmatrix}$ dengan elemen $A_{j\alpha} = a_j^{(\alpha)}$, maka elemen $(\beta, \alpha)$ dari $\mathbf{A}^\top\mathbf{T}\mathbf{A}$ adalah $\sum_{j,k} A_{j\beta} T_{jk} A_{k\alpha} = (\mathbf{a}^{(\beta)})^\top \mathbf{T} \mathbf{a}^{(\alpha)} = \delta_{\beta\alpha}$. Sehingga relasi di atas mengambil bentuk matriks yang ringkas:
+\begin{equation}
+    \mathbf{A}^\top \mathbf{T}\mathbf{A} = \mathbf{I}, \qquad \mathbf{A}^\top \mathbf{V}\mathbf{A} = \boldsymbol{\Omega}^2 \equiv \begin{pmatrix} \omega_1^2 & 0 \\ 0 & \omega_2^2 \end{pmatrix}.
+\end{equation}
+
+\subsection{Transformasi Menuju Koordinat Normal yang Terpisah}
+
+Definisikan \textbf{koordinat normal} $\boldsymbol{\zeta}(t) = (\zeta_1(t), \zeta_2(t))^\top$ melalui transformasi titik linear:
+\begin{equation}
+    \boldsymbol{\eta}(t) = \mathbf{A}\boldsymbol{\zeta}(t) \iff \eta_j(t) = \sum_{\alpha=1}^{2} A_{j\alpha}\zeta_\alpha(t).
+\end{equation}
+Dengan mengambil determinan pada $\mathbf{A}^\top\mathbf{T}\mathbf{A} = \mathbf{I}$, diperoleh $(\det \mathbf{A})^2 \det \mathbf{T} = 1$, sehingga $\det \mathbf{A} \neq 0$ dan $\mathbf{A}$ terbalikkan secara pasti dengan invers eksplisit $\mathbf{A}^{-1} = \mathbf{A}^\top \mathbf{T}$ (karena $(\mathbf{A}^\top \mathbf{T})\mathbf{A} = \mathbf{I}$), memberikan $\boldsymbol{\zeta} = \mathbf{A}^\top \mathbf{T}\boldsymbol{\eta}$.
+
+Substitusi $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$ dan $\dot{\boldsymbol{\eta}} = \mathbf{A}\dot{\boldsymbol{\zeta}}$ (karena $\mathbf{A}$ konstan) ke dalam Lagrangian kuadratik memisahkan koordinat secara sempurna:
+\begin{align}
+    L(\boldsymbol{\zeta}, \dot{\boldsymbol{\zeta}}) &= \frac{1}{2}(\mathbf{A}\dot{\boldsymbol{\zeta}})^\top \mathbf{T}(\mathbf{A}\dot{\boldsymbol{\zeta}}) - \frac{1}{2}(\mathbf{A}\boldsymbol{\zeta})^\top \mathbf{V}(\mathbf{A}\boldsymbol{\zeta}) \nonumber \\
+    &= \frac{1}{2}\dot{\boldsymbol{\zeta}}^\top \left(\mathbf{A}^\top \mathbf{T}\mathbf{A}\right)\dot{\boldsymbol{\zeta}} - \frac{1}{2}\boldsymbol{\zeta}^\top \left(\mathbf{A}^\top \mathbf{V}\mathbf{A}\right)\boldsymbol{\zeta} \nonumber \\
+    &= \frac{1}{2}\dot{\boldsymbol{\zeta}}^\top \mathbf{I} \dot{\boldsymbol{\zeta}} - \frac{1}{2}\boldsymbol{\zeta}^\top \boldsymbol{\Omega}^2 \boldsymbol{\zeta} = \sum_{\alpha=1}^{2} \frac{1}{2}\left(\dot{\zeta}_\alpha^2 - \omega_\alpha^2 \zeta_\alpha^2\right).
+\end{align}
+Persamaan Euler-Lagrange untuk masing-masing $\zeta_\alpha$ kini tereduksi menjadi dua persamaan osilator harmonik yang saling bebas (\textit{uncoupled}):
+\begin{equation}
+    \td{}{t}\left(\pd{L}{\dot{\zeta}_\alpha}\right) - \pd{L}{\zeta_\alpha} = 0 \implies \ddot{\zeta}_\alpha + \omega_\alpha^2 \zeta_\alpha = 0 \qquad (\alpha = 1, 2).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        % Panel kiri: Koordinat fisik tergandeng
+        \begin{scope}[shift={(-3.8, 0)}]
+            \draw[->, thick] (-2.0, 0) -- (2.1, 0) node[right] {$\eta_1$};
+            \draw[->, thick] (0, -1.8) -- (0, 1.9) node[above] {$\eta_2$};
+            \begin{scope}[rotate=35]
+                \draw[primaryblue, thick] (0,0) ellipse (1.4 and 0.65);
+                \draw[->, dashed, accentteal, thick] (-1.7, 0) -- (1.7, 0) node[right] {\scriptsize $\mathbf{a}^{(1)}$};
+                \draw[->, dashed, warmamber, thick] (0, -1.1) -- (0, 1.2) node[above] {\scriptsize $\mathbf{a}^{(2)}$};
+            \end{scope}
+            \node[below] at (0, -2.1) {\small (a) Basis Fisik $(\eta_1, \eta_2)$ Tergandeng};
+        \end{scope}
+
+        % Panah transformasi
+        \draw[->, ultra thick, primaryblue] (-1.0, 0) -- (1.0, 0) node[midway, above] {$\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$};
+
+        % Panel kanan: Koordinat normal terpisah
+        \begin{scope}[shift={(3.8, 0)}]
+            \draw[->, thick, accentteal] (-2.0, 0) -- (2.1, 0) node[right] {$\zeta_1$};
+            \draw[->, thick, warmamber] (0, -1.8) -- (0, 1.9) node[above] {$\zeta_2$};
+            \draw[primaryblue, thick] (0,0) ellipse (1.4 and 0.65);
+            \node[primaryblue] at (1.3, 1.2) {\scriptsize $\frac{1}{2}(\omega_1^2 \zeta_1^2 + \omega_2^2 \zeta_2^2)$};
+            \node[below] at (0, -2.1) {\small (b) Basis Normal $(\zeta_1, \zeta_2)$ Terpisah};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Interpretasi geometris transformasi $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$: rotasi dan penskalaan oleh matriks modal $\mathbf{A}$ mensejajarkan sumbu koordinat dengan sumbu utama elips energi potensial sekaligus membuat metrik energi kinetik menjadi isotropik ($\mathbf{A}^\top\mathbf{T}\mathbf{A} = \mathbf{I}$).}
+    \label{fig:normal_coordinates}
+\end{figure}
+
+% ==============================================================================
+% BAGIAN 4
+% ==============================================================================
+\section{Generalisasi ke $N$ Derajat Kebebasan dan Kuantisasi Kanonik}
+
+\subsection{Teorema Spektral Berdimensi-$N$ dan Transformasi Kanonik}
+
+Sekarang tinjau suatu sistem skleronomik dengan $N$ simpangan tergeneralisasi $\boldsymbol{\eta} = (\eta_1, \dots, \eta_N)^\top \in \mathbb{R}^N$, yang dideskripsikan oleh Lagrangian kuadratik:
+\begin{equation}
+    L(\boldsymbol{\eta}, \dot{\boldsymbol{\eta}}) = \frac{1}{2}\dot{\boldsymbol{\eta}}^\top \mathbf{T}\dot{\boldsymbol{\eta}} - \frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta},
+\end{equation}
+di mana $\mathbf{T}, \mathbf{V} \in \mathbb{R}^{N \times N}$ adalah matriks riil simetris dengan $\mathbf{T}$ definit positif sejati. Karena $\mathbf{T}$ simetris dan definit positif, $\mathbf{T}$ dapat didiagonalisasi secara ortogonal dengan semua nilai eigen positif, sehingga memiliki akar kuadrat simetris definit positif yang unik $\mathbf{T}^{1/2}$ beserta inversnya $\mathbf{T}^{-1/2}$.
+
+Dengan mendefinisikan transformasi vektor eigen $\tilde{\mathbf{a}} = \mathbf{T}^{1/2}\mathbf{a}$ (atau $\mathbf{a} = \mathbf{T}^{-1/2}\tilde{\mathbf{a}}$), persamaan nilai eigen tergeneralisasi berdimensi-$N$, $(\mathbf{V} - \omega^2\mathbf{T})\mathbf{a} = \mathbf{0}$, berubah menjadi:
+\begin{equation}
+    \mathbf{V}\mathbf{T}^{-1/2}\tilde{\mathbf{a}} = \omega^2 \mathbf{T}\mathbf{T}^{-1/2}\tilde{\mathbf{a}} = \omega^2 \mathbf{T}^{1/2}\tilde{\mathbf{a}}.
+\end{equation}
+Mengalikan dari kiri oleh $\mathbf{T}^{-1/2}$ menghasilkan masalah nilai eigen simetris riil standar:
+\begin{equation}
+    \left(\mathbf{T}^{-1/2}\mathbf{V}\mathbf{T}^{-1/2}\right)\tilde{\mathbf{a}} = \omega^2\tilde{\mathbf{a}}.
+\end{equation}
+Perhatikan bahwa matriks $\tilde{\mathbf{V}} \equiv \mathbf{T}^{-1/2}\mathbf{V}\mathbf{T}^{-1/2}$ bersifat simetris riil karena
+\begin{equation*}
+    \tilde{\mathbf{V}}^\top = (\mathbf{T}^{-1/2})^\top \mathbf{V}^\top (\mathbf{T}^{-1/2})^\top = \mathbf{T}^{-1/2}\mathbf{V}\mathbf{T}^{-1/2} = \tilde{\mathbf{V}}.
+\end{equation*}
+Berdasarkan teorema spektral riil, selalu terdapat himpunan lengkap $N$ vektor eigen ortonormal riil $\{\tilde{\mathbf{a}}^{(\alpha)}\}_{\alpha=1}^N$ yang membentuk matriks ortogonal $\mathbf{Q}$ ($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_N$) sedemikian sehingga $\mathbf{Q}^\top \tilde{\mathbf{V}}\mathbf{Q} = \boldsymbol{\Omega}^2 \equiv \diag(\omega_1^2, \dots, \omega_N^2)$. Dengan mendefinisikan matriks modal $\mathbf{A} \equiv \mathbf{T}^{-1/2}\mathbf{Q} = \begin{pmatrix} \mathbf{a}^{(1)} & \cdots & \mathbf{a}^{(N)} \end{pmatrix}$, kedua matriks terdiagonalisasi secara simultan:
+\begin{align}
+    \mathbf{A}^\top \mathbf{T}\mathbf{A} &= \mathbf{Q}^\top \mathbf{T}^{-1/2} \mathbf{T} \mathbf{T}^{-1/2} \mathbf{Q} = \mathbf{Q}^\top \mathbf{Q} = \mathbf{I}_N, \\
+    \mathbf{A}^\top \mathbf{V}\mathbf{A} &= \mathbf{Q}^\top \left(\mathbf{T}^{-1/2} \mathbf{V} \mathbf{T}^{-1/2}\right) \mathbf{Q} = \boldsymbol{\Omega}^2 \equiv \diag(\omega_1^2, \dots, \omega_N^2).
+\end{align}
+
+Di bawah transformasi koordinat normal $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$, momentum kanonik yang konjugat terhadap $\boldsymbol{\eta}$ dan $\boldsymbol{\zeta}$ masing-masing adalah:
+\begin{equation}
+    \mathbf{p} = \pd{L}{\dot{\boldsymbol{\eta}}} = \mathbf{T}\dot{\boldsymbol{\eta}}, \qquad \boldsymbol{\pi} = \pd{L}{\dot{\boldsymbol{\zeta}}} = \dot{\boldsymbol{\zeta}},
+\end{equation}
+karena dalam koordinat normal $L(\boldsymbol{\zeta}, \dot{\boldsymbol{\zeta}}) = \frac{1}{2}\dot{\boldsymbol{\zeta}}^\top\dot{\boldsymbol{\zeta}} - \frac{1}{2}\boldsymbol{\zeta}^\top\boldsymbol{\Omega}^2\boldsymbol{\zeta}$. Menggunakan $\dot{\boldsymbol{\eta}} = \mathbf{A}\dot{\boldsymbol{\zeta}} = \mathbf{A}\boldsymbol{\pi}$ dan identitas $\mathbf{A}^\top \mathbf{T}\mathbf{A} = \mathbf{I}_N$ (yang berarti $\mathbf{T}\mathbf{A} = (\mathbf{A}^\top)^{-1}$), momentum bertransformasi secara kontragredien:
+\begin{equation}
+    \mathbf{p} = \mathbf{T}\mathbf{A}\boldsymbol{\pi} = (\mathbf{A}^\top)^{-1}\boldsymbol{\pi} \iff \boldsymbol{\pi} = \mathbf{A}^\top \mathbf{p}.
+\end{equation}
+
+Untuk membuktikan bahwa transformasi $(\boldsymbol{\eta}, \mathbf{p}) \mapsto (\boldsymbol{\zeta}, \boldsymbol{\pi})$ adalah \textbf{transformasi kanonik} sejati, kita hitung kurung Poisson (\textit{Poisson brackets}) fundamental dari $(\boldsymbol{\zeta}, \boldsymbol{\pi})$ terhadap $(\boldsymbol{\eta}, \mathbf{p})$. Mengingat $\boldsymbol{\zeta} = \mathbf{A}^{-1}\boldsymbol{\eta} = \mathbf{A}^\top \mathbf{T}\boldsymbol{\eta}$, kita tuliskan secara komponen:
+\begin{equation}
+    \zeta_\alpha = \sum_{j=1}^N (\mathbf{A}^\top\mathbf{T})_{\alpha j} \eta_j, \qquad \pi_\beta = \sum_{k=1}^N (\mathbf{A}^\top)_{\beta k} p_k.
+\end{equation}
+Kurung Poisson dua fungsi $F, G$ terhadap $(\boldsymbol{\eta}, \mathbf{p})$ didefinisikan sebagai
+\begin{equation*}
+    \pb{F}{G}_{\boldsymbol{\eta},\mathbf{p}} \equiv \sum_{l=1}^N \left(\pd{F}{\eta_l}\pd{G}{p_l} - \pd{F}{p_l}\pd{G}{\eta_l}\right).
+\end{equation*}
+Oleh karena itu:
+\begin{align}
+    \pb{\zeta_\alpha}{\pi_\beta}_{\boldsymbol{\eta}, \mathbf{p}} &= \sum_{l=1}^{N} \left(\pd{\zeta_\alpha}{\eta_l}\pd{\pi_\beta}{p_l} - \underbrace{\pd{\zeta_\alpha}{p_l}}_{=0}\underbrace{\pd{\pi_\beta}{\eta_l}}_{=0}\right) \nonumber \\
+    &= \sum_{l=1}^{N} \left(\mathbf{A}^\top \mathbf{T}\right)_{\alpha l} \left(\mathbf{A}^\top\right)_{\beta l} = \sum_{l=1}^N \left(\mathbf{A}^\top \mathbf{T}\right)_{\alpha l} A_{l \beta} = \left(\mathbf{A}^\top \mathbf{T}\mathbf{A}\right)_{\alpha\beta} = \delta_{\alpha\beta},
+\end{align}
+sedangkan $\pb{\zeta_\alpha}{\zeta_\beta}_{\boldsymbol{\eta},\mathbf{p}} = 0$ (karena tidak bergantung pada $\mathbf{p}$) dan $\pb{\pi_\alpha}{\pi_\beta}_{\boldsymbol{\eta},\mathbf{p}} = 0$ (karena tidak bergantung pada $\boldsymbol{\eta}$).
+
+Selanjutnya, melakukan transformasi Legendre $H = \boldsymbol{\pi}^\top \dot{\boldsymbol{\zeta}} - L$ menggunakan $\dot{\boldsymbol{\zeta}} = \boldsymbol{\pi}$ memberikan Hamiltonian klasik dari $N$ osilator harmonik bermassa satuan yang saling terpisah:
+\begin{equation}
+    H(\boldsymbol{\zeta}, \boldsymbol{\pi}) = \sum_{\alpha=1}^N \pi_\alpha^2 - \sum_{\alpha=1}^N \frac{1}{2}\left(\pi_\alpha^2 - \omega_\alpha^2 \zeta_\alpha^2\right) = \sum_{\alpha=1}^{N} \frac{1}{2}\left(\pi_\alpha^2 + \omega_\alpha^2 \zeta_\alpha^2\right).
+\end{equation}
+
+\subsection{Kuantisasi Kanonik dan Struktur Ruang Fock}
+
+Dengan mengasumsikan kesetimbangan stabil sejati ($\omega_\alpha > 0$ untuk seluruh $\alpha = 1, \dots, N$), kita melakukan kuantisasi kanonik dengan mempromosikan peubah kanonik klasik $(\zeta_\alpha, \pi_\alpha)$ menjadi operator Hermitean $(\hat{\zeta}_\alpha, \hat{\pi}_\alpha)$ yang bekerja pada ruang Hilbert hasil kali tensor $\mathcal{H} = \bigotimes_{\alpha=1}^N \mathcal{H}_\alpha$. Aturan kuantisasi Dirac menggantikan kurung Poisson dengan komutator melalui $\pb{\cdot}{\cdot} \to \frac{1}{i\hbar}\comm{\cdot}{\cdot}$:
+\begin{equation}
+    \comm{\hat{\zeta}_\alpha}{\hat{\pi}_\beta} = i\hbar\,\delta_{\alpha\beta}, \qquad \comm{\hat{\zeta}_\alpha}{\hat{\zeta}_\beta} = 0, \qquad \comm{\hat{\pi}_\alpha}{\hat{\pi}_\beta} = 0.
+\end{equation}
+Untuk setiap modus $\alpha \in \{1, \dots, N\}$, definisikan operator anihilasi dan kreasi bosonik tak-berdimensi (\textit{ladder operators}):
+\begin{equation}
+    \hat{a}_\alpha = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right), \qquad \hat{a}_\alpha^\dagger = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha - \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right).
+\end{equation}
+Mari kita verifikasi secara eksplisit bahwa keduanya memenuhi aljabar komutasi Weyl-Heisenberg:
+\begin{align}
+    \comm{\hat{a}_\alpha}{\hat{a}_\beta^\dagger} &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \comm{\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha}{\hat{\zeta}_\beta - \frac{i}{\omega_\beta}\hat{\pi}_\beta} \nonumber \\
+    &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left( \underbrace{\comm{\hat{\zeta}_\alpha}{\hat{\zeta}_\beta}}_{=0} - \frac{i}{\omega_\beta}\comm{\hat{\zeta}_\alpha}{\hat{\pi}_\beta} + \frac{i}{\omega_\alpha}\comm{\hat{\pi}_\alpha}{\hat{\zeta}_\beta} + \underbrace{\frac{1}{\omega_\alpha\omega_\beta}\comm{\hat{\pi}_\alpha}{\hat{\pi}_\beta}}_{=0} \right) \nonumber \\
+    &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left( -\frac{i}{\omega_\beta}(i\hbar\delta_{\alpha\beta}) + \frac{i}{\omega_\alpha}(-i\hbar\delta_{\alpha\beta}) \right) = \frac{\omega_\alpha}{2\hbar}\left(\frac{2\hbar}{\omega_\alpha}\delta_{\alpha\beta}\right) = \delta_{\alpha\beta},
+\end{align}
+dan dengan cara yang sama $\comm{\hat{a}_\alpha}{\hat{a}_\beta} = 0$ serta $\comm{\hat{a}_\alpha^\dagger}{\hat{a}_\beta^\dagger} = 0$. Membalik hubungan definisi di atas (dengan menjumlahkan dan mengurangkan $\hat{a}_\alpha$ dan $\hat{a}_\alpha^\dagger$) menghasilkan operator kuadratur:
+\begin{equation}
+    \hat{\zeta}_\alpha = \sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right), \qquad \hat{\pi}_\alpha = -i\sqrt{\frac{\hbar\omega_\alpha}{2}}\left(\hat{a}_\alpha - \hat{a}_\alpha^\dagger\right).
+\end{equation}
+
+Sekarang substitusikan $\hat{\zeta}_\alpha$ dan $\hat{\pi}_\alpha$ ke dalam Hamiltonian kuantum $\hat{H} = \sum_{\alpha=1}^N \frac{1}{2}(\hat{\pi}_\alpha^2 + \omega_\alpha^2 \hat{\zeta}_\alpha^2)$ secara terperinci:
+\begin{align}
+    \hat{\pi}_\alpha^2 &= -\frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha^2 - \hat{a}_\alpha\hat{a}_\alpha^\dagger - \hat{a}_\alpha^\dagger\hat{a}_\alpha + (\hat{a}_\alpha^\dagger)^2\right), \\
+    \omega_\alpha^2\hat{\zeta}_\alpha^2 &= +\frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha^2 + \hat{a}_\alpha\hat{a}_\alpha^\dagger + \hat{a}_\alpha^\dagger\hat{a}_\alpha + (\hat{a}_\alpha^\dagger)^2\right).
+\end{align}
+Ketika keduanya dijumlahkan, suku $\hat{a}_\alpha^2$ dan $(\hat{a}_\alpha^\dagger)^2$ saling meniadakan secara identik:
+\begin{equation}
+    \frac{1}{2}\left(\hat{\pi}_\alpha^2 + \omega_\alpha^2\hat{\zeta}_\alpha^2\right) = \frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha\hat{a}_\alpha^\dagger + \hat{a}_\alpha^\dagger\hat{a}_\alpha\right).
+\end{equation}
+Menggunakan relasi komutasi $\hat{a}_\alpha\hat{a}_\alpha^\dagger = \hat{a}_\alpha^\dagger\hat{a}_\alpha + 1$, kita peroleh bentuk diagonal Hamiltonian kuantum:
+\begin{equation}
+    \hat{H} = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{a}_\alpha^\dagger\hat{a}_\alpha + \frac{1}{2}\right) = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{n}_\alpha + \frac{1}{2}\right), \qquad \hat{n}_\alpha \equiv \hat{a}_\alpha^\dagger\hat{a}_\alpha.
+\end{equation}
+Keadaan eigen energi adalah keadaan Fock hasil kali tensor yang dibangun dari keadaan vakum $\ket{0, \dots, 0}$ (yang memenuhi $\hat{a}_\alpha\ket{0,\dots,0} = 0$ untuk semua $\alpha$):
+\begin{equation}
+    \ket{n_1, \dots, n_N} = \prod_{\alpha=1}^N \frac{(\hat{a}_\alpha^\dagger)^{n_\alpha}}{\sqrt{n_\alpha!}}\ket{0, \dots, 0}, \qquad E_{n_1, \dots, n_N} = \sum_{\alpha=1}^N \hbar\omega_\alpha\left(n_\alpha + \frac{1}{2}\right).
+\end{equation}
+Transformasi balik melalui $\hat{\boldsymbol{\eta}} = \mathbf{A}\hat{\boldsymbol{\zeta}}$ menyatakan operator simpangan fisis sebagai superposisi linear dari eksitasi modus normal terkuantisasi:
+\begin{equation}
+    \hat{\eta}_j = \sum_{\alpha=1}^{N} A_{j\alpha}\sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.92]
+        % Garis energi
+        \draw[->, thick] (-2.2, 0) -- (-2.2, 5.2) node[above] {$E_{n_\alpha}$};
+        % Dasar potensial harmonik
+        \draw[gray!60, thick, domain=-1.5:1.5, samples=60] plot (\x, {0.4 + 1.8*\x*\x});
+
+        % Tingkat-tingkat energi
+        \foreach \n/\y/\lbl in {0/0.9/\frac{1}{2}\hbar\omega_\alpha, 1/1.9/\frac{3}{2}\hbar\omega_\alpha, 2/2.9/\frac{5}{2}\hbar\omega_\alpha, 3/3.9/\frac{7}{2}\hbar\omega_\alpha} {
+            \draw[primaryblue, very thick] (-1.3, \y) -- (1.3, \y);
+            \node[right] at (1.4, \y) {$\ket{n_\alpha = \n}, \quad E_\n = \lbl$};
+        }
+        % Garis nol
+        \draw[dashed, gray] (-2.2, 0.4) -- (1.3, 0.4);
+        \node[left] at (-2.2, 0.4) {\scriptsize $0$};
+        \draw[<->, accentteal, thick] (-1.6, 0.4) -- (-1.6, 0.9) node[midway, left] {\scriptsize ZPE};
+
+        % Operator tangga
+        \draw[->, thick, warmamber] (-0.4, 1.95) -- (-0.4, 2.85) node[midway, left] {\scriptsize $\hat{a}_\alpha^\dagger$};
+        \draw[->, thick, accentteal] (0.4, 2.85) -- (0.4, 1.95) node[midway, right] {\scriptsize $\hat{a}_\alpha$};
+    \end{tikzpicture}
+    \caption{Spektrum tangga energi osilator harmonik kuantum untuk modus normal $\alpha$. Energi titik nol (\textit{zero-point energy}, ZPE) sebesar $\frac{1}{2}\hbar\omega_\alpha$ muncul akibat ketidakkomutatifan $[\hat{\zeta}_\alpha, \hat{\pi}_\alpha] = i\hbar$.}
+    \label{fig:fock_ladder}
+\end{figure}
+
+% ==============================================================================
+% BAGIAN 5
+% ==============================================================================
+\section{Limit Kontinu dan Teori Medan Fonon Skalar Terkuantisasi-Kedua}
+
+\subsection{Rantai Harmonik Diskrit dan Dispersi Kisi}
+
+Tinjau suatu rantai satu dimensi yang terdiri atas $N$ atom identik bermassa $m$, jarak kesetimbangan $a$, dan panjang total $L = Na$, yang saling terhubung oleh pegas harmonik tetangga terdekat (\textit{nearest-neighbor}) dengan kekakuan $\kappa$ di bawah syarat batas periodik ($\eta_{j+N} = \eta_j$):
+\begin{equation}
+    L_{\text{disc}} = \sum_{j=1}^{N} \left[ \frac{1}{2}m\dot{\eta}_j^2 - \frac{1}{2}\kappa(\eta_{j+1} - \eta_j)^2 \right].
+\end{equation}
+Untuk menurunkan persamaan gerak bagi atom ke-$l$, perhatikan bahwa $\eta_l$ muncul dalam dua suku potensial: pada $j = l$ sebagai $(\eta_{l+1} - \eta_l)^2$ dan pada $j = l-1$ sebagai $(\eta_l - \eta_{l-1})^2$. Oleh karena itu:
+\begin{equation}
+    \pd{L_{\text{disc}}}{\dot{\eta}_l} = m\dot{\eta}_l, \qquad \pd{L_{\text{disc}}}{\eta_l} = -\frac{1}{2}\kappa \left[ -2(\eta_{l+1} - \eta_l) + 2(\eta_l - \eta_{l-1}) \right] = \kappa(\eta_{l+1} - 2\eta_l + \eta_{l-1}).
+\end{equation}
+Mengganti kembali indeks $l \to j$ ke dalam persamaan Euler-Lagrange menghasilkan:
+\begin{equation}
+    m\ddot{\eta}_j = \kappa(\eta_{j+1} - 2\eta_j + \eta_{j-1}).
+\end{equation}
+
+Syarat batas periodik $\eta_{j+N}(t) = \eta_j(t)$ menuntut $e^{ikNa} = 1 \implies kNa = 2\pi n$, sehingga vektor gelombang yang diizinkan di dalam \textit{zona Brillouin pertama} adalah:
+\begin{equation}
+    k_n = \frac{2\pi n}{Na} = \frac{2\pi n}{L}, \qquad n \in \left\{-\frac{N}{2}+1, \dots, \frac{N}{2}\right\}.
+\end{equation}
+Substitusi ansatz gelombang berjalan $\eta_j(t) = A_k e^{i(kja - \omega_k t)}$ ke dalam persamaan gerak memberikan:
+\begin{align}
+    -m\omega_k^2 A_k e^{i(kja - \omega_k t)} &= \kappa \left( e^{ika} - 2 + e^{-ika} \right) A_k e^{i(kja - \omega_k t)} \nonumber \\
+    \implies -m\omega_k^2 &= 2\kappa\left(\cos(ka) - 1\right) = -4\kappa\sin^2\left(\frac{ka}{2}\right),
+\end{align}
+di mana kita telah menggunakan identitas $\cos(ka) - 1 = -2\sin^2(ka/2)$. Mengakarkan kedua ruas (dan mengambil $\omega_k \ge 0$) menghasilkan \textbf{relasi dispersi akustik diskrit} yang eksak:
+\begin{equation}
+    \omega_k = 2\sqrt{\frac{\kappa}{m}}\left|\sin\left(\frac{ka}{2}\right)\right|.
+\end{equation}
+
+\subsection{Limit Kontinu ($a \to 0, N \to \infty$ dengan $L = Na$ Tetap)}
+
+Dengan menjaga rapat massa linear $\mu \equiv m/a$ dan modulus elastisitas $Y \equiv \kappa a$ bernilai hingga ketika $a \to 0$ dan $N \to \infty$, kita promosikan koordinat diskrit $x_j = ja \to x \in [0, L]$ dan simpangan $\eta_j(t) \to \phi(x, t)$. Dengan ekspansi Taylor $\eta_{j+1}(t) = \phi(x+a, t) = \phi(x,t) + a\partial_x \phi(x,t) + \order{a^2}$, diperoleh:
+\begin{equation}
+    \frac{\eta_{j+1} - \eta_j}{a} \longrightarrow \pd{\phi(x,t)}{x}, \qquad \sum_{j=1}^N a\,(\cdots) \longrightarrow \int_0^L dx\,(\cdots).
+\end{equation}
+Menulis ulang Lagrangian diskrit dengan memfaktorkan $a$:
+\begin{equation}
+    L_{\text{disc}} = \sum_{j=1}^N a \left[ \frac{1}{2}\left(\frac{m}{a}\right)\dot{\eta}_j^2 - \frac{1}{2}(\kappa a)\left(\frac{\eta_{j+1}-\eta_j}{a}\right)^2 \right] \longrightarrow \int_0^L dx\,\mathcal{L},
+\end{equation}
+sehingga rapat Lagrangian (\textit{Lagrangian density}) medan skalar kontinu adalah:
+\begin{equation}
+    L = \int_{0}^{L} dx\,\mathcal{L}, \qquad \mathcal{L} = \frac{1}{2}\mu\left(\pd{\phi}{t}\right)^2 - \frac{1}{2}Y\left(\pd{\phi}{x}\right)^2.
+\end{equation}
+Menerapkan persamaan Euler-Lagrange medan, $\pd{}{t}\left(\pd{\mathcal{L}}{(\partial_t\phi)}\right) + \pd{}{x}\left(\pd{\mathcal{L}}{(\partial_x\phi)}\right) - \pd{\mathcal{L}}{\phi} = 0$, memberikan persamaan gelombang $(1+1)$-dimensi:
+\begin{equation}
+    \mu\pdd{\phi}{t} - Y\pdd{\phi}{x} = 0 \iff \pdd{\phi}{t} - v_s^2\pdd{\phi}{x} = 0, \qquad v_s \equiv \sqrt{\frac{Y}{\mu}} = a\sqrt{\frac{\kappa}{m}},
+\end{equation}
+di mana $v_s$ adalah laju rambat gelombang suara elastik. Pada limit kontinu, batas zona Brillouin $\pm\pi/a \to \pm\infty$, dan untuk setiap $k$ tetap berlaku $|ka| \ll 1$, sehingga $\sin(ka/2) \approx ka/2$ dan relasi dispersi menjadi linear murni untuk semua vektor gelombang $k = \frac{2\pi n}{L}$ ($n \in \mathbb{Z}$):
+\begin{equation}
+    \omega_k = v_s |k|.
+\end{equation}
+Dengan mendefinisikan rapat momentum kanonik $\Pi(x, t) \equiv \pd{\mathcal{L}}{(\partial_t \phi)} = \mu\,\partial_t \phi(x, t)$, transformasi Legendre kontinu menghasilkan Hamiltonian medan:
+\begin{equation}
+    H = \int_{0}^{L} dx \left[ \Pi(x,t)\partial_t\phi(x,t) - \mathcal{L} \right] = \int_{0}^{L} dx \left[ \frac{1}{2\mu}\Pi(x, t)^2 + \frac{1}{2}Y\left(\pd{\phi(x, t)}{x}\right)^2 \right].
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        % Panel atas: Rantai diskrit
+        \node[left, primaryblue] at (-4.3, 1.8) {\small\textbf{Diskrit ($a > 0$):}};
+        \draw[dotted, gray] (-3.8, 1.8) -- (4.2, 1.8);
+        \foreach \x/\lbl in {-3.0/j-1, -1.0/j, 1.0/j+1, 3.0/j+2} {
+            \filldraw[fill=primaryblue!20, draw=primaryblue, thick] (\x, 1.8) circle (0.22);
+            \node[below=5pt] at (\x, 1.6) {\scriptsize $m$ ($\eta_{\lbl}$)};
+        }
+        \draw[decorate, decoration={coil, aspect=0.35, segment length=2.2mm, amplitude=1.4mm}, thick, warmamber] (-2.78, 1.8) -- (-1.22, 1.8) node[midway, above=4pt] {\scriptsize $\kappa$};
+        \draw[decorate, decoration={coil, aspect=0.35, segment length=2.2mm, amplitude=1.4mm}, thick, warmamber] (-0.78, 1.8) -- (0.78, 1.8) node[midway, above=4pt] {\scriptsize $\kappa$};
+        \draw[decorate, decoration={coil, aspect=0.35, segment length=2.2mm, amplitude=1.4mm}, thick, warmamber] (1.22, 1.8) -- (2.78, 1.8) node[midway, above=4pt] {\scriptsize $\kappa$};
+        \draw[<->, thin] (-1.0, 2.5) -- (1.0, 2.5) node[midway, above] {\scriptsize $a$};
+
+        % Panah limit kontinu
+        \draw[->, ultra thick, accentteal] (0, 0.9) -- (0, 0.2) node[midway, right] {\small $a \to 0, N \to \infty$ ($L = Na, \mu = m/a, Y = \kappa a$)};
+
+        % Panel bawah: Medan kontinu
+        \node[left, accentteal] at (-4.3, -0.5) {\small\textbf{Kontinu ($\phi(x,t)$):}};
+        \draw[thick, gray] (-3.8, -0.5) -- (4.2, -0.5);
+        \draw[accentteal, very thick, domain=-3.6:4.0, samples=80] plot (\x, {-0.5 + 0.35*sin(1.4*\x r)});
+        \node[right, accentteal] at (4.1, -0.5) {\scriptsize $\phi(x,t)$};
+    \end{tikzpicture}
+    \caption{Transisi dari rantai harmonik diskrit dengan $N$ massa yang dihubungkan oleh pegas $\kappa$ menuju medan elastik kontinu $\phi(x,t)$ dengan rapat massa $\mu$ dan modulus elastisitas $Y$.}
+    \label{fig:continuum_limit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.72\textwidth,
+            height=5.5cm,
+            xlabel={$ka$},
+            ylabel={$\omega_k / \sqrt{\kappa/m}$},
+            xmin=-3.4, xmax=3.4,
+            ymin=0, ymax=3.4,
+            xtick={-3.14159, -1.5708, 0, 1.5708, 3.14159},
+            xticklabels={$-\pi$, $-\frac{\pi}{2}$, $0$, $\frac{\pi}{2}$, $\pi$},
+            ytick={0, 1, 2, 3},
+            grid=major,
+            grid style={dotted, gray!50},
+            legend pos=south east,
+            legend style={font=\small}
+        ]
+            % Dispersi diskrit: 2*|sin(x/2)|
+            \addplot[primaryblue, very thick, domain=-3.14159:3.14159, samples=120] {2*abs(sin(deg(x/2)))};
+            \addlegendentry{Kisi Diskrit: $2|\sin(ka/2)|$}
+            % Dispersi kontinu: |x|
+            \addplot[warmamber, thick, dashed, domain=-3.14159:3.14159, samples=100] {abs(x)};
+            \addlegendentry{Limit Kontinu: $v_s|k| = |ka|$}
+            % Batas Zona Brillouin
+            \draw[dotted, thick, gray] (axis cs:-3.14159, 0) -- (axis cs:-3.14159, 3.4);
+            \draw[dotted, thick, gray] (axis cs:3.14159, 0) -- (axis cs:3.14159, 3.4);
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Perbandingan relasi dispersi fonon pada kisi diskrit dalam zona Brillouin pertama $[-\pi/a, \pi/a]$ dengan aproksimasi linear limit kontinu $\omega_k = v_s |k|$. Kedua kurva berimpit pada batas panjang gelombang panjang ($|ka| \ll 1$).}
+    \label{fig:dispersion}
+\end{figure}
+
+\subsection{Operator Medan Fonon Terkuantisasi-Kedua dan Hamiltonian Diagonal}
+
+Promosikan $\phi$ dan $\Pi$ menjadi operator medan Hermitean yang memenuhi relasi komutasi kanonik waktu-sama (\textit{equal-time canonical commutation relations}):
+\begin{equation}
+    \comm{\hat{\phi}(x, t)}{\hat{\Pi}(x', t)} = i\hbar\,\delta(x - x'), \qquad \comm{\hat{\phi}(x, t)}{\hat{\phi}(x', t)} = 0, \qquad \comm{\hat{\Pi}(x, t)}{\hat{\Pi}(x', t)} = 0.
+\end{equation}
+Dengan memisahkan modus nol translasi kaku $k = 0$ ($\comm{\hat{\Phi}_0}{\hat{\Pi}_0} = i\hbar$) dari modus-modus osilatori $k \neq 0$ ($\comm{\hat{a}_k}{\hat{a}_{k'}^\dagger} = \delta_{k,k'}$), ekspansi medan dalam gambaran Heisenberg (\textit{Heisenberg picture}) adalah:
+\begin{align}
+    \hat{\phi}(x, t) &= \frac{1}{\sqrt{L}}\hat{\Phi}_0(t) + \sum_{k \neq 0} \sqrt{\frac{\hbar}{2\mu L \omega_k}} \left( \hat{a}_k e^{i(kx - \omega_k t)} + \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right), \\
+    \hat{\Pi}(x, t) &= \frac{1}{\sqrt{L}}\hat{\Pi}_0 - i \sum_{k \neq 0} \sqrt{\frac{\hbar\mu\omega_k}{2L}} \left( \hat{a}_k e^{i(kx - \omega_k t)} - \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right).
+\end{align}
+
+Mari kita verifikasi secara eksplisit konsistensi ekspansi ini dengan komutator waktu-sama:
+\begin{align}
+    \comm{\hat{\phi}(x, t)}{\hat{\Pi}(x', t)} &= \frac{1}{L}\comm{\hat{\Phi}_0(t)}{\hat{\Pi}_0} - i \sum_{k \neq 0}\sum_{k' \neq 0} \frac{\hbar}{2L}\sqrt{\frac{\omega_{k'}}{\omega_k}} \Big[ \comm{\hat{a}_k}{\hat{a}_{k'}}e^{i(kx+k'x' - (\omega_k+\omega_{k'})t)} \nonumber \\
+    &\quad - \comm{\hat{a}_k}{\hat{a}_{k'}^\dagger}e^{i(kx-k'x' - (\omega_k-\omega_{k'})t)} + \comm{\hat{a}_k^\dagger}{\hat{a}_{k'}}e^{-i(kx-k'x' - (\omega_k-\omega_{k'})t)} \nonumber \\
+    &\quad - \comm{\hat{a}_k^\dagger}{\hat{a}_{k'}^\dagger}e^{-i(kx+k'x' - (\omega_k+\omega_{k'})t)} \Big] \nonumber \\
+    &= \frac{i\hbar}{L} - i\sum_{k \neq 0}\frac{\hbar}{2L}\left(-e^{ik(x-x')} - e^{-ik(x-x')}\right) \nonumber \\
+    &= \frac{i\hbar}{L} + \frac{i\hbar}{2L}\sum_{k \neq 0}\left(e^{ik(x-x')} + e^{-ik(x-x')}\right) = \frac{i\hbar}{L}\sum_{n=-\infty}^{\infty} e^{i\frac{2\pi n}{L}(x-x')} = i\hbar\,\delta(x - x'),
+\end{align}
+yang tepat merupakan representasi deret Fourier fungsi delta Dirac periodik pada $[0, L]$.
+
+Selanjutnya, kita hitung turunan spasial $\partial_x\hat{\phi}(x,t)$:
+\begin{equation}
+    \pd{\hat{\phi}(x,t)}{x} = i \sum_{k \neq 0} k \sqrt{\frac{\hbar}{2\mu L \omega_k}} \left( \hat{a}_k e^{i(kx - \omega_k t)} - \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right).
+\end{equation}
+Substitusi $\hat{\Pi}$ dan $\partial_x\hat{\phi}$ ke dalam integral Hamiltonian dan penerapan ortogonalitas spasial $\int_0^L dx\,e^{i(k \pm k')x} = L\,\delta_{k,\mp k'}$ memberikan:
+\begin{align}
+    \int_0^L dx\,\frac{\hat{\Pi}^2}{2\mu} &= \frac{\hat{\Pi}_0^2}{2\mu} - \frac{\hbar}{4}\sum_{k \neq 0} \sqrt{\omega_k\omega_{-k}} \left( \hat{a}_k\hat{a}_{-k} e^{-2i\omega_k t} + \hat{a}_k^\dagger\hat{a}_{-k}^\dagger e^{2i\omega_k t} \right) \nonumber \\
+    &\quad + \frac{\hbar}{4}\sum_{k \neq 0} \omega_k \left( \hat{a}_k\hat{a}_k^\dagger + \hat{a}_k^\dagger\hat{a}_k \right), \\
+    \int_0^L dx\,\frac{Y}{2}\left(\pd{\hat{\phi}}{x}\right)^2 &= -\frac{Y\hbar}{4\mu}\sum_{k \neq 0} \frac{k(-k)}{\omega_k} \left( \hat{a}_k\hat{a}_{-k} e^{-2i\omega_k t} + \hat{a}_k^\dagger\hat{a}_{-k}^\dagger e^{2i\omega_k t} \right) \nonumber \\
+    &\quad + \frac{Y\hbar}{4\mu}\sum_{k \neq 0} \frac{k^2}{\omega_k} \left( \hat{a}_k\hat{a}_k^\dagger + \hat{a}_k^\dagger\hat{a}_k \right).
+\end{align}
+Karena $\omega_{-k} = \omega_k = v_s |k|$ dan $Y k^2 / \mu = v_s^2 k^2 = \omega_k^2$, maka suku-suku pasangan yang bergantung waktu ($\hat{a}_k\hat{a}_{-k}$ dan $\hat{a}_k^\dagger\hat{a}_{-k}^\dagger$) memiliki koefisien $-\frac{\hbar\omega_k}{4}$ pada energi kinetik dan $+\frac{\hbar\omega_k}{4}$ pada energi potensial, sehingga \textbf{saling meniadakan secara identik}! Sementara itu, suku-suku diagonalnya berjumlah menjadi $\frac{\hbar\omega_k}{2}(\hat{a}_k\hat{a}_k^\dagger + \hat{a}_k^\dagger\hat{a}_k) = \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right)$. Dengan mengidentifikasi massa total $M = \mu L$ dan momentum pusat massa $\hat{P}_{\text{CM}} = \sqrt{L}\,\hat{\Pi}_0$ (sehingga $\frac{\hat{\Pi}_0^2}{2\mu} = \frac{\hat{P}_{\text{CM}}^2}{2M}$), diperoleh Hamiltonian fonon terkuantisasi-kedua yang sepenuhnya diagonal:
+\begin{equation}
+    \hat{H} = \frac{\hat{P}_{\text{CM}}^2}{2M} + \sum_{k \neq 0} \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right), \qquad \omega_k = v_s |k|.
+\end{equation}
+
+% ==============================================================================
+% BAGIAN 6
+% ==============================================================================
+\section{Mekanika Statistik Gas Fonon dan Kapasitas Kalor Debye}
+
+\subsection{Ansambel Kanonik dan Distribusi Bose-Einstein}
+
+Dalam limit termodinamik ($N \to \infty$), dengan mengabaikan suku translasi pusat massa yang berorde $\order{1/N}$ terhadap kontribusi vibrasi berorde $\order{N}$, Hamiltonian gas fonon pada dimensi spasial $d$ dan cabang polarisasi akustik $s$ adalah:
+\begin{equation}
+    \hat{H} = \sum_{\mathbf{k}, s} \hbar\omega_{\mathbf{k}, s}\left(\hat{a}_{\mathbf{k}, s}^\dagger\hat{a}_{\mathbf{k}, s} + \frac{1}{2}\right).
+\end{equation}
+Pada suhu mutlak $T$ (dengan $\beta \equiv \frac{1}{k_B T}$), fungsi partisi kanonik total terfaktorisasi atas semua modus bebas, $Z = \prod_{\mathbf{k}, s} Z_{\mathbf{k}, s}$. Untuk setiap modus $(\mathbf{k}, s)$, penjumlahan deret geometri atas bilangan okupasi $n = 0, 1, 2, \dots$ memberikan fungsi partisi modus tunggal:
+\begin{equation}
+    Z_{\mathbf{k}, s} = \sum_{n=0}^{\infty} e^{-\beta\hbar\omega_{\mathbf{k}, s}(n + \frac{1}{2})} = e^{-\frac{1}{2}\beta\hbar\omega_{\mathbf{k}, s}} \sum_{n=0}^{\infty} \left(e^{-\beta\hbar\omega_{\mathbf{k}, s}}\right)^n = \frac{e^{-\frac{1}{2}\beta\hbar\omega_{\mathbf{k}, s}}}{1 - e^{-\beta\hbar\omega_{\mathbf{k}, s}}}.
+\end{equation}
+Energi bebas Helmholtz modus tunggal adalah $F_{\mathbf{k}, s} = -\frac{1}{\beta}\ln Z_{\mathbf{k}, s} = \frac{1}{2}\hbar\omega_{\mathbf{k}, s} + \frac{1}{\beta}\ln\left(1 - e^{-\beta\hbar\omega_{\mathbf{k}, s}}\right)$, sehingga energi dalam termal rata-ratanya ialah:
+\begin{equation}
+    \langle \hat{H}_{\mathbf{k}, s} \rangle = -\pd{\ln Z_{\mathbf{k}, s}}{\beta} = \frac{1}{2}\hbar\omega_{\mathbf{k}, s} + \frac{\hbar\omega_{\mathbf{k}, s} e^{-\beta\hbar\omega_{\mathbf{k}, s}}}{1 - e^{-\beta\hbar\omega_{\mathbf{k}, s}}} = \hbar\omega_{\mathbf{k}, s}\left(\langle \hat{n}_{\mathbf{k}, s} \rangle + \frac{1}{2}\right),
+\end{equation}
+yang menghasilkan \textbf{distribusi Bose-Einstein} dengan potensial kimia nol ($\mu_{\text{kimia}} = 0$, karena jumlah fonon tidak kekal):
+\begin{equation}
+    \langle \hat{n}_{\mathbf{k}, s} \rangle = \frac{1}{e^{\beta\hbar\omega_{\mathbf{k}, s}} - 1} = \frac{1}{e^{\hbar\omega_{\mathbf{k}, s}/(k_B T)} - 1}.
+\end{equation}
+Dengan mendefinisikan energi titik nol total $U_0 \equiv \sum_{\mathbf{k}, s} \frac{1}{2}\hbar\omega_{\mathbf{k}, s}$, energi dalam total adalah $U(T) = U_0 + \sum_{\mathbf{k}, s} \frac{\hbar\omega_{\mathbf{k}, s}}{e^{\hbar\omega_{\mathbf{k}, s}/(k_B T)} - 1}$. Mendiferensialkan $U(T)$ terhadap $T$ pada volume konstan menghasilkan kapasitas kalor eksak:
+\begin{align}
+    C_V(T) = \left(\pd{U}{T}\right)_V &= \sum_{\mathbf{k}, s} \hbar\omega_{\mathbf{k}, s} \frac{-e^{\hbar\omega_{\mathbf{k}, s}/(k_B T)} \left(-\frac{\hbar\omega_{\mathbf{k}, s}}{k_B T^2}\right)}{\left(e^{\hbar\omega_{\mathbf{k}, s}/(k_B T)} - 1\right)^2} \nonumber \\
+    &= k_B \sum_{\mathbf{k}, s} \left(\frac{\hbar\omega_{\mathbf{k}, s}}{k_B T}\right)^2 \frac{e^{\hbar\omega_{\mathbf{k}, s}/(k_B T)}}{\left(e^{\hbar\omega_{\mathbf{k}, s}/(k_B T)} - 1\right)^2}.
+\end{align}
+
+\subsection{Kapasitas Kalor Debye Satu Dimensi ($d = 1$)}
+
+Untuk rantai monoatomik 1D dengan $N$ atom dan panjang $L = Na$ yang memiliki $1$ cabang akustik longitudinal ($\omega_k = v_s |k|$), jarak antar vektor gelombang yang diizinkan adalah $\Delta k = \frac{2\pi}{L}$. Mengganti penjumlahan dengan integral melalui $\sum_k \to 2 \cdot \frac{L}{2\pi}\int_0^\infty dk$ (faktor $2$ memperhitungkan $k > 0$ dan $k < 0$) serta perubahan peubah $\omega = v_s k \implies dk = d\omega / v_s$ memberikan rapat keadaan (\textit{density of states}, DOS) yang konstan:
+\begin{equation}
+    \sum_k (\cdots) \longrightarrow \int_0^\infty g_{1\text{D}}(\omega)(\cdots)\,d\omega, \qquad g_{1\text{D}}(\omega) = \frac{L}{\pi v_s}.
+\end{equation}
+Penerapan syarat batas pemotongan (\textit{cutoff}) konservasi jumlah modus total $\int_0^{\omega_D} g_{1\text{D}}(\omega)\,d\omega = N$ mendefinisikan frekuensi Debye dan suhu Debye 1D:
+\begin{equation}
+    \frac{L}{\pi v_s}\omega_D = N \implies \omega_D = \frac{\pi v_s N}{L} = \frac{\pi v_s}{a}, \qquad \Theta_D \equiv \frac{\hbar\omega_D}{k_B} = \frac{\pi\hbar v_s}{k_B a}, \qquad g_{1\text{D}}(\omega) = \frac{N}{\omega_D}.
+\end{equation}
+Dengan mengubah peubah integrasi ke $x \equiv \frac{\hbar\omega}{k_B T}$ ($d\omega = \frac{k_B T}{\hbar}dx$ dan batas atas $x_D = \frac{\hbar\omega_D}{k_B T} = \frac{\Theta_D}{T}$):
+\begin{equation}
+    C_V^{(1\text{D})}(T) = k_B \int_0^{\omega_D} \frac{N}{\omega_D} \left(\frac{\hbar\omega}{k_B T}\right)^2 \frac{e^{\hbar\omega/(k_B T)}}{\left(e^{\hbar\omega/(k_B T)} - 1\right)^2}\,d\omega = N k_B \left(\frac{T}{\Theta_D}\right) \int_{0}^{\Theta_D / T} \frac{x^2 e^x}{\left(e^x - 1\right)^2}\,dx.
+\end{equation}
+\begin{itemize}
+    \item \textbf{Rezim Suhu Rendah ($T \ll \Theta_D$):} Karena $x_D = \Theta_D/T \to \infty$, batas atas integral dapat diperluas ke $\infty$. Menggunakan integrasi parsial dengan $u = x^2$ dan $dv = \frac{e^x}{(e^x-1)^2}dx \implies v = -\frac{1}{e^x-1}$:
+    \begin{equation}
+        \int_0^\infty \frac{x^2 e^x}{(e^x - 1)^2}\,dx = \evalat{-\frac{x^2}{e^x-1}}_0^\infty + \int_0^\infty \frac{2x}{e^x-1}\,dx = 2\,\Gamma(2)\zeta(2) = 2(1)\left(\frac{\pi^2}{6}\right) = \frac{\pi^2}{3},
+    \end{equation}
+    sehingga diperoleh kebergantungan linear terhadap suhu:
+    \begin{equation}
+        C_V^{(1\text{D})}(T) \approx \frac{\pi^2}{3} N k_B \left(\frac{T}{\Theta_D}\right) = \frac{\pi k_B^2 L}{3\hbar v_s}\,T \qquad (T \ll \Theta_D).
+    \end{equation}
+    \item \textbf{Rezim Suhu Tinggi ($T \gg \Theta_D$):} Untuk $x \le x_D \ll 1$, ekspansi $e^x - 1 = x + \frac{x^2}{2} + \order{x^3}$ dan $e^x = 1 + x + \order{x^2}$ memberikan $\frac{x^2 e^x}{(e^x - 1)^2} = 1 + \order{x^2}$, sehingga memulihkan batas klasik Dulong-Petit 1D:
+    \begin{equation}
+        C_V^{(1\text{D})}(T) \approx N k_B \left(\frac{T}{\Theta_D}\right) \int_{0}^{\Theta_D / T} 1\,dx = N k_B \qquad (T \gg \Theta_D).
+    \end{equation}
+\end{itemize}
+
+\subsection{Kapasitas Kalor Debye Tiga Dimensi ($d = 3$)}
+
+Untuk kristal 3D berisi $N$ atom dalam volume $V$ dengan $1$ cabang longitudinal (laju $v_L$) dan $2$ cabang transversal (laju $v_T$), konversi penjumlahan ke integral kulit bola di ruang-$\mathbf{k}$ adalah $\sum_{\mathbf{k}, s} \to \sum_{s=1}^3 \frac{V}{(2\pi)^3}\int_0^\infty 4\pi k^2\,dk$. Dengan $\omega = v_s k \implies k^2\,dk = \frac{\omega^2}{v_s^3}\,d\omega$, diperoleh rapat keadaan kuadratik:
+\begin{equation}
+    g_{3\text{D}}(\omega) = \frac{V\omega^2}{2\pi^2}\left(\frac{1}{v_L^3} + \frac{2}{v_T^3}\right) \equiv \frac{3V\omega^2}{2\pi^2 \bar{v}_s^3}, \qquad \frac{3}{\bar{v}_s^3} \equiv \frac{1}{v_L^3} + \frac{2}{v_T^3}.
+\end{equation}
+Penetapan konservasi jumlah total modus vibrasi $\int_0^{\omega_D} g_{3\text{D}}(\omega)\,d\omega = 3N$ memberikan $\frac{V\omega_D^3}{2\pi^2\bar{v}_s^3} = 3N$, sehingga frekuensi Debye dan suhu Debye 3D adalah:
+\begin{equation}
+    \omega_D = \bar{v}_s\left(\frac{6\pi^2 N}{V}\right)^{1/3}, \qquad \Theta_D \equiv \frac{\hbar\omega_D}{k_B} = \frac{\hbar\bar{v}_s}{k_B}\left(\frac{6\pi^2 N}{V}\right)^{1/3}, \qquad g_{3\text{D}}(\omega) = \frac{9N}{\omega_D^3}\omega^2.
+\end{equation}
+Mengubah peubah integrasi ke $x = \frac{\hbar\omega}{k_B T}$ ($x_D = \frac{\Theta_D}{T}$) menghasilkan rumus kapasitas kalor Debye 3D:
+\begin{equation}
+    C_V^{(3\text{D})}(T) = 9 N k_B \left(\frac{T}{\Theta_D}\right)^3 \int_{0}^{\Theta_D / T} \frac{x^4 e^x}{\left(e^x - 1\right)^2}\,dx.
+\end{equation}
+\begin{itemize}
+    \item \textbf{Rezim Suhu Rendah ($T \ll \Theta_D$):} Memperluas batas atas ke $\infty$ dan menerapkan integrasi parsial ($u = x^4$, $dv = \frac{e^x}{(e^x-1)^2}dx$) menghasilkan:
+    \begin{equation}
+        \int_0^\infty \frac{x^4 e^x}{(e^x - 1)^2}\,dx = \evalat{-\frac{x^4}{e^x-1}}_0^\infty + \int_0^\infty \frac{4x^3}{e^x-1}\,dx = 4\,\Gamma(4)\zeta(4) = 4(6)\left(\frac{\pi^4}{90}\right) = \frac{4\pi^4}{15},
+    \end{equation}
+    yang melahirkan \textbf{hukum $T^3$ Debye}:
+    \begin{equation}
+        C_V^{(3\text{D})}(T) \approx \frac{12\pi^4}{5} N k_B \left(\frac{T}{\Theta_D}\right)^3 = \frac{2\pi^2 k_B^4 V}{5\hbar^3 \bar{v}_s^3}\,T^3 \qquad (T \ll \Theta_D).
+    \end{equation}
+    \item \textbf{Rezim Suhu Tinggi ($T \gg \Theta_D$):} Ekspansi untuk $x \ll 1$ memberikan $\frac{x^4 e^x}{(e^x - 1)^2} = x^2 + \order{x^4}$, sehingga memulihkan \textbf{hukum Dulong-Petit} klasik 3D:
+    \begin{align}
+        C_V^{(3\text{D})}(T) &\approx 9 N k_B \left(\frac{T}{\Theta_D}\right)^3 \int_{0}^{\Theta_D / T} x^2\,dx \nonumber \\
+        &= 9 N k_B \left(\frac{T}{\Theta_D}\right)^3 \cdot \frac{1}{3}\left(\frac{\Theta_D}{T}\right)^3 = 3 N k_B \qquad (T \gg \Theta_D).
+    \end{align}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.78\textwidth,
+            height=6.2cm,
+            xlabel={Suhu Tereduksi $T / \Theta_D$},
+            ylabel={Kapasitas Kalor Ternormalisasi $C_V / (d N k_B)$},
+            xmin=0, xmax=2.0,
+            ymin=0, ymax=1.12,
+            xtick={0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0},
+            ytick={0, 0.2, 0.4, 0.6, 0.8, 1.0},
+            grid=major,
+            grid style={dotted, gray!50},
+            legend pos=south east,
+            legend style={font=\small}
+        ]
+            % Kurva 1D
+            \addplot[accentteal, very thick, smooth] coordinates {
+                (0.0,0.0000) (0.05,0.1645) (0.1,0.3284) (0.15,0.4821) (0.2,0.6078)
+                (0.25,0.7017) (0.3,0.7694) (0.4,0.8540) (0.5,0.9009) (0.6,0.9288)
+                (0.8,0.9585) (1.0,0.9730) (1.2,0.9811) (1.5,0.9878) (2.0,0.9931)
+            };
+            \addlegendentry{Debye 1D ($d=1$, $\propto T$ saat $T \ll \Theta_D$)}
+
+            % Kurva 3D
+            \addplot[primaryblue, very thick, smooth] coordinates {
+                (0.0,0.0000) (0.05,0.0097) (0.1,0.0758) (0.15,0.2130) (0.2,0.3686)
+                (0.25,0.5031) (0.3,0.6077) (0.4,0.7459) (0.5,0.8254) (0.6,0.8738)
+                (0.8,0.9260) (1.0,0.9517) (1.2,0.9661) (1.5,0.9781) (2.0,0.9876)
+            };
+            \addlegendentry{Debye 3D ($d=3$, $\propto T^3$ saat $T \ll \Theta_D$)}
+
+            % Batas Dulong-Petit
+            \addplot[warmamber, dashed, thick, domain=0:2.0] {1.0};
+            \addlegendentry{Batas Klasik Dulong-Petit ($C_V = d N k_B$)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Kapasitas kalor Debye ternormalisasi $C_V / (d N k_B)$ sebagai fungsi suhu tereduksi $T/\Theta_D$ untuk rantai 1D dan kristal 3D. Pada suhu rendah, 1D berskala linear ($\propto T$) sedangkan 3D memenuhi hukum $T^3$ Debye; pada suhu tinggi keduanya konvergen ke batas klasik Dulong-Petit.}
+    \label{fig:debye_heat_capacity}
+\end{figure}
+
+\subsection{Ringkasan Komparatif Termodinamika Asimtotik}
+
+Tabel~\ref{tab:debye_summary} merangkum perbedaan kunci antara sifat termodinamika gas fonon dalam satu dan tiga dimensi spasial.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.7}
+    \caption{Ringkasan komparatif kapasitas kalor Debye pada $d=1$ dan $d=3$.}
+    \label{tab:debye_summary}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllll@{}}
+        \toprule
+        \textbf{Dimensi ($d$)} & \textbf{Rapat Keadaan $g(\omega)$} & \textbf{Suhu Debye $\Theta_D$} & \textbf{Limit $T \ll \Theta_D$} & \textbf{Limit $T \gg \Theta_D$} \\
+        \midrule
+        $d = 1$ (Rantai) & $\dfrac{L}{\pi v_s} = \dfrac{N}{\omega_D}$ & $\dfrac{\pi \hbar v_s}{k_B a}$ & $\dfrac{\pi^2}{3} N k_B \left(\dfrac{T}{\Theta_D}\right) \propto T$ & $N k_B$ \\
+        $d = 3$ (Kristal) & $\dfrac{3V\omega^2}{2\pi^2 \bar{v}_s^3} = \dfrac{9N\omega^2}{\omega_D^3}$ & $\dfrac{\hbar \bar{v}_s}{k_B}\left(\dfrac{6\pi^2 N}{V}\right)^{1/3}$ & $\dfrac{12\pi^4}{5} N k_B \left(\dfrac{T}{\Theta_D}\right)^3 \propto T^3$ & $3 N k_B$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\end{document}

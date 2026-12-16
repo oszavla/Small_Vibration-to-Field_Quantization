@@ -1,0 +1,52 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Dari Getaran Kecil hingga Kuantisasi Medan"
+  subtitle: "Transisi Mekanika Analitik Klasik menuju Teori Medan Kuantum & Termodinamika Debye"
+  page-navigation: true
+  repo-url: https://github.com/oszavla/Small_Vibration-to-Field_Quantization
+  repo-actions: [source, issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Beranda
+      - href: Small_Vibration-to-Field_Quantization_ID.pdf
+        text: Unduh PDF (LaTeX)
+  sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - href: index.qmd
+        text: "Pengantar & Peta Konsep"
+      - section: "Mekanika Analitik & Modus Normal"
+        contents:
+          - href: 01_taylor_kesetimbangan.qmd
+            text: "1. Deret Taylor & Kesetimbangan"
+          - href: 02_lagrangian_sekuler.qmd
+            text: "2. Lagrangian & Persamaan Sekuler"
+          - href: 03_teori_spektral.qmd
+            text: "3. Teori Spektral & Koordinat Normal"
+      - section: "Kuantisasi & Teori Medan"
+        contents:
+          - href: 04_kuantisasi_kanonik.qmd
+            text: "4. Kuantisasi Kanonik & Ruang Fock"
+          - href: 05_limit_kontinu_medan.qmd
+            text: "5. Limit Kontinu & Medan Fonon"
+      - section: "Termodinamika Statistik"
+        contents:
+          - href: 06_statistik_debye.qmd
+            text: "6. Gas Fonon & Kapasitas Kalor Debye"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    html-math-method: mathjax
+    lang: id

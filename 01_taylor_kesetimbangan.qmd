@@ -1,0 +1,94 @@
+---
+title: "Deret Taylor Multivariabel dan Aproksimasi Kuadratik Lokal"
+---
+
+## Formulasi Umum di Ruang $\mathbb{R}^n$
+
+Misalkan $f: U \subseteq \mathbb{R}^n \to \mathbb{R}$ adalah fungsi bernilai skalar yang mulus (*smooth*) dari $n$ peubah $\mathbf{x} = (x_1, x_2, \dots, x_n)^\top$, yang memiliki turunan parsial kontinu hingga semua orde yang diperlukan pada suatu lingkungan buka (*open neighborhood*) $U$ di sekitar titik ekspansi $\mathbf{a} = (a_1, a_2, \dots, a_n)^\top$. Dengan mendefinisikan vektor simpangan (*displacement vector*) $\mathbf{h} = \mathbf{x} - \mathbf{a}$, deret Taylor multivariabel tak-hingga dapat dituliskan secara ringkas menggunakan notasi multi-indeks.
+
+Misalkan $\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \dots, \alpha_n) \in \mathbb{N}_0^n$ adalah $n$-tupel bilangan bulat tak-negatif dengan orde $|\boldsymbol{\alpha}| = \sum_{i=1}^n \alpha_i$, faktorial $\boldsymbol{\alpha}! = \prod_{i=1}^n \alpha_i!$, monomial $\mathbf{h}^{\boldsymbol{\alpha}} = \prod_{i=1}^n h_i^{\alpha_i}$, serta operator turunan parsial campuran:
+
+$$
+D^{\boldsymbol{\alpha}} f(\mathbf{a}) \equiv \left.\frac{\partial^{|\boldsymbol{\alpha}|} f(\mathbf{x})}{\partial x_1^{\alpha_1} \partial x_2^{\alpha_2} \cdots \partial x_n^{\alpha_n}}\right|_{\mathbf{x}=\mathbf{a}}.
+$$
+
+Untuk menurunkan bentuk ekspansi deret Taylor multivariabel dari bentuk satu peubahnya, definisikan fungsi bantu satu peubah $g(t) \equiv f(\mathbf{a} + t\mathbf{h})$ untuk $t \in [0, 1]$. Menggunakan aturan rantai berulang kali:
+
+$$
+\begin{aligned}
+g'(t) &= \sum_{i=1}^n h_i \frac{\partial f}{\partial x_i}(\mathbf{a} + t\mathbf{h}) = \left(\sum_{i=1}^n h_i \frac{\partial}{\partial x_i}\right) f(\mathbf{a} + t\mathbf{h}), \\
+g''(t) &= \sum_{i=1}^n \sum_{j=1}^n h_i h_j \frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{a} + t\mathbf{h}) = \left(\sum_{i=1}^n h_i \frac{\partial}{\partial x_i}\right)^2 f(\mathbf{a} + t\mathbf{h}),
+\end{aligned}
+$$
+
+dan secara induktif untuk turunan ke-$k$:
+
+$$
+g^{(k)}(t) = \left(\sum_{i=1}^n h_i \frac{\partial}{\partial x_i}\right)^k f(\mathbf{a} + t\mathbf{h}).
+$$
+
+Ekspansi Maclaurin satu peubah $g(1) = \sum_{k=0}^\infty \frac{g^{(k)}(0)}{k!}$ bersama teorema multinomial $\left(\sum_{i=1}^n h_i \partial_{x_i}\right)^k = \sum_{|\boldsymbol{\alpha}|=k} \frac{k!}{\boldsymbol{\alpha}!} \mathbf{h}^{\boldsymbol{\alpha}} D^{\boldsymbol{\alpha}}$ menghasilkan ekspansi Taylor multivariabel di sekitar $\mathbf{a}$:
+
+$$
+f(\mathbf{a} + \mathbf{h}) = \sum_{k=0}^{\infty} \frac{1}{k!} \left( \sum_{i=1}^{n} h_i \frac{\partial}{\partial x_i} \right)^k f(\mathbf{a}) = \sum_{|\boldsymbol{\alpha}| = 0}^{\infty} \frac{D^{\boldsymbol{\alpha}} f(\mathbf{a})}{\boldsymbol{\alpha}!} \mathbf{h}^{\boldsymbol{\alpha}}.
+$$
+
+Pemotongan (*truncation*) deret ini hingga orde kedua ($k=0, 1, 2$) memberikan:
+
+$$
+f(\mathbf{a} + \mathbf{h}) \approx f(\mathbf{a}) + \sum_{i=1}^n \left.\frac{\partial f}{\partial x_i}\right|_{\mathbf{a}} h_i + \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n \left.\frac{\partial^2 f}{\partial x_i \partial x_j}\right|_{\mathbf{a}} h_i h_j.
+$$
+
+Dalam bentuk matriks-vektor, suku linear dan kuadratik di atas ditulis sebagai:
+
+$$
+f(\mathbf{a} + \mathbf{h}) \approx f(\mathbf{a}) + \nabla f(\mathbf{a})^\top \mathbf{h} + \frac{1}{2} \mathbf{h}^\top \mathbf{H}_f(\mathbf{a}) \mathbf{h},
+$$
+
+di mana $\nabla f(\mathbf{a})$ adalah vektor kolom gradien dengan komponen $(\nabla f)_i = \left.\frac{\partial f}{\partial x_i}\right|_{\mathbf{a}}$, dan $\mathbf{H}_f(\mathbf{a})$ adalah matriks *Hessian* simetris berukuran $n \times n$ dengan elemen:
+
+$$
+(\mathbf{H}_f)_{ij} = \left.\frac{\partial^2 f}{\partial x_i \partial x_j}\right|_{\mathbf{a}} = (\mathbf{H}_f)_{ji},
+$$
+
+yang kesimetriannya dijamin oleh teorema Schwarz mengenai kesamaan turunan parsial campuran untuk fungsi yang terdiferensialkan kontinu dua kali ($C^2$).
+
+## Ekspansi Energi Potensial di Sekitar Kesetimbangan Mekanis
+
+Tinjau suatu sistem mekanis konservatif yang dideskripsikan oleh dua koordinat tergeneralisasi (*generalized coordinates*) $(q_1, q_2)$ dengan fungsi energi potensial mulus $V(q_1, q_2)$. Misalkan $\mathbf{q}^{(0)} = (q_1^{(0)}, q_2^{(0)})^\top$ menyatakan konfigurasi kesetimbangan, dan definisikan simpangan tergeneralisasi kecil $\eta_j$ melalui:
+
+$$
+\eta_j \equiv q_j - q_j^{(0)} \iff q_j = q_j^{(0)} + \eta_j \qquad (j = 1, 2).
+$$
+
+Dengan mengekspansikan $V(q_1, q_2)$ dalam deret Taylor multivariabel di sekitar $\mathbf{q}^{(0)}$, kita peroleh:
+
+$$
+V(q_1, q_2) = V(q_1^{(0)}, q_2^{(0)}) + \sum_{j=1}^{2} \left.\frac{\partial V}{\partial q_j}\right|_{0} \eta_j + \frac{1}{2!} \sum_{j=1}^{2} \sum_{k=1}^{2} \left.\frac{\partial^2 V}{\partial q_j \partial q_k}\right|_{0} \eta_j \eta_k + \mathcal{O}\left(\eta^3\right),
+$$
+
+di mana subskrip $|_0$ menandakan evaluasi pada titik kesetimbangan $\mathbf{q}^{(0)}$. Tiga penyederhanaan fisis mendasar segera berlaku:
+
+1. **Hilangnya Suku Orde Pertama:** Pada kesetimbangan mekanis, semua gaya tergeneralisasi $Q_j$ lenyap secara identik:
+   $$
+   Q_j^{(0)} = -\left.\frac{\partial V}{\partial q_j}\right|_{0} = 0 \qquad (j = 1, 2).
+   $$
+2. **Kebebasan *Gauge* Energi Referensi:** Konstanta potensial kesetimbangan $V_0 \equiv V(q_1^{(0)}, q_2^{(0)})$ tidak berkontribusi terhadap persamaan gerak (karena turunan terhadap koordinat maupun waktu bernilai nol), sehingga dapat ditetapkan bernilai nol ($V_0 = 0$) melalui pergeseran tingkat acuan energi nol.
+3. **Definisi Matriks Kekakuan (*Stiffness Matrix*):** Definisikan matriks *Hessian* riil dan simetris berukuran $2 \times 2$, yaitu $\mathbf{V}$, dengan elemen:
+   $$
+   V_{jk} \equiv \left.\frac{\partial^2 V}{\partial q_j \partial q_k}\right|_{0} = V_{kj}.
+   $$
+
+Dengan mengabaikan suku anharmonik orde kubik dan lebih tinggi $\mathcal{O}(\eta^3)$ untuk osilasi kecil, energi potensial tereduksi menjadi bentuk kuadratik homogen:
+
+$$
+V(\eta_1, \eta_2) \approx \frac{1}{2} \sum_{j=1}^{2} \sum_{k=1}^{2} V_{jk}\eta_j\eta_k = \frac{1}{2} V_{11}\eta_1^2 + V_{12}\eta_1\eta_2 + \frac{1}{2} V_{22}\eta_2^2 = \frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta},
+$$
+
+di mana $\boldsymbol{\eta} = (\eta_1, \eta_2)^\top$. Agar $\mathbf{q}^{(0)}$ merepresentasikan **kesetimbangan stabil** (minimum lokal sejati dari $V$), matriks $\mathbf{V}$ harus bersifat definit positif sejati (*strictly positive definite*), yang menurut kriteria Sylvester menuntut kedua minor utama terdepannya positif:
+
+$$
+V_{11} > 0 \qquad \text{dan} \qquad \det \mathbf{V} = V_{11}V_{22} - V_{12}^2 > 0.
+$$
+
+![Ilustrasi ekspansi potensial di sekitar titik kesetimbangan stabil: (a) parabola kuadratik mendekati sumur potensial anharmonik untuk simpangan kecil $\eta$, dan (b) kurva tingkat energi potensial membentuk elips tertutup karena $\mathbf{V}$ definit positif.](assets/figures/fig1_taylor.svg){#fig-taylor}

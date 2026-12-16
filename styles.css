@@ -1,0 +1,35 @@
+/* Gaya Tipografi Akademik untuk Monograf QFT */
+body {
+  line-height: 1.75;
+}
+
+.math.display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
+
+figure {
+  text-align: center;
+  margin: 1.8rem auto;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e1e6eb;
+}
+
+figcaption {
+  font-size: 0.92rem;
+  color: #555e68;
+  margin-top: 0.6rem;
+  text-align: justify;
+}
+
+.callout {
+  border-radius: 6px;
+}
