@@ -4,7 +4,6 @@ project:
 
 website:
   title: "Dari Getaran Kecil hingga Kuantisasi Medan"
-  subtitle: "Transisi Mekanika Analitik Klasik menuju Teori Medan Kuantum & Termodinamika Debye"
   page-navigation: true
   repo-url: https://github.com/oszavla/Small_Vibration-to-Field_Quantization
   repo-actions: [source, issue]
