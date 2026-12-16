@@ -12,7 +12,7 @@ website:
     left:
       - href: index.qmd
         text: Beranda
-      - href: Small_Vibration-to-Field_Quantization_ID.pdf
+      - href: TeX/Small_Vibration-to-Field_Quantization_ID.pdf
         text: Unduh PDF (LaTeX)
   sidebar:
     style: "docked"

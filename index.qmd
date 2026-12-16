@@ -24,5 +24,5 @@ Dengan mempromosikan koordinat normal tersebut menjadi operator tak-komutatif me
 
 ::: {.callout-note}
 ## Versi Cetak PDF
-Versi monograf lengkap dalam format PDF $\LaTeX$ juga tersedia untuk diunduh langsung melalui tautan [Small_Vibration-to-Field_Quantization_ID.pdf](Small_Vibration-to-Field_Quantization_ID.pdf).
+Versi monograf lengkap dalam format PDF $\LaTeX$ juga tersedia untuk diunduh langsung melalui tautan [Small_Vibration-to-Field_Quantization_ID.pdf](TeX/Small_Vibration-to-Field_Quantization_ID.pdf).
 :::
