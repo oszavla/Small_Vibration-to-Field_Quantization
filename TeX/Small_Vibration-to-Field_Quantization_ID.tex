@@ -568,73 +568,307 @@ Selanjutnya, melakukan transformasi Legendre $H = \boldsymbol{\pi}^\top \dot{\bo
     H(\boldsymbol{\zeta}, \boldsymbol{\pi}) = \sum_{\alpha=1}^N \pi_\alpha^2 - \sum_{\alpha=1}^N \frac{1}{2}\left(\pi_\alpha^2 - \omega_\alpha^2 \zeta_\alpha^2\right) = \sum_{\alpha=1}^{N} \frac{1}{2}\left(\pi_\alpha^2 + \omega_\alpha^2 \zeta_\alpha^2\right).
 \end{equation}
 
-\subsection{Kuantisasi Kanonik dan Struktur Ruang Fock}
+\subsection{Analisis Aljabar Osilator Harmonik Kuantum: Operator Tangga Naik dan Turun}
 
-Dengan mengasumsikan kesetimbangan stabil sejati ($\omega_\alpha > 0$ untuk seluruh $\alpha = 1, \dots, N$), kita melakukan kuantisasi kanonik dengan mempromosikan peubah kanonik klasik $(\zeta_\alpha, \pi_\alpha)$ menjadi operator Hermitean $(\hat{\zeta}_\alpha, \hat{\pi}_\alpha)$ yang bekerja pada ruang Hilbert hasil kali tensor $\mathcal{H} = \bigotimes_{\alpha=1}^N \mathcal{H}_\alpha$. Aturan kuantisasi Dirac menggantikan kurung Poisson dengan komutator melalui $\pb{\cdot}{\cdot} \to \frac{1}{i\hbar}\comm{\cdot}{\cdot}$:
+Setelah transformasi kanonik memisahkan $N$ derajat kebebasan menjadi $N$ osilator harmonik yang saling bebas, kita dapat memfokuskan perhatian terlebih dahulu pada \textbf{satu} modus osilator harmonik tunggal dengan koordinat normal $\zeta$ dan momentum kanonik $\pi$. Dalam mekanika kuantum, ada dua cara klasik untuk menyelesaikan Hamiltonian osilator harmonik $\hat{H} = \frac{1}{2}(\hat{\pi}^2 + \omega^2\hat{\zeta}^2)$: metode analitik (menyelesaikan persamaan diferensial Schrödinger untuk polinomial Hermite) dan \textbf{metode aljabar Dirac} menggunakan operator tangga (\textit{ladder operators}). Mengapa metode aljabar begitu penting bagi teori medan kuantum? Karena metode ini \textit{tidak bergantung pada representasi ruang posisi} dan langsung dapat diperluas ke $N$ modus hingga tak-hingga banyaknya derajat kebebasan (medan kuantum)!
+
+\subsubsection{Kuantisasi Kanonik dan Faktorisasi Hamiltonian}
+
+Dengan mempromosikan $(\zeta, \pi)$ menjadi operator Hermitean $(\hat{\zeta}, \hat{\pi})$ yang memenuhi relasi komutasi kanonik Dirac:
 \begin{equation}
-    \comm{\hat{\zeta}_\alpha}{\hat{\pi}_\beta} = i\hbar\,\delta_{\alpha\beta}, \qquad \comm{\hat{\zeta}_\alpha}{\hat{\zeta}_\beta} = 0, \qquad \comm{\hat{\pi}_\alpha}{\hat{\pi}_\beta} = 0.
+    \comm{\hat{\zeta}}{\hat{\pi}} = i\hbar, \qquad \comm{\hat{\zeta}}{\hat{\zeta}} = 0, \qquad \comm{\hat{\pi}}{\hat{\pi}} = 0,
 \end{equation}
-Untuk setiap modus $\alpha \in \{1, \dots, N\}$, definisikan operator anihilasi dan kreasi bosonik tak-berdimensi (\textit{ladder operators}):
+perhatikan bahwa secara klasik $\pi^2 + \omega^2\zeta^2 = (\omega\zeta + i\pi)(\omega\zeta - i\pi)$. Hal ini menginspirasi pendefinisian \textbf{operator tangga turun} (\textit{lowering/annihilation operator}) $\hat{a}$ dan adjoin Hermiteannya, \textbf{operator tangga naik} (\textit{raising/creation operator}) $\hat{a}^\dagger$:
 \begin{equation}
-    \hat{a}_\alpha = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right), \qquad \hat{a}_\alpha^\dagger = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha - \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right).
+    \hat{a} \equiv \sqrt{\frac{\omega}{2\hbar}}\left(\hat{\zeta} + \frac{i}{\omega}\hat{\pi}\right), \qquad \hat{a}^\dagger \equiv \sqrt{\frac{\omega}{2\hbar}}\left(\hat{\zeta} - \frac{i}{\omega}\hat{\pi}\right).
 \end{equation}
-Mari kita verifikasi secara eksplisit bahwa keduanya memenuhi aljabar komutasi Weyl-Heisenberg:
+Karena $\hat{\zeta}$ dan $\hat{\pi}$ tidak saling komutatif, kita hitung komutator fundamental keduanya secara eksplisit:
 \begin{align}
-    \comm{\hat{a}_\alpha}{\hat{a}_\beta^\dagger} &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \comm{\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha}{\hat{\zeta}_\beta - \frac{i}{\omega_\beta}\hat{\pi}_\beta} \nonumber \\
-    &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left( \underbrace{\comm{\hat{\zeta}_\alpha}{\hat{\zeta}_\beta}}_{=0} - \frac{i}{\omega_\beta}\comm{\hat{\zeta}_\alpha}{\hat{\pi}_\beta} + \frac{i}{\omega_\alpha}\comm{\hat{\pi}_\alpha}{\hat{\zeta}_\beta} + \underbrace{\frac{1}{\omega_\alpha\omega_\beta}\comm{\hat{\pi}_\alpha}{\hat{\pi}_\beta}}_{=0} \right) \nonumber \\
-    &= \frac{\sqrt{\omega_\alpha \omega_\beta}}{2\hbar} \left( -\frac{i}{\omega_\beta}(i\hbar\delta_{\alpha\beta}) + \frac{i}{\omega_\alpha}(-i\hbar\delta_{\alpha\beta}) \right) = \frac{\omega_\alpha}{2\hbar}\left(\frac{2\hbar}{\omega_\alpha}\delta_{\alpha\beta}\right) = \delta_{\alpha\beta},
+    \comm{\hat{a}}{\hat{a}^\dagger} &= \frac{\omega}{2\hbar}\comm{\hat{\zeta} + \frac{i}{\omega}\hat{\pi}}{\hat{\zeta} - \frac{i}{\omega}\hat{\pi}} \nonumber \\
+    &= \frac{\omega}{2\hbar}\left(\underbrace{\comm{\hat{\zeta}}{\hat{\zeta}}}_{=0} - \frac{i}{\omega}\comm{\hat{\zeta}}{\hat{\pi}} + \frac{i}{\omega}\comm{\hat{\pi}}{\hat{\zeta}} + \underbrace{\frac{1}{\omega^2}\comm{\hat{\pi}}{\hat{\pi}}}_{=0}\right) \nonumber \\
+    &= \frac{\omega}{2\hbar}\left(-\frac{i}{\omega}(i\hbar) + \frac{i}{\omega}(-i\hbar)\right) = \frac{\omega}{2\hbar}\left(\frac{2\hbar}{\omega}\right) = 1.
 \end{align}
-dan dengan cara yang sama $\comm{\hat{a}_\alpha}{\hat{a}_\beta} = 0$ serta $\comm{\hat{a}_\alpha^\dagger}{\hat{a}_\beta^\dagger} = 0$. Membalik hubungan definisi di atas (dengan menjumlahkan dan mengurangkan $\hat{a}_\alpha$ dan $\hat{a}_\alpha^\dagger$) menghasilkan operator kuadratur:
+Membalik definisi di atas (dengan menjumlahkan dan mengurangkan $\hat{a}$ dan $\hat{a}^\dagger$) menghasilkan operator kuadratur:
 \begin{equation}
-    \hat{\zeta}_\alpha = \sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right), \qquad \hat{\pi}_\alpha = -i\sqrt{\frac{\hbar\omega_\alpha}{2}}\left(\hat{a}_\alpha - \hat{a}_\alpha^\dagger\right).
+    \hat{\zeta} = \sqrt{\frac{\hbar}{2\omega}}\left(\hat{a} + \hat{a}^\dagger\right), \qquad \hat{\pi} = -i\sqrt{\frac{\hbar\omega}{2}}\left(\hat{a} - \hat{a}^\dagger\right).
+\end{equation}
+Substitusi ke dalam Hamiltonian $\hat{H} = \frac{1}{2}(\hat{\pi}^2 + \omega^2\hat{\zeta}^2)$ memberikan:
+\begin{align}
+    \hat{\pi}^2 &= -\frac{\hbar\omega}{2}\left(\hat{a}^2 - \hat{a}\hat{a}^\dagger - \hat{a}^\dagger\hat{a} + (\hat{a}^\dagger)^2\right), \\
+    \omega^2\hat{\zeta}^2 &= +\frac{\hbar\omega}{2}\left(\hat{a}^2 + \hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a} + (\hat{a}^\dagger)^2\right).
+\end{align}
+Ketika dijumlahkan, suku $\hat{a}^2$ dan $(\hat{a}^\dagger)^2$ saling meniadakan secara identik:
+\begin{equation}
+    \hat{H} = \frac{\hbar\omega}{2}\left(\hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a}\right) = \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right) = \hbar\omega\left(\hat{n} + \frac{1}{2}\right),
+\end{equation}
+di mana kita menggunakan $\hat{a}\hat{a}^\dagger = \hat{a}^\dagger\hat{a} + 1$ serta mendefinisikan \textbf{operator bilangan} (\textit{number operator}) Hermitean $\hat{n} \equiv \hat{a}^\dagger\hat{a}$.
+
+\subsubsection{Komutator Tangga dan Pergeseran Tingkat Energi}
+
+Dengan identitas komutator $\comm{AB}{C} = A\comm{B}{C} + \comm{A}{C}B$ dan $\comm{\hat{a}}{\hat{a}^\dagger} = 1$, kita hitung:
+\begin{align}
+    \comm{\hat{n}}{\hat{a}^\dagger} &= \comm{\hat{a}^\dagger\hat{a}}{\hat{a}^\dagger} = \hat{a}^\dagger\underbrace{\comm{\hat{a}}{\hat{a}^\dagger}}_{=1} + \underbrace{\comm{\hat{a}^\dagger}{\hat{a}^\dagger}}_{=0}\hat{a} = +\hat{a}^\dagger, \\
+    \comm{\hat{n}}{\hat{a}} &= \comm{\hat{a}^\dagger\hat{a}}{\hat{a}} = \hat{a}^\dagger\underbrace{\comm{\hat{a}}{\hat{a}}}_{=0} + \underbrace{\comm{\hat{a}^\dagger}{\hat{a}}}_{=-1}\hat{a} = -\hat{a}.
+\end{align}
+Karena $\hat{H} = \hbar\omega(\hat{n} + \frac{1}{2})$, maka segera diperoleh relasi fundamental terhadap Hamiltonian:
+\begin{equation}
+    \comm{\hat{H}}{\hat{a}^\dagger} = +\hbar\omega\,\hat{a}^\dagger, \qquad \comm{\hat{H}}{\hat{a}} = -\hbar\omega\,\hat{a}.
+\end{equation}
+Misalkan $\ket{n}$ adalah keadaan eigen ternormalisasi dari $\hat{n}$ dengan nilai eigen $n$ (yakni $\hat{n}\ket{n} = n\ket{n}$ dan $\braket{n}{n} = 1$), yang sekaligus merupakan keadaan eigen energi dengan $E_n = \hbar\omega(n + \frac{1}{2})$. Mari kita lihat aksi $\hat{n}$ pada keadaan $\hat{a}^\dagger\ket{n}$ dan $\hat{a}\ket{n}$:
+\begin{align}
+    \hat{n}\left(\hat{a}^\dagger\ket{n}\right) &= \left(\hat{a}^\dagger\hat{n} + \comm{\hat{n}}{\hat{a}^\dagger}\right)\ket{n} = \left(\hat{a}^\dagger\hat{n} + \hat{a}^\dagger\right)\ket{n} = (n + 1)\left(\hat{a}^\dagger\ket{n}\right), \\
+    \hat{n}\left(\hat{a}\ket{n}\right) &= \left(\hat{a}\hat{n} + \comm{\hat{n}}{\hat{a}}\right)\ket{n} = \left(\hat{a}\hat{n} - \hat{a}\right)\ket{n} = (n - 1)\left(\hat{a}\ket{n}\right).
+\end{align}
+Persamaan di atas membuktikan secara murni aljabar bahwa:
+\begin{itemize}
+    \item $\hat{a}^\dagger\ket{n}$ adalah keadaan eigen dari $\hat{n}$ dengan nilai eigen $n + 1$, sehingga \textbf{menaikkan energi sebesar $+\hbar\omega$}:
+    \begin{equation}
+        \hat{H}\left(\hat{a}^\dagger\ket{n}\right) = \left(E_n + \hbar\omega\right)\left(\hat{a}^\dagger\ket{n}\right).
+    \end{equation}
+    \item $\hat{a}\ket{n}$ adalah keadaan eigen dari $\hat{n}$ dengan nilai eigen $n - 1$, sehingga \textbf{menurunkan energi sebesar $-\hbar\omega$}:
+    \begin{equation}
+        \hat{H}\left(\hat{a}\ket{n}\right) = \left(E_n - \hbar\omega\right)\left(\hat{a}\ket{n}\right).
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Bukti Keadaan Dasar $\ket{0}$ dan Diskretisasi Nilai Eigen $n$}
+
+Apakah tangga energi ini dapat diturunkan terus ke bawah tanpa batas menuju $-\infty$? \textbf{Tidak.} Tinjau norma kuadrat dari vektor $\hat{a}\ket{n}$ di dalam ruang Hilbert:
+\begin{equation}
+    \left\|\hat{a}\ket{n}\right\|^2 = \left(\bra{n}\hat{a}^\dagger\right)\left(\hat{a}\ket{n}\right) = \bra{n}\hat{n}\ket{n} = n\braket{n}{n} = n.
+\end{equation}
+Karena norma kuadrat setiap vektor di ruang Hilbert harus tak-negatif ($\|\psi\|^2 \ge 0$), maka setiap nilai eigen wajib memenuhi $n \ge 0$, yang setara dengan batas bawah energi $E_n \ge \frac{1}{2}\hbar\omega$.
+
+Andaikan nilai eigen $n$ bukan bilangan bulat tak-negatif. Maka penerapan berulang operator turun $\hat{a}$ akan menurunkan nilai eigen satu demi satu ($n \to n-1 \to n-2 \to \cdots$) melewati nol hingga menjadi bilangan negatif—yang melanggar syarat $\|\hat{a}\ket{n}\|^2 \ge 0$! Satu-satunya cara agar barisan tersebut berhenti sebelum bernilai negatif adalah bila terdapat \textbf{keadaan dasar (vakum)} $\ket{0}$ dengan nilai eigen $n = 0$ sedemikian sehingga:
+\begin{equation}
+    \hat{a}\ket{0} = 0, \qquad E_0 = \frac{1}{2}\hbar\omega.
+\end{equation}
+Dengan demikian, spektrum $\hat{n}$ harus berupa bilangan bulat tak-negatif $n \in \mathbb{N}_0 = \{0, 1, 2, \dots\}$, dan energi terkuantisasi dengan jarak seragam $\Delta E = \hbar\omega$:
+\begin{equation}
+    E_n = \hbar\omega\left(n + \frac{1}{2}\right), \qquad n = 0, 1, 2, \dots
+\end{equation}
+Energi titik nol (\textit{zero-point energy}, ZPE) sebesar $E_0 = \frac{1}{2}\hbar\omega$ adalah konsekuensi langsung dari prinsip ketidakpastian Heisenberg ($\comm{\hat{\zeta}}{\hat{\pi}} = i\hbar$).
+
+\subsubsection{Penurunan Bentuk Umum $\hat{a}\ket{n} = \sqrt{n}\ket{n-1}$ dan $\hat{a}^\dagger\ket{n} = \sqrt{n+1}\ket{n+1}$}
+
+Karena $\hat{a}\ket{n}$ merupakan keadaan eigen dari $\hat{n}$ dengan nilai eigen $n-1$, ia harus sebanding dengan keadaan eigen ternormalisasi $\ket{n-1}$ melalui suatu konstanta kompleks $c_n^-$:
+\begin{equation}
+    \hat{a}\ket{n} = c_n^- \ket{n-1}.
+\end{equation}
+Dengan menghitung norma kuadrat kedua ruas (memakai $\braket{n-1}{n-1} = 1$):
+\begin{equation}
+    |c_n^-|^2 = \bra{n}\hat{a}^\dagger\hat{a}\ket{n} = \bra{n}\hat{n}\ket{n} = n \implies |c_n^-| = \sqrt{n}.
+\end{equation}
+Dengan memilih konvensi fasa standar (riil dan positif), diperoleh bentuk umum \textbf{operator tangga turun}:
+\begin{equation}
+    \boxed{\hat{a}\ket{n} = \sqrt{n}\,\ket{n-1}} \qquad (n \ge 1), \qquad \text{dan} \qquad \hat{a}\ket{0} = 0.
 \end{equation}
 
-Sekarang substitusikan $\hat{\zeta}_\alpha$ dan $\hat{\pi}_\alpha$ ke dalam Hamiltonian kuantum $\hat{H} = \sum_{\alpha=1}^N \frac{1}{2}(\hat{\pi}_\alpha^2 + \omega_\alpha^2 \hat{\zeta}_\alpha^2)$ secara terperinci:
+Secara analog, karena $\hat{a}^\dagger\ket{n}$ merupakan keadaan eigen dari $\hat{n}$ dengan nilai eigen $n+1$, tuliskan:
+\begin{equation}
+    \hat{a}^\dagger\ket{n} = c_n^+ \ket{n+1}.
+\end{equation}
+Norma kuadrat kedua ruas dihitung dengan bantuan relasi komutasi $\hat{a}\hat{a}^\dagger = \hat{a}^\dagger\hat{a} + 1 = \hat{n} + 1$:
+\begin{equation}
+    |c_n^+|^2 = \bra{n}\hat{a}\hat{a}^\dagger\ket{n} = \bra{n}(\hat{n} + 1)\ket{n} = n + 1 \implies |c_n^+| = \sqrt{n+1}.
+\end{equation}
+Dengan konvensi fasa riil positif yang sama, diperoleh bentuk umum \textbf{operator tangga naik}:
+\begin{equation}
+    \boxed{\hat{a}^\dagger\ket{n} = \sqrt{n+1}\,\ket{n+1}} \qquad (n = 0, 1, 2, \dots).
+\end{equation}
+
+Dari penerapan berulang operator tangga naik pada keadaan dasar $\ket{0}$, kita peroleh secara induktif:
 \begin{align}
-    \hat{\pi}_\alpha^2 &= -\frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha^2 - \hat{a}_\alpha\hat{a}_\alpha^\dagger - \hat{a}_\alpha^\dagger\hat{a}_\alpha + (\hat{a}_\alpha^\dagger)^2\right), \\
-    \omega_\alpha^2\hat{\zeta}_\alpha^2 &= +\frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha^2 + \hat{a}_\alpha\hat{a}_\alpha^\dagger + \hat{a}_\alpha^\dagger\hat{a}_\alpha + (\hat{a}_\alpha^\dagger)^2\right).
+    \ket{1} &= \hat{a}^\dagger\ket{0}, \nonumber \\
+    \ket{2} &= \frac{1}{\sqrt{2}}\hat{a}^\dagger\ket{1} = \frac{(\hat{a}^\dagger)^2}{\sqrt{2!}}\ket{0}, \nonumber \\
+    \ket{3} &= \frac{1}{\sqrt{3}}\hat{a}^\dagger\ket{2} = \frac{(\hat{a}^\dagger)^3}{\sqrt{3!}}\ket{0},
 \end{align}
-Ketika keduanya dijumlahkan, suku $\hat{a}_\alpha^2$ dan $(\hat{a}_\alpha^\dagger)^2$ saling meniadakan secara identik:
+sehingga untuk sembarang $n \in \mathbb{N}_0$:
 \begin{equation}
-    \frac{1}{2}\left(\hat{\pi}_\alpha^2 + \omega_\alpha^2\hat{\zeta}_\alpha^2\right) = \frac{\hbar\omega_\alpha}{2}\left(\hat{a}_\alpha\hat{a}_\alpha^\dagger + \hat{a}_\alpha^\dagger\hat{a}_\alpha\right).
+    \ket{n} = \frac{(\hat{a}^\dagger)^n}{\sqrt{n!}}\ket{0}, \qquad \braket{m}{n} = \delta_{mn}.
 \end{equation}
-Menggunakan relasi komutasi $\hat{a}_\alpha\hat{a}_\alpha^\dagger = \hat{a}_\alpha^\dagger\hat{a}_\alpha + 1$, kita peroleh bentuk diagonal Hamiltonian kuantum:
+Selain itu, elemen matriks kedua operator tangga dalam basis energi adalah:
 \begin{equation}
-    \hat{H} = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{a}_\alpha^\dagger\hat{a}_\alpha + \frac{1}{2}\right) = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{n}_\alpha + \frac{1}{2}\right), \qquad \hat{n}_\alpha \equiv \hat{a}_\alpha^\dagger\hat{a}_\alpha.
+    \bra{m}\hat{a}\ket{n} = \sqrt{n}\,\delta_{m,n-1}, \qquad \bra{m}\hat{a}^\dagger\ket{n} = \sqrt{n+1}\,\delta_{m,n+1},
 \end{equation}
-Keadaan eigen energi adalah keadaan Fock hasil kali tensor yang dibangun dari keadaan vakum $\ket{0, \dots, 0}$ (yang memenuhi $\hat{a}_\alpha\ket{0,\dots,0} = 0$ untuk semua $\alpha$):
-\begin{equation}
-    \ket{n_1, \dots, n_N} = \prod_{\alpha=1}^N \frac{(\hat{a}_\alpha^\dagger)^{n_\alpha}}{\sqrt{n_\alpha!}}\ket{0, \dots, 0}, \qquad E_{n_1, \dots, n_N} = \sum_{\alpha=1}^N \hbar\omega_\alpha\left(n_\alpha + \frac{1}{2}\right).
-\end{equation}
-Transformasi balik melalui $\hat{\boldsymbol{\eta}} = \mathbf{A}\hat{\boldsymbol{\zeta}}$ menyatakan operator simpangan fisis sebagai superposisi linear dari eksitasi modus normal terkuantisasi:
-\begin{equation}
-    \hat{\eta}_j = \sum_{\alpha=1}^{N} A_{j\alpha}\sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right).
-\end{equation}
+yang menunjukkan bahwa dalam representasi matriks basis $\{\ket{n}\}$, $\hat{a}$ hanya memiliki entri tak-nol pada super-diagonal pertama ($\sqrt{1}, \sqrt{2}, \sqrt{3}, \dots$) dan $\hat{a}^\dagger$ adalah transposnya pada sub-diagonal pertama.
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[scale=0.92]
-        % Garis energi
-        \draw[->, thick] (-2.2, 0) -- (-2.2, 5.2) node[above] {$E_{n_\alpha}$};
-        % Dasar potensial harmonik
-        \draw[gray!60, thick, domain=-1.5:1.5, samples=60] plot (\x, {0.4 + 1.8*\x*\x});
+    \begin{tikzpicture}[
+        scale=0.88, transform shape,
+        statebox/.style={
+            rectangle, rounded corners=4pt, draw=primaryblue, thick,
+            fill=primaryblue!8, minimum width=2.2cm, minimum height=0.78cm,
+            font=\small
+        },
+        groundbox/.style={
+            rectangle, rounded corners=4pt, draw=accentteal, very thick,
+            fill=accentteal!10, minimum width=2.2cm, minimum height=0.78cm,
+            font=\small
+        },
+        zerofloor/.style={
+            rectangle, rounded corners=3pt, draw=red!70!black, dashed, thick,
+            fill=red!6, minimum width=2.2cm, minimum height=0.62cm,
+            font=\small\color{red!70!black}
+        },
+        uparr/.style={-{Stealth[length=2.8mm]}, very thick, warmamber},
+        dnarr/.style={-{Stealth[length=2.8mm]}, very thick, accentteal}
+    ]
+        \node[zerofloor] (dead) at (0, -0.35) {$0$ (Norma $=0$)};
+        \node[groundbox] (n0) at (0, 1.35) {$\ket{0}$};
+        \node[statebox] (n1) at (0, 2.75) {$\ket{1}$};
+        \node[statebox] (n2) at (0, 4.15) {$\ket{2}$};
+        \node[statebox] (n3) at (0, 5.55) {$\ket{3}$};
+        \node[font=\large\bfseries, primaryblue] (dots) at (0, 6.48) {$\vdots$};
+        \node[statebox] (nn) at (0, 7.4) {$\ket{n}$};
+        \node[statebox] (np1) at (0, 8.8) {$\ket{n+1}$};
 
-        % Tingkat-tingkat energi
-        \foreach \n/\y/\lbl in {0/0.9/\frac{1}{2}\hbar\omega_\alpha, 1/1.9/\frac{3}{2}\hbar\omega_\alpha, 2/2.9/\frac{5}{2}\hbar\omega_\alpha, 3/3.9/\frac{7}{2}\hbar\omega_\alpha} {
-            \draw[primaryblue, very thick] (-1.3, \y) -- (1.3, \y);
-            \node[right] at (1.4, \y) {$\ket{n_\alpha = \n}, \quad E_\n = \lbl$};
+        \foreach \nd/\elbl in {
+            n0/{$E_0 = \frac{1}{2}\hbar\omega$ (ZPE)},
+            n1/{$E_1 = \frac{3}{2}\hbar\omega$},
+            n2/{$E_2 = \frac{5}{2}\hbar\omega$},
+            n3/{$E_3 = \frac{7}{2}\hbar\omega$},
+            nn/{$E_n = \left(n+\frac{1}{2}\right)\hbar\omega$},
+            np1/{$E_{n+1} = \left(n+\frac{3}{2}\right)\hbar\omega$}
+        } {
+            \draw[dotted, gray] (\nd.east) -- ++(0.65, 0) node[right, font=\small, black] {\elbl};
         }
-        % Garis nol
-        \draw[dashed, gray] (-2.2, 0.4) -- (1.3, 0.4);
-        \node[left] at (-2.2, 0.4) {\scriptsize $0$};
-        \draw[<->, accentteal, thick] (-1.6, 0.4) -- (-1.6, 0.9) node[midway, left] {\scriptsize ZPE};
 
-        % Operator tangga
-        \draw[->, thick, warmamber] (-0.4, 1.95) -- (-0.4, 2.85) node[midway, left] {\scriptsize $\hat{a}_\alpha^\dagger$};
-        \draw[->, thick, accentteal] (0.4, 2.85) -- (0.4, 1.95) node[midway, right] {\scriptsize $\hat{a}_\alpha$};
+        \draw[uparr] ([xshift=0.55cm]n0.north) -- ([xshift=0.55cm]n1.south) node[midway, right=2pt, font=\scriptsize] {$\hat{a}^\dagger \to \sqrt{1}$};
+        \draw[uparr] ([xshift=0.55cm]n1.north) -- ([xshift=0.55cm]n2.south) node[midway, right=2pt, font=\scriptsize] {$\hat{a}^\dagger \to \sqrt{2}$};
+        \draw[uparr] ([xshift=0.55cm]n2.north) -- ([xshift=0.55cm]n3.south) node[midway, right=2pt, font=\scriptsize] {$\hat{a}^\dagger \to \sqrt{3}$};
+        \draw[uparr] ([xshift=0.55cm]nn.north) -- ([xshift=0.55cm]np1.south) node[midway, right=2pt, font=\scriptsize] {$\hat{a}^\dagger \to \sqrt{n+1}$};
+
+        \draw[dnarr] ([xshift=-0.55cm]np1.south) -- ([xshift=-0.55cm]nn.north) node[midway, left=2pt, font=\scriptsize] {$\sqrt{n+1} \leftarrow \hat{a}$};
+        \draw[dnarr] ([xshift=-0.55cm]n3.south) -- ([xshift=-0.55cm]n2.north) node[midway, left=2pt, font=\scriptsize] {$\sqrt{3} \leftarrow \hat{a}$};
+        \draw[dnarr] ([xshift=-0.55cm]n2.south) -- ([xshift=-0.55cm]n1.north) node[midway, left=2pt, font=\scriptsize] {$\sqrt{2} \leftarrow \hat{a}$};
+        \draw[dnarr] ([xshift=-0.55cm]n1.south) -- ([xshift=-0.55cm]n0.north) node[midway, left=2pt, font=\scriptsize] {$\sqrt{1} \leftarrow \hat{a}$};
+        \draw[red!70!black, thick, dashed] (-2.6, 0.55) -- (2.6, 0.55);
+        \node[red!70!black, font=\scriptsize, left] at (-2.6, 0.55) {Batas Bawah};
+        \draw[-{Stealth[length=2.8mm]}, very thick, red!70!black] (n0.south) -- (dead.north) node[midway, right=4pt, fill=white, inner sep=1.5pt, font=\scriptsize] {$\hat{a}\ket{0} = 0$};
+
+        \node[rectangle, rounded corners=5pt, draw=warmamber, fill=warmamber!8, align=left, font=\footnotesize, inner sep=6pt] at (-4.6, 5.2) {
+            \textbf{Aksi Umum Operator Tangga:}\\[4pt]
+            $\hat{a}^\dagger \ket{n} = \sqrt{n+1}\,\ket{n+1}$\\[3pt]
+            $\hat{a} \ket{n} = \sqrt{n}\,\ket{n-1}$\\[6pt]
+            \textbf{Konstruksi dari Vakum:}\\[3pt]
+            $\ket{n} = \dfrac{(\hat{a}^\dagger)^n}{\sqrt{n!}}\ket{0}$\\[6pt]
+            \textbf{Jarak Energi Seragam:}\\[3pt]
+            $[\hat{H}, \hat{a}^\dagger] = +\hbar\omega\,\hat{a}^\dagger$\\[2pt]
+            $[\hat{H}, \hat{a}] = -\hbar\omega\,\hat{a}$
+        };
     \end{tikzpicture}
-    \caption{Spektrum tangga energi osilator harmonik kuantum untuk modus normal $\alpha$. Energi titik nol (\textit{zero-point energy}, ZPE) sebesar $\frac{1}{2}\hbar\omega_\alpha$ muncul akibat ketidakkomutatifan $[\hat{\zeta}_\alpha, \hat{\pi}_\alpha] = i\hbar$.}
+    \caption{Tangga aljabar osilator harmonik kuantum. Operator naik $\hat{a}^\dagger$ memetakan $\ket{n}\mapsto\sqrt{n+1}\ket{n+1}$ sedangkan operator turun $\hat{a}$ memetakan $\ket{n}\mapsto\sqrt{n}\ket{n-1}$, dan terhenti di keadaan dasar $\ket{0}$ karena $\hat{a}\ket{0}=0$.}
     \label{fig:fock_ladder}
+\end{figure}
+
+\subsection{Dari Satu Osilator ke $N$ Modus Normal dan Ruang Fock: Jembatan Menuju QFT}
+
+Sekarang kita kembali ke sistem $N$ osilator normal yang telah terpisah. Mengasumsikan kesetimbangan stabil sejati ($\omega_\alpha > 0$ untuk seluruh $\alpha = 1, \dots, N$), kita terapkan kuantisasi kanonik secara serentak pada ruang Hilbert hasil kali tensor $\mathcal{H} = \bigotimes_{\alpha=1}^N \mathcal{H}_\alpha$:
+\begin{equation}
+    \comm{\hat{\zeta}_\alpha}{\hat{\pi}_\beta} = i\hbar\,\delta_{\alpha\beta}, \qquad \comm{\hat{\zeta}_\alpha}{\hat{\zeta}_\beta} = 0, \qquad \comm{\hat{\pi}_\alpha}{\hat{\pi}_\beta} = 0.
+\end{equation}
+Untuk setiap modus $\alpha \in \{1, \dots, N\}$, definisikan pasangan operator tangga $(\hat{a}_\alpha, \hat{a}_\alpha^\dagger)$:
+\begin{equation}
+    \hat{a}_\alpha = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha + \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right), \qquad \hat{a}_\alpha^\dagger = \sqrt{\frac{\omega_\alpha}{2\hbar}}\left(\hat{\zeta}_\alpha - \frac{i}{\omega_\alpha}\hat{\pi}_\alpha\right),
+\end{equation}
+yang memenuhi aljabar komutasi \textbf{Weyl-Heisenberg} untuk $N$ modus bebas:
+\begin{equation}
+    \comm{\hat{a}_\alpha}{\hat{a}_\beta^\dagger} = \delta_{\alpha\beta}, \qquad \comm{\hat{a}_\alpha}{\hat{a}_\beta} = 0, \qquad \comm{\hat{a}_\alpha^\dagger}{\hat{a}_\beta^\dagger} = 0.
+\end{equation}
+Hamiltonian kuantum sistem $N$-osilator pun langsung terdiagonalisasi:
+\begin{equation}
+    \hat{H} = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{a}_\alpha^\dagger\hat{a}_\alpha + \frac{1}{2}\right) = \sum_{\alpha=1}^{N} \hbar\omega_\alpha\left(\hat{n}_\alpha + \frac{1}{2}\right), \qquad \hat{n}_\alpha \equiv \hat{a}_\alpha^\dagger\hat{a}_\alpha.
+\end{equation}
+Karena operator dari modus yang berbeda saling komutatif, basis keadaan eigen bersama adalah hasil kali tensor keadaan-keadaan tunggal:
+\begin{equation}
+    \ket{n_1, \dots, n_\alpha, \dots, n_N} = \prod_{\alpha=1}^N \frac{(\hat{a}_\alpha^\dagger)^{n_\alpha}}{\sqrt{n_\alpha!}}\ket{0, \dots, 0}, \qquad E_{n_1, \dots, n_N} = \sum_{\alpha=1}^N \hbar\omega_\alpha\left(n_\alpha + \frac{1}{2}\right).
+\end{equation}
+Aksi operator tangga pada keadaan multi-modus ini mewarisi persis rumus satu-osilator pada modus $\alpha$ tanpa mengganggu modus lainnya:
+\begin{align}
+    \hat{a}_\alpha^\dagger \ket{n_1, \dots, n_\alpha, \dots, n_N} &= \sqrt{n_\alpha + 1}\,\ket{n_1, \dots, n_\alpha + 1, \dots, n_N}, \\
+    \hat{a}_\alpha \ket{n_1, \dots, n_\alpha, \dots, n_N} &= \sqrt{n_\alpha}\,\ket{n_1, \dots, n_\alpha - 1, \dots, n_N}.
+\end{align}
+
+\begin{physicsnote}[Lompatan Konseptual: Mengapa Ini Menjadi Teori Medan Kuantum?]
+Di sinilah terjadi pergeseran paradigma paling indah dalam fisika modern:
+\begin{enumerate}
+    \item \textbf{Bahasa Partikel (Mekanika Kuantum 1-Partikel):} Untuk satu osilator, $\ket{n}$ dibaca sebagai \textit{``satu partikel yang berada pada tingkat energi ke-$n$''}, dan $\hat{a}^\dagger$ menaikkan energinya sebesar $\hbar\omega$.
+    \item \textbf{Bahasa Kuanta / Ruang Fock (Kuantisasi Kedua):} Karena spektrum energi setiap modus $\alpha$ berjarak seragam $\hbar\omega_\alpha$, keadaan $\ket{n_1, \dots, n_N}$ secara matematis identik dengan menyatakan bahwa terdapat \textbf{$n_\alpha$ kuanta identik (fonon)} yang masing-masing membawa energi $\hbar\omega_\alpha$ di dalam modus $\alpha$! Dengan demikian:
+    \begin{itemize}
+        \item $\hat{a}_\alpha^\dagger$ menjadi \textbf{operator kreasi} (menciptakan 1 fonon baru di modus $\alpha$),
+        \item $\hat{a}_\alpha$ menjadi \textbf{operator anihilasi} (memusnahkan 1 fonon dari modus $\alpha$),
+        \item $\ket{0, \dots, 0}$ menjadi \textbf{keadaan vakum} (tanpa fonon, namun tetap menyimpan energi titik nol $\sum_\alpha \frac{1}{2}\hbar\omega_\alpha$).
+    \end{itemize}
+    \item \textbf{Simetri Boson Otomatis:} Karena $\comm{\hat{a}_\alpha^\dagger}{\hat{a}_\beta^\dagger} = 0$, maka $\hat{a}_\alpha^\dagger\hat{a}_\beta^\dagger\ket{0} = \hat{a}_\beta^\dagger\hat{a}_\alpha^\dagger\ket{0}$! Artinya, menukar dua kuanta tidak mengubah keadaan kuantum sama sekali—kuanta vibrasi secara \textit{otomatis} merupakan \textbf{boson identik} yang tunduk pada statistik Bose-Einstein (yang akan kita gunakan di Bagian 6 untuk menurunkan hukum kapasitas kalor Debye!).
+\end{enumerate}
+\end{physicsnote}
+
+Transformasi balik melalui $\hat{\boldsymbol{\eta}} = \mathbf{A}\hat{\boldsymbol{\zeta}}$ menyatakan operator simpangan fisis sebagai superposisi linear dari operator anihilasi dan kreasi:
+\begin{equation}
+    \hat{\eta}_j = \sum_{\alpha=1}^{N} A_{j\alpha}\sqrt{\frac{\hbar}{2\omega_\alpha}}\left(\hat{a}_\alpha + \hat{a}_\alpha^\dagger\right).
+\end{equation}
+Perhatikan kemiripan struktur persamaan ini dengan ekspansi medan kuantum $\hat{\phi}(x,t)$ pada Bagian 5! Indeks situs diskrit $j$ akan berubah menjadi koordinat ruang kontinu $x$, indeks modus normal $\alpha$ menjadi vektor gelombang kontinu $k$, dan matriks modal $A_{j\alpha}$ menjadi gelombang bidang Fourier $\frac{1}{\sqrt{L}}e^{ikx}$.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.68, transform shape,
+        box/.style={
+            rectangle, rounded corners=6pt, thick,
+            minimum width=5.4cm, minimum height=5.8cm,
+            align=center, inner sep=8pt, text width=5.0cm,
+            font=\footnotesize
+        },
+        arrowlbl/.style={
+            -{Stealth[length=3.5mm, width=2.8mm]}, ultra thick, primaryblue
+        }
+    ]
+        \node[box, draw=primaryblue, fill=primaryblue!8] (s1) at (0, 0) {
+            {\normalsize\bfseries\color{primaryblue} 1. Mekanika Kuantum\\[2pt](1 Derajat Kebebasan)}\\[10pt]
+            Satu osilator $(\hat{\zeta}, \hat{\pi})$:\\[3pt]
+            $[\hat{\zeta}, \hat{\pi}] = i\hbar$\\[6pt]
+            $\hat{H} = \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right)$\\[8pt]
+            \textbf{Interpretasi:}\\[2pt]
+            $\ket{n}$ = \textit{satu} partikel pada\\
+            tingkat energi ke-$n$\\[6pt]
+            $\hat{a}^\dagger$: naikkan energi $+\hbar\omega$\\
+            $\hat{a}$: turunkan energi $-\hbar\omega$
+        };
+
+        \node[box, draw=accentteal, fill=accentteal!8] (s2) at (7.4, 0) {
+            {\normalsize\bfseries\color{accentteal} 2. Sistem $N$-Osilator\\[2pt](Modus Normal)}\\[10pt]
+            $N$ osilator bebas $(\hat{\zeta}_\alpha, \hat{\pi}_\alpha)$:\\[3pt]
+            $[\hat{a}_\alpha, \hat{a}_\beta^\dagger] = \delta_{\alpha\beta}$\\[6pt]
+            $\hat{H} = \sum_{\alpha=1}^{N}\hbar\omega_\alpha\left(\hat{n}_\alpha + \frac{1}{2}\right)$\\[8pt]
+            \textbf{Reinterpretasi (Kuanta):}\\[2pt]
+            $\ket{n_1,\dots,n_N}$ = $n_\alpha$ kuanta\\
+            (fonon) mengisi modus $\alpha$\\[6pt]
+            $\hat{a}_\alpha^\dagger$: ciptakan 1 kuanta\\
+            $\hat{a}_\alpha$: musnahkan 1 kuanta
+        };
+
+        \node[box, draw=warmamber, fill=warmamber!8] (s3) at (14.8, 0) {
+            {\normalsize\bfseries\color{warmamber} 3. Teori Medan Kuantum\\[2pt](Ruang Fock $\mathcal{F}$)}\\[10pt]
+            Limit $N\to\infty,\ a\to 0$:\\[3pt]
+            $[\hat{\phi}(x,t), \hat{\Pi}(x',t)] = i\hbar\delta(x-x')$\\[6pt]
+            $\hat{H} = \sum_{k\neq 0}\hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right)$\\[8pt]
+            \textbf{Medan = Osilator Kontinu:}\\[2pt]
+            $\hat{\phi} \sim \sum_k (\hat{a}_k e^{ikx} + \hat{a}_k^\dagger e^{-ikx})$\\[6pt]
+            $\hat{a}_k^\dagger\ket{0} = \ket{1_k}$ (momentum $\hbar k$)\\
+            $[\hat{a}_k^\dagger,\hat{a}_{k'}^\dagger]=0 \implies$ Boson!
+        };
+
+        \draw[arrowlbl] (s1.east) -- (s2.west) node[midway, above=6pt, font=\scriptsize\bfseries, align=center] {Diagonalisasi\\$N$ modus};
+        \draw[arrowlbl, color=accentteal] (s2.east) -- (s3.west) node[midway, above=6pt, font=\scriptsize\bfseries, align=center] {Limit\\Kontinu};
+
+        \node[rectangle, rounded corners=4pt, draw=gray!60, fill=gray!8, font=\footnotesize, inner sep=8pt, text width=19.4cm, align=center] at (7.4, -4.15) {
+            \textbf{Benang Merah Aljabar:} Operasi $\hat{a}^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$ dan $\hat{a}\ket{n}=\sqrt{n}\ket{n-1}$ \textbf{tidak berubah secara matematis} dari mekanika kuantum ke QFT—yang berubah adalah \textbf{makna fisisnya}: dari \textit{menaikkan tingkat energi 1 partikel} menjadi \textit{menciptakan partikel (kuanta medan) baru di ruang Fock}.
+        };
+    \end{tikzpicture}
+    \caption{Peta transisi konseptual dan matematis dari analisis aljabar satu osilator harmonik kuantum menuju sistem $N$ modus normal hingga teori medan kuantum di ruang Fock.}
+    \label{fig:qm_to_qft_bridge}
 \end{figure}
 
 % ==============================================================================
@@ -796,6 +1030,28 @@ Karena $\omega_{-k} = \omega_k = v_s |k|$ dan $Y k^2 / \mu = v_s^2 k^2 = \omega_
 \begin{equation}
     \hat{H} = \frac{\hat{P}_{\text{CM}}^2}{2M} + \sum_{k \neq 0} \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right), \qquad \omega_k = v_s |k|.
 \end{equation}
+
+\subsection{Interpretasi Partikel (Fonon) dan Aksi Operator Tangga di Ruang Fock}
+
+Untuk melengkapi cerita dari mekanika kuantum menuju teori medan kuantum, perhatikan bagaimana seluruh hasil analisis aljabar pada Bagian 4.2 bekerja langsung di dalam Hamiltonian medan di atas. Di bawah hubungan dispersi $\omega_k = v_s|k|$ dan relasi komutasi $\comm{\hat{a}_k}{\hat{a}_{k'}^\dagger} = \delta_{k,k'}$:
+\begin{itemize}
+    \item \textbf{Energi Eksitasi:} Karena $\comm{\hat{H}}{\hat{a}_k^\dagger} = +\hbar\omega_k\hat{a}_k^\dagger$ dan $\comm{\hat{H}}{\hat{a}_k} = -\hbar\omega_k\hat{a}_k$, operator tangga pada modus gelombang $k$ bekerja pada keadaan okupasi ruang Fock $\ket{\dots, n_k, \dots}$ tepat dengan bentuk umum:
+    \begin{align}
+        \hat{a}_k^\dagger \ket{\dots, n_k, \dots} &= \sqrt{n_k + 1}\,\ket{\dots, n_k + 1, \dots}, \\
+        \hat{a}_k \ket{\dots, n_k, \dots} &= \sqrt{n_k}\,\ket{\dots, n_k - 1, \dots}.
+    \end{align}
+    \item \textbf{Momentum Fonon ($\hbar k$):} Operator momentum medan total (generator translasi spasial) adalah
+    \begin{equation}
+        \hat{P} = -\int_0^L dx\,\hat{\Pi}(x,t)\pd{\hat{\phi}(x,t)}{x} = \sum_{k \neq 0} \hbar k\,\hat{a}_k^\dagger\hat{a}_k = \sum_{k \neq 0} \hbar k\,\hat{n}_k,
+    \end{equation}
+    sehingga $\comm{\hat{P}}{\hat{a}_k^\dagger} = +\hbar k\,\hat{a}_k^\dagger$ dan $\comm{\hat{P}}{\hat{a}_k} = -\hbar k\,\hat{a}_k$. Artinya, keadaan satu-partikel $\ket{1_k} \equiv \hat{a}_k^\dagger\ket{0}$ tidak hanya membawa energi $\hbar\omega_k = \hbar v_s|k|$, tetapi juga membawa \textbf{momentum $\hbar k$}!
+    \item \textbf{Struktur Ruang Fock Bosonik:} Ruang keadaan lengkap bagi medan kuantum adalah jumlah langsung dari sektor $0$-partikel (vakum), $1$-partikel, $2$-partikel, hingga $\infty$-partikel:
+    \begin{equation}
+        \mathcal{F} = \mathcal{H}_0 \oplus \mathcal{H}_1 \oplus \mathcal{H}_2^{\text{sym}} \oplus \cdots = \bigoplus_{M=0}^{\infty} \mathcal{H}_M^{\text{sym}}.
+    \end{equation}
+    Operator medan $\hat{\phi}(x,t)$ sendiri bertindak sebagai superposisi linear dari operator anihilasi $\hat{a}_k$ (yang memusnahkan satu fonon dengan momentum $\hbar k$) dan operator kreasi $\hat{a}_k^\dagger$ (yang menciptakan satu fonon dengan momentum $\hbar k$) pada setiap titik ruang-waktu $(x,t)$.
+\end{itemize}
+Dengan demikian, perjalanan panjang kita telah tuntas: \textbf{ekspansi Taylor} di sekitar kesetimbangan stabil $\longrightarrow$ \textbf{osilator harmonik normal} yang terpisah $\longrightarrow$ \textbf{aljabar operator tangga} ($\hat{a}^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$, $\hat{a}\ket{n}=\sqrt{n}\ket{n-1}$) $\longrightarrow$ \textbf{kuanta boson identik (fonon)} di ruang Fock teori medan kuantum!
 
 % ==============================================================================
 % BAGIAN 6

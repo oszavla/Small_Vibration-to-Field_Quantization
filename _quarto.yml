@@ -11,6 +11,8 @@ website:
     left:
       - href: index.qmd
         text: Beranda
+      - href: presentasi_qft.qmd
+        text: Slide Presentasi
       - href: TeX/Small_Vibration-to-Field_Quantization_ID.pdf
         text: Unduh PDF (LaTeX)
   sidebar:
@@ -30,7 +32,7 @@ website:
       - section: "Kuantisasi & Teori Medan"
         contents:
           - href: 04_kuantisasi_kanonik.qmd
-            text: "4. Kuantisasi Kanonik & Ruang Fock"
+            text: "4. Aljabar Operator Tangga & Ruang Fock"
           - href: 05_limit_kontinu_medan.qmd
             text: "5. Limit Kontinu & Medan Fonon"
       - section: "Termodinamika Statistik"

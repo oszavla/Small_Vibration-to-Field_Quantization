@@ -138,3 +138,27 @@ Karena $\omega_{-k} = \omega_k = v_s |k|$ dan $Y k^2 / \mu = v_s^2 k^2 = \omega_
 $$
 \hat{H} = \frac{\hat{P}_{\text{CM}}^2}{2M} + \sum_{k \neq 0} \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right), \qquad \omega_k = v_s |k|.
 $$
+
+## Interpretasi Partikel (Fonon) dan Aksi Operator Tangga di Ruang Fock
+
+Untuk melengkapi cerita dari mekanika kuantum menuju teori medan kuantum, perhatikan bagaimana seluruh hasil analisis aljabar pada Bab 4 bekerja langsung di dalam Hamiltonian medan di atas. Di bawah hubungan dispersi $\omega_k = v_s|k|$ dan relasi komutasi $[\hat{a}_k, \hat{a}_{k'}^\dagger] = \delta_{k,k'}$:
+
+- **Energi Eksitasi:** Karena $[\hat{H}, \hat{a}_k^\dagger] = +\hbar\omega_k\hat{a}_k^\dagger$ dan $[\hat{H}, \hat{a}_k] = -\hbar\omega_k\hat{a}_k$, operator tangga pada modus gelombang $k$ bekerja pada keadaan okupasi ruang Fock $|\dots, n_k, \dots\rangle$ tepat dengan bentuk umum:
+  $$
+  \begin{aligned}
+  \hat{a}_k^\dagger |\dots, n_k, \dots\rangle &= \sqrt{n_k + 1}\,|\dots, n_k + 1, \dots\rangle, \\
+  \hat{a}_k |\dots, n_k, \dots\rangle &= \sqrt{n_k}\,|\dots, n_k - 1, \dots\rangle.
+  \end{aligned}
+  $$
+- **Momentum Fonon ($\hbar k$):** Operator momentum medan total (generator translasi spasial) adalah
+  $$
+  \hat{P} = -\int_0^L \mathrm{d}x\,\hat{\Pi}(x,t)\frac{\partial \hat{\phi}(x,t)}{\partial x} = \sum_{k \neq 0} \hbar k\,\hat{a}_k^\dagger\hat{a}_k = \sum_{k \neq 0} \hbar k\,\hat{n}_k,
+  $$
+  sehingga $[\hat{P}, \hat{a}_k^\dagger] = +\hbar k\,\hat{a}_k^\dagger$ dan $[\hat{P}, \hat{a}_k] = -\hbar k\,\hat{a}_k$. Artinya, keadaan satu-partikel $|1_k\rangle \equiv \hat{a}_k^\dagger|0\rangle$ tidak hanya membawa energi $\hbar\omega_k = \hbar v_s|k|$, tetapi juga membawa **momentum $\hbar k$**!
+- **Struktur Ruang Fock Bosonik:** Ruang keadaan lengkap bagi medan kuantum adalah jumlah langsung dari sektor $0$-partikel (vakum), $1$-partikel, $2$-partikel, hingga $\infty$-partikel:
+  $$
+  \mathcal{F} = \mathcal{H}_0 \oplus \mathcal{H}_1 \oplus \mathcal{H}_2^{\text{sym}} \oplus \cdots = \bigoplus_{M=0}^{\infty} \mathcal{H}_M^{\text{sym}}.
+  $$
+  Operator medan $\hat{\phi}(x,t)$ sendiri bertindak sebagai superposisi linear dari operator anihilasi $\hat{a}_k$ (memusnahkan satu fonon bermomentum $\hbar k$) dan operator kreasi $\hat{a}_k^\dagger$ (menciptakan satu fonon bermomentum $\hbar k$) pada setiap titik ruang-waktu $(x,t)$.
+
+Dengan demikian, perjalanan panjang kita telah tuntas: **ekspansi Taylor** di sekitar kesetimbangan stabil $\longrightarrow$ **osilator harmonik normal** yang terpisah $\longrightarrow$ **aljabar operator tangga** ($\hat{a}^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle$, $\hat{a}|n\rangle=\sqrt{n}|n-1\rangle$) $\longrightarrow$ **kuanta boson identik (fonon)** di ruang Fock teori medan kuantum!

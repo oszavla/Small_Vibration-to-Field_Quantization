@@ -1,0 +1,285 @@
+---
+title: "Dari Getaran Kecil hingga Teori Medan Kuantum"
+subtitle: "Transisi Mekanika Analitik Klasik $\\to$ Mekanika Kuantum $\\to$ Kuantisasi Medan Fonon & Termodinamika Debye"
+author: "Monograf Fisika Teoretis"
+lang: id
+format:
+  revealjs:
+    theme: simple
+    css: styles.css
+    slide-number: true
+    progress: true
+    hash: true
+    center: false
+    transition: fade
+    width: 1280
+    height: 720
+    margin: 0.06
+    html-math-method: mathjax
+    footer: "Small Vibration $\\to$ Algebraic QHO $\\to$ Quantum Field Theory"
+---
+
+## Peta Perjalanan Besar {.center}
+
+::: {.columns}
+::: {.column width="55%"}
+1. **Mekanika Analitik Klasik**
+   - Deret Taylor multivariabel di sekitar kesetimbangan stabil
+   - Lagrangian kuadratik & persamaan sekuler
+   - $\mathbf{T}$-ortogonalitas $\to$ $N$ osilator harmonik terpisah
+2. **Mekanika Kuantum (Aljabar Dirac)**
+   - Operator tangga naik $\hat{a}^\dagger$ dan turun $\hat{a}$
+   - $\hat{a}^\dagger |n\rangle = \sqrt{n+1}|n+1\rangle$, $\hat{a}|n\rangle = \sqrt{n}|n-1\rangle$
+3. **Teori Medan Kuantum (QFT)**
+   - Limit kontinu $a \to 0, N \to \infty$
+   - Medan fonon $\hat{\phi}(x,t)$ & ruang Fock bosonik
+4. **Konsekuensi Termodinamika**
+   - Statistik Bose-Einstein & kapasitas kalor Debye 1D/3D
+:::
+::: {.column width="45%"}
+::: {.callout-tip}
+## Pertanyaan Kunci
+Mengapa *hampir seluruh* buku teks QFT dimulai dari **osilator harmonik**?
+
+Karena sistem tergandeng di sekitar kesetimbangan stabil terurai menjadi kumpulan osilator harmonik bebas—dan **aljabar operator tangga** mengubah eksitasi energi menjadi **partikel (kuanta medan)**!
+:::
+:::
+:::
+
+---
+
+## 1. Aproksimasi Kuadratik di Sekitar Kesetimbangan
+
+::: {.columns}
+::: {.column width="52%"}
+Untuk simpangan kecil $\eta_j = q_j - q_j^{(0)}$, ekspansi Taylor potensial $V(\mathbf{q})$ memberikan:
+
+$$
+V(\boldsymbol{\eta}) = \underbrace{V_0}_{\text{set }0} + \sum_j \underbrace{\left.\frac{\partial V}{\partial q_j}\right|_0}_{=\,0} \eta_j + \frac{1}{2}\sum_{j,k} V_{jk}\eta_j\eta_k + \mathcal{O}(\eta^3)
+$$
+
+- **Matriks Kekakuan (*Hessian*):** $V_{jk} = \left.\frac{\partial^2 V}{\partial q_j \partial q_k}\right|_0 = V_{kj}$
+- **Syarat Stabil:** $\mathbf{V}$ definit positif ($V_{11} > 0$, $\det\mathbf{V} > 0$)
+:::
+::: {.column width="48%"}
+![](assets/figures/fig1_taylor.svg){width="100%"}
+:::
+:::
+
+---
+
+## 2. Lagrangian Kuadratik & Persamaan Sekuler
+
+::: {.columns}
+::: {.column width="50%"}
+Untuk kendala skleronomik, energi kinetik juga terpotong pada orde kuadratik:
+
+$$
+L = T - V = \frac{1}{2}\dot{\boldsymbol{\eta}}^\top \mathbf{T}\dot{\boldsymbol{\eta}} - \frac{1}{2}\boldsymbol{\eta}^\top \mathbf{V}\boldsymbol{\eta}
+$$
+
+Persamaan Euler-Lagrange terlinierisasi:
+$$
+\mathbf{T}\ddot{\boldsymbol{\eta}} + \mathbf{V}\boldsymbol{\eta} = \mathbf{0}
+$$
+
+Ansatz harmonik $\boldsymbol{\eta}(t) = \mathbf{a}e^{-i\omega t}$ menghasilkan **persamaan sekuler**:
+$$
+\det\left(\mathbf{V} - \omega^2\mathbf{T}\right) = 0
+$$
+:::
+::: {.column width="50%"}
+![](assets/figures/fig2_coupled.svg){width="100%"}
+<small>Dua modus normal sistem tergandeng: modus sefasa ($\omega_1$) dan berlawanan fasa ($\omega_2$).</small>
+:::
+:::
+
+---
+
+## 3. Teori Spektral $\mathbf{T}$-Ortogonalitas & Koordinat Normal
+
+Dari $(\mathbf{V} - \omega_\alpha^2\mathbf{T})\mathbf{a}^{(\alpha)} = \mathbf{0}$ dan kesimetrian $\mathbf{T}, \mathbf{V}$:
+
+$$
+(\omega_\alpha^2 - \omega_\beta^2)\,(\mathbf{a}^{(\beta)})^\top \mathbf{T}\mathbf{a}^{(\alpha)} = 0 \implies \mathbf{A}^\top\mathbf{T}\mathbf{A} = \mathbf{I}, \quad \mathbf{A}^\top\mathbf{V}\mathbf{A} = \boldsymbol{\Omega}^2
+$$
+
+Dengan transformasi **koordinat normal** $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$ (invers: $\boldsymbol{\zeta} = \mathbf{A}^\top\mathbf{T}\boldsymbol{\eta}$):
+
+$$
+L(\boldsymbol{\zeta}, \dot{\boldsymbol{\zeta}}) = \sum_{\alpha=1}^{N} \frac{1}{2}\left(\dot{\zeta}_\alpha^2 - \omega_\alpha^2\zeta_\alpha^2\right) \implies \ddot{\zeta}_\alpha + \omega_\alpha^2\zeta_\alpha = 0
+$$
+
+![](assets/figures/fig3_normal_coords.svg){width="68%" fig-align="center"}
+
+---
+
+## 4. Transformasi Kanonik Menuju $N$ Osilator Bebas
+
+Momentum kanonik bertransformasi secara kontragredien:
+
+$$
+\mathbf{p} = \frac{\partial L}{\partial \dot{\boldsymbol{\eta}}} = \mathbf{T}\dot{\boldsymbol{\eta}}, \qquad \boldsymbol{\pi} = \frac{\partial L}{\partial \dot{\boldsymbol{\zeta}}} = \dot{\boldsymbol{\zeta}} = \mathbf{A}^\top\mathbf{p}
+$$
+
+Verifikasi **kurung Poisson**:
+$$
+\left\{\zeta_\alpha, \pi_\beta\right\}_{\boldsymbol{\eta},\mathbf{p}} = \sum_{l=1}^N (\mathbf{A}^\top\mathbf{T})_{\alpha l} (\mathbf{A}^\top)_{\beta l} = (\mathbf{A}^\top\mathbf{T}\mathbf{A})_{\alpha\beta} = \delta_{\alpha\beta}
+$$
+
+Melalui transformasi Legendre, Hamiltonian klasik menjadi jumlah $N$ osilator independen:
+$$
+H(\boldsymbol{\zeta}, \boldsymbol{\pi}) = \sum_{\alpha=1}^{N} \frac{1}{2}\left(\pi_\alpha^2 + \omega_\alpha^2\zeta_\alpha^2\right)
+$$
+
+::: {.callout-note}
+Di sinilah **Mekanika Klasik** menyerahkan tongkat estafet kepada **Mekanika Kuantum**!
+:::
+
+---
+
+## 5. Kuantisasi Kanonik & Metode Aljabar Dirac
+
+Promosikan $(\zeta, \pi)$ menjadi operator Hermitean dengan $[\hat{\zeta}, \hat{\pi}] = i\hbar$.
+
+Definisikan **operator tangga turun** ($\hat{a}$) dan **operator tangga naik** ($\hat{a}^\dagger$):
+
+$$
+\hat{a} = \sqrt{\frac{\omega}{2\hbar}}\left(\hat{\zeta} + \frac{i}{\omega}\hat{\pi}\right), \qquad \hat{a}^\dagger = \sqrt{\frac{\omega}{2\hbar}}\left(\hat{\zeta} - \frac{i}{\omega}\hat{\pi}\right)
+$$
+
+Aljabar komutator fundamental:
+$$
+\left[\hat{a}, \hat{a}^\dagger\right] = 1, \qquad \hat{H} = \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right) = \hbar\omega\left(\hat{n} + \frac{1}{2}\right)
+$$
+
+Dengan **operator bilangan** $\hat{n} \equiv \hat{a}^\dagger\hat{a}$:
+$$
+\left[\hat{H}, \hat{a}^\dagger\right] = +\hbar\omega\,\hat{a}^\dagger, \qquad \left[\hat{H}, \hat{a}\right] = -\hbar\omega\,\hat{a}
+$$
+
+---
+
+## 6. Bentuk Umum Operator Tangga: $\sqrt{n}$ dan $\sqrt{n+1}$
+
+::: {.columns}
+::: {.column width="56%"}
+1. **Pergeseran nilai eigen:**
+   - $\hat{n}(\hat{a}^\dagger|n\rangle) = (n+1)\hat{a}^\dagger|n\rangle$
+   - $\hat{n}(\hat{a}|n\rangle) = (n-1)\hat{a}|n\rangle$
+2. **Batas bawah & Vakum $|0\rangle$:**
+   - $\|\hat{a}|n\rangle\|^2 = \langle n|\hat{n}|n\rangle = n \ge 0$
+   - Agar tidak negatif: $\hat{a}|0\rangle = 0 \implies n \in \mathbb{N}_0$, $E_0 = \frac{1}{2}\hbar\omega$
+3. **Normalisasi konstanta tangga:**
+   - $|c_n^-|^2 = \langle n|\hat{a}^\dagger\hat{a}|n\rangle = n \implies \boxed{\hat{a}|n\rangle = \sqrt{n}\,|n-1\rangle}$
+   - $|c_n^+|^2 = \langle n|\hat{a}\hat{a}^\dagger|n\rangle = \langle n|(\hat{n}+1)|n\rangle = n+1 \implies \boxed{\hat{a}^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle}$
+4. **Konstruksi dari vakum:**
+   $$
+   |n\rangle = \frac{(\hat{a}^\dagger)^n}{\sqrt{n!}}|0\rangle
+   $$
+:::
+::: {.column width="44%"}
+![](assets/figures/fig4_ladder_algebra.svg){width="92%" fig-align="center"}
+:::
+:::
+
+---
+
+## 7. Lompatan Konseptual: Dari QM ke QFT {.center}
+
+![](assets/figures/fig5_qm_to_qft_bridge.svg){width="98%" fig-align="center"}
+
+::: {.callout-important}
+- **Operator kreasi/anihilasi:** $\hat{a}_\alpha^\dagger$ *menciptakan* 1 fonon; $\hat{a}_\alpha$ *memusnahkan* 1 fonon.
+- **Statistik boson otomatis:** $[\hat{a}_\alpha^\dagger, \hat{a}_\beta^\dagger] = 0 \implies \hat{a}_\alpha^\dagger\hat{a}_\beta^\dagger|0\rangle = \hat{a}_\beta^\dagger\hat{a}_\alpha^\dagger|0\rangle$.
+:::
+
+---
+
+## 8. Rantai Diskrit & Limit Kontinu ($a \to 0, N \to \infty$)
+
+::: {.columns}
+::: {.column width="50%"}
+Rantai harmonik $N$ atom (jarak $a$, pegas $\kappa$, $L=Na$):
+
+$$
+m\ddot{\eta}_j = \kappa(\eta_{j+1} - 2\eta_j + \eta_{j-1})
+$$
+
+Relasi dispersi di zona Brillouin pertama $[-\pi/a, \pi/a]$:
+$$
+\omega_k = 2\sqrt{\frac{\kappa}{m}}\left|\sin\left(\frac{ka}{2}\right)\right| \xrightarrow{a\to 0} v_s|k|
+$$
+
+Dengan $\mu = m/a$, $Y = \kappa a$, $v_s = \sqrt{Y/\mu}$:
+$$
+\mathcal{L} = \frac{1}{2}\mu(\partial_t\phi)^2 - \frac{1}{2}Y(\partial_x\phi)^2
+$$
+:::
+::: {.column width="50%"}
+![](assets/figures/fig5_continuum_limit.svg){width="100%"}
+![](assets/figures/fig6_dispersion.svg){width="92%" fig-align="center"}
+:::
+:::
+
+---
+
+## 9. Medan Fonon Terkuantisasi-Kedua & Ruang Fock
+
+Promosikan $\phi(x,t)$ dan $\Pi(x,t) = \mu\partial_t\phi$ dengan $[\hat{\phi}(x,t), \hat{\Pi}(x',t)] = i\hbar\,\delta(x-x')$:
+
+$$
+\hat{\phi}(x, t) = \frac{1}{\sqrt{L}}\hat{\Phi}_0(t) + \sum_{k \neq 0} \sqrt{\frac{\hbar}{2\mu L \omega_k}} \left( \hat{a}_k e^{i(kx - \omega_k t)} + \hat{a}_k^\dagger e^{-i(kx - \omega_k t)} \right)
+$$
+
+Hamiltonian & Momentum Medan Diagonal:
+$$
+\hat{H} = \frac{\hat{P}_{\text{CM}}^2}{2M} + \sum_{k \neq 0} \hbar\omega_k\left(\hat{a}_k^\dagger\hat{a}_k + \frac{1}{2}\right), \qquad \hat{P} = \sum_{k\neq 0}\hbar k\,\hat{a}_k^\dagger\hat{a}_k
+$$
+
+- $|1_k\rangle = \hat{a}_k^\dagger|0\rangle$ adalah **1 fonon** berenergi $\hbar\omega_k = \hbar v_s|k|$ dan bermomentum $\hbar k$.
+- Ruang Fock bosonik: $\mathcal{F} = \bigoplus_{M=0}^{\infty} \mathcal{H}_M^{\text{sym}}$.
+
+---
+
+## 10. Aplikasi: Gas Fonon & Kapasitas Kalor Debye
+
+::: {.columns}
+::: {.column width="48%"}
+Karena kuanta medan bersifat **boson identik** ($\mu_{\text{kimia}} = 0$):
+
+$$
+\langle \hat{n}_{\mathbf{k},s} \rangle = \frac{1}{e^{\hbar\omega_{\mathbf{k},s}/(k_B T)} - 1}
+$$
+
+**Limit Suhu Rendah ($T \ll \Theta_D$):**
+- **1D:** $C_V^{(1\text{D})} \approx \dfrac{\pi^2}{3}Nk_B\left(\dfrac{T}{\Theta_D}\right) \propto T$
+- **3D:** $C_V^{(3\text{D})} \approx \dfrac{12\pi^4}{5}Nk_B\left(\dfrac{T}{\Theta_D}\right)^3 \propto T^3$ *(Hukum Debye)*
+
+**Limit Suhu Tinggi ($T \gg \Theta_D$):**
+- $C_V^{(d\text{D})} \to dNk_B$ *(Dulong-Petit)*
+:::
+::: {.column width="52%"}
+![](assets/figures/fig7_debye.svg){width="100%"}
+:::
+:::
+
+---
+
+## Ringkasan Alur Utama {.center}
+
+$$
+\underbrace{\text{Taylor Lokal}}_{\frac{1}{2}\boldsymbol{\eta}^\top\mathbf{V}\boldsymbol{\eta}}
+\;\xrightarrow{\text{Lagrange + }\mathbf{T}\text{-ort.}}\;
+\underbrace{N\text{ Osilator Bebas}}_{\frac{1}{2}(\pi_\alpha^2 + \omega_\alpha^2\zeta_\alpha^2)}
+\;\xrightarrow{\text{Aljabar Dirac}}\;
+\underbrace{\hat{a}^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle}_{\hat{a}|n\rangle = \sqrt{n}|n-1\rangle}
+\;\xrightarrow{a\to 0,\ N\to\infty}\;
+\underbrace{\text{QFT Fonon}}_{\mathcal{F},\ \text{Debye }T^3}
+$$
+
+::: {.callout-tip}
+## Tautan Lengkap
+- Baca monograf lengkap di [Beranda Website](index.qmd)
+- Unduh versi PDF $\LaTeX$ di [Small_Vibration-to-Field_Quantization_ID.pdf](TeX/Small_Vibration-to-Field_Quantization_ID.pdf)
+:::

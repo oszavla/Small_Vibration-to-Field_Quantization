@@ -1,15 +1,21 @@
 ---
 title: "Dari Ekspansi Taylor Multivariabel hingga Teori Medan Fonon Kuantum dan Termodinamika Debye"
-subtitle: "Transisi Matematis dari Mekanika Analitik Klasik menuju Mekanika Kuantum dan Teori Medan Kuantum melalui Osilator Harmonik"
+subtitle: "Transisi Matematis dari Mekanika Analitik Klasik menuju Mekanika Kuantum dan Teori Medan Kuantum melalui Analisis Aljabar Osilator Harmonik"
 author: "Monograf Fisika Teoretis"
 lang: id
 ---
 
 ## Abstrak {.unnumbered}
 
-Monograf ini menyajikan suatu alur matematis dan fisis yang utuh (*self-contained*) mulai dari kalkulus multivariabel lokal hingga teori medan kuantum zat padat (*condensed matter quantum field theory*) dan termodinamika statistik. Dimulai dari deret Taylor multivariabel umum, kita melinierkan dinamika sistem mekanis tergandeng di sekitar konfigurasi kesetimbangan stabil, membuktikan teorema spektral dan $\mathbf{T}$-ortogonalitas dari *normal modes*, serta mengonstruksi transformasi kanonik menuju osilator harmonik yang saling bebas (*decoupled*).
+Monograf ini menyajikan suatu alur matematis dan fisis yang utuh (*self-contained*) mulai dari kalkulus multivariabel lokal hingga teori medan kuantum zat padat (*condensed matter quantum field theory*) dan termodinamika statistik. Dimulai dari deret Taylor multivariabel umum, kita melinierkan dinamika sistem mekanis tergandeng di sekitar konfigurasi kesetimbangan stabil, membuktikan teorema spektral dan $\mathbf{T}$-ortogonalitas dari *normal modes*, serta mengonstruksi transformasi kanonik menuju $N$ osilator harmonik yang saling bebas (*decoupled*).
 
-Dengan mempromosikan koordinat normal tersebut menjadi operator tak-komutatif melalui kuantisasi kanonik, diperoleh deskripsi ruang Fock (*Fock space*) bagi getaran kisi terkuantisasi. Pengambilan limit kontinu elastik ($N \to \infty$, $a \to 0$) menghasilkan teori medan skalar fonon berdimensi $(1+1)$ dengan kebergantungan eksplisit pada konstanta Planck ($\hbar$). Akhirnya, penerapan mekanika statistik ansambel kanonik pada Hamiltonian fonon terkuantisasi-kedua menghasilkan integral kapasitas kalor Debye secara eksak beserta hukum penskalaan asimtotiknya dalam satu dan tiga dimensi spasial.
+Titik balik utama dalam cerita ini adalah **analisis aljabar osilator harmonik kuantum** menggunakan operator tangga naik ($\hat{a}^\dagger$) dan turun ($\hat{a}$), beserta pembuktian lengkap bentuk umumnya:
+
+$$
+\hat{a}^\dagger |n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad \hat{a} |n\rangle = \sqrt{n}\,|n-1\rangle.
+$$
+
+Melalui aljabar ini, pergeseran tingkat energi satu partikel secara alami diinterpretasikan ulang sebagai penciptaan dan pemusnahan kuanta boson identik (*fonon*) di ruang Fock (*Fock space*). Pengambilan limit kontinu elastik ($N \to \infty$, $a \to 0$) menghasilkan teori medan skalar fonon berdimensi $(1+1)$ dengan momentum $\hbar k$ dan kebergantungan eksplisit pada konstanta Planck ($\hbar$). Akhirnya, penerapan mekanika statistik ansambel kanonik pada Hamiltonian fonon terkuantisasi-kedua menghasilkan integral kapasitas kalor Debye secara eksak beserta hukum penskalaan asimtotiknya dalam satu dan tiga dimensi spasial.
 
 ---
 
@@ -18,11 +24,12 @@ Dengan mempromosikan koordinat normal tersebut menjadi operator tak-komutatif me
 1. **[Bab 1 — Deret Taylor Multivariabel & Kesetimbangan](01_taylor_kesetimbangan.qmd):** Aproksimasi kuadratik lokal di sekitar titik kesetimbangan stabil dan matriks *Hessian* kekakuan $\mathbf{V}$.
 2. **[Bab 2 — Formulasi Lagrangian & Persamaan Sekuler](02_lagrangian_sekuler.qmd):** Ekspansi energi kinetik skleronomik $\mathbf{T}$, persamaan Euler-Lagrange terlinierisasi, dan penentuan frekuensi *normal modes*.
 3. **[Bab 3 — Teori Spektral $\mathbf{T}$-Ortogonalitas](03_teori_spektral.qmd):** Pembuktian $\mathbf{T}$-ortogonalitas, diagonalisasi simultan, dan pemisahan koordinat normal $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\zeta}$.
-4. **[Bab 4 — Generalisasi-$N$ & Kuantisasi Kanonik](04_kuantisasi_kanonik.qmd):** Transformasi kanonik via kurung Poisson, operator kreasi/anihilasi Weyl-Heisenberg, dan struktur ruang Fock.
-5. **[Bab 5 — Limit Kontinu & Teori Medan Fonon](05_limit_kontinu_medan.qmd):** Rantai harmonik diskrit, relasi dispersi zona Brillouin, limit $a \to 0$, dan kuantisasi medan skalar $\hat{\phi}(x,t)$.
+4. **[Bab 4 — Aljabar Osilator Harmonik & Ruang Fock](04_kuantisasi_kanonik.qmd):** Transformasi kanonik via kurung Poisson, penurunan lengkap operator tangga ($\hat{a}^\dagger |n\rangle = \sqrt{n+1}|n+1\rangle$, $\hat{a} |n\rangle = \sqrt{n}|n-1\rangle$), serta jembatan konseptual menuju kuantisasi kedua dan ruang Fock.
+5. **[Bab 5 — Limit Kontinu & Teori Medan Fonon](05_limit_kontinu_medan.qmd):** Rantai harmonik diskrit, relasi dispersi zona Brillouin, limit $a \to 0$, kuantisasi medan skalar $\hat{\phi}(x,t)$, dan momentum fonon $\hbar k$.
 6. **[Bab 6 — Mekanika Statistik Gas Fonon & Debye](06_statistik_debye.qmd):** Fungsi partisi ansambel kanonik, distribusi Bose-Einstein, serta hukum $T$ (1D), $T^3$ Debye (3D), dan batas klasik Dulong-Petit.
 
 ::: {.callout-note}
-## Versi Cetak PDF
-Versi monograf lengkap dalam format PDF $\LaTeX$ juga tersedia untuk diunduh langsung melalui tautan [Small_Vibration-to-Field_Quantization_ID.pdf](TeX/Small_Vibration-to-Field_Quantization_ID.pdf).
+## Versi Cetak PDF & Slide Presentasi
+- **Slide Presentasi (RevealJS):** [Buka Slide Presentasi](presentasi_qft.qmd)
+- **PDF $\LaTeX$ (22 halaman):** [Small_Vibration-to-Field_Quantization_ID.pdf](TeX/Small_Vibration-to-Field_Quantization_ID.pdf)
 :::
