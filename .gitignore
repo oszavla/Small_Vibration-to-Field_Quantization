@@ -7,3 +7,6 @@ _site/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+/.quarto/
+**/*.quarto_ipynb

@@ -6,7 +6,7 @@ lang: id
 format:
   revealjs:
     theme: simple
-    css: styles.css
+    css: slides.css
     slide-number: true
     progress: true
     hash: true
@@ -14,7 +14,7 @@ format:
     transition: fade
     width: 1280
     height: 720
-    margin: 0.06
+    margin: 0.05
     html-math-method: mathjax
     footer: "Small Vibration $\\to$ Algebraic QHO $\\to$ Quantum Field Theory"
 ---
@@ -163,23 +163,20 @@ $$
 ## 6. Bentuk Umum Operator Tangga: $\sqrt{n}$ dan $\sqrt{n+1}$
 
 ::: {.columns}
-::: {.column width="56%"}
+::: {.column width="58%"}
 1. **Pergeseran nilai eigen:**
    - $\hat{n}(\hat{a}^\dagger|n\rangle) = (n+1)\hat{a}^\dagger|n\rangle$
    - $\hat{n}(\hat{a}|n\rangle) = (n-1)\hat{a}|n\rangle$
 2. **Batas bawah & Vakum $|0\rangle$:**
-   - $\|\hat{a}|n\rangle\|^2 = \langle n|\hat{n}|n\rangle = n \ge 0$
-   - Agar tidak negatif: $\hat{a}|0\rangle = 0 \implies n \in \mathbb{N}_0$, $E_0 = \frac{1}{2}\hbar\omega$
+   - $\|\hat{a}|n\rangle\|^2 = \langle n|\hat{n}|n\rangle = n \ge 0 \implies \hat{a}|0\rangle = 0$
+   - $n \in \mathbb{N}_0 = \{0,1,2,\dots\}$ dan $E_0 = \frac{1}{2}\hbar\omega$
 3. **Normalisasi konstanta tangga:**
    - $|c_n^-|^2 = \langle n|\hat{a}^\dagger\hat{a}|n\rangle = n \implies \boxed{\hat{a}|n\rangle = \sqrt{n}\,|n-1\rangle}$
-   - $|c_n^+|^2 = \langle n|\hat{a}\hat{a}^\dagger|n\rangle = \langle n|(\hat{n}+1)|n\rangle = n+1 \implies \boxed{\hat{a}^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle}$
-4. **Konstruksi dari vakum:**
-   $$
-   |n\rangle = \frac{(\hat{a}^\dagger)^n}{\sqrt{n!}}|0\rangle
-   $$
+   - $|c_n^+|^2 = \langle n|(\hat{n}+1)|n\rangle = n+1 \implies \boxed{\hat{a}^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle}$
+4. **Konstruksi dari vakum:** $\displaystyle |n\rangle = \frac{(\hat{a}^\dagger)^n}{\sqrt{n!}}|0\rangle$
 :::
-::: {.column width="44%"}
-![](assets/figures/fig4_ladder_algebra.svg){width="92%" fig-align="center"}
+::: {.column width="42%"}
+![](assets/figures/fig4_ladder_algebra.svg){width="95%" fig-align="center"}
 :::
 :::
 
@@ -217,8 +214,8 @@ $$
 $$
 :::
 ::: {.column width="50%"}
-![](assets/figures/fig5_continuum_limit.svg){width="100%"}
-![](assets/figures/fig6_dispersion.svg){width="92%" fig-align="center"}
+![](assets/figures/fig5_continuum_limit.svg){width="95%"}
+![](assets/figures/fig6_dispersion.svg){width="85%" fig-align="center"}
 :::
 :::
 
